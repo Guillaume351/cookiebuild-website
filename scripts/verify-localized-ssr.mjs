@@ -51,9 +51,12 @@ const server = externalOrigin ? null : spawn(process.execPath, [".output/server/
     HOST: "127.0.0.1",
     PORT: String(port),
     NUXT_DATABASE_URL: "postgresql://unused:unused@127.0.0.1:1/unused",
+    COOKIEBUILD_BUILD_GALLERY_MOCK: "1",
   },
-  stdio: "ignore",
+  stdio: ["ignore", "ignore", "pipe"],
 });
+let serverErrors = "";
+server?.stderr.setEncoding("utf8").on("data", (chunk) => { serverErrors += chunk; });
 
 try {
   let ready = false;
@@ -131,6 +134,18 @@ try {
   const missing = await fetch(`${localOrigin}/bg/not-a-cookie-build-page`);
   assert(missing.status === 404, `localized catch-all expected 404, got ${missing.status}`);
 
+  const missingBuilds = [
+    { route: "/builds/null", title: "This page could not be found" },
+    { route: "/fr/galerie/null", title: "Cette page est introuvable" },
+    { route: "/fr/galerie/null/embed", title: "Cette page est introuvable" },
+  ];
+  for (const { route, title } of missingBuilds) for (const encoding of ["identity", "gzip", "br"]) {
+    const response = await fetch(`${localOrigin}${route}`, { headers: { accept: "text/html", "accept-encoding": encoding } });
+    assert(response.status === 404, `${route}: expected 404, got ${response.status}`);
+    assert(response.headers.get("content-type")?.includes("text/html"), `${route}: expected an HTML error page`);
+    assert((await response.text()).includes(`<title>${title} | Cookie Build</title>`), `${route}: missing localized 404 page for ${encoding}`);
+  }
+
   const localizedUrlCount = paths.length * locales.length;
   assert(sitemapUrls.length === localizedUrlCount + articleUrls.length, `sitemap must contain ${localizedUrlCount} localized URLs plus ${articleUrls.length} articles`);
   for (const path of paths) for (const locale of locales) {
@@ -152,7 +167,13 @@ try {
     assert(html.includes(`property="og:url" content="${origin}${path}"`), `${path}: mobile sharing URL`);
   }
 
-  process.stdout.write(`Localized SSR verified: ${routeCount} routes, 1 localized 404, ${localizedUrlCount} sitemap URLs.\n`);
+  if (server) {
+    const requestErrors = serverErrors.split("\n").filter((line) => line.includes("[request error]"));
+    for (const { route } of missingBuilds) {
+      assert(!requestErrors.some((line) => line.includes(route)), `${route}: an expected 404 was logged as a request error`);
+    }
+  }
+  process.stdout.write(`Localized SSR verified: ${routeCount} routes, ${1 + missingBuilds.length} 404s, ${localizedUrlCount} sitemap URLs.\n`);
 } finally {
   server?.kill("SIGTERM");
 }

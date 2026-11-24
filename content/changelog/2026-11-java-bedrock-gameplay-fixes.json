@@ -1,0 +1,8 @@
+{
+  "slug": "november-java-bedrock-gameplay-fixes",
+  "contentType": "changelog",
+  "title": "Correctifs de jeu pour Java et Bedrock",
+  "summary": "Des correctifs dans Minecraft et pour les liens de la galerie Build Battle.",
+  "body": "- Le serveur Java passe à Paper 26.3 build 259, qui ajuste la détection des collisions lors des déplacements.\n- Sur Bedrock, Geyser 2.12.1 build 1308 corrige notamment la fermeture de l’inventaire et le traitement de certaines téléportations.\n- En combat classique, correction d’un bug qui pouvait faire disparaître l’épée pendant un blocage.\n- Les liens vers une construction indisponible affichent à nouveau une page d’erreur lisible dans la galerie Build Battle.",
+  "publishedAt": "2026-11-24T09:00:00Z"
+}

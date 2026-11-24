@@ -31,7 +31,7 @@ const { data: build, error } = await useAsyncData(
   () => `build-embed:${code}:${locale.value.code}`,
   () => api.get(code, locale.value.code),
 );
-if (build.value === null && !error.value) throw createError({ statusCode: 404, statusMessage: "Build not found", fatal: true });
+if (build.value === null && !error.value) throw createError({ statusCode: 404, statusMessage: "Build not found", fatal: import.meta.client });
 
 // The viewer still works when the summary is temporarily unavailable.
 const theme = computed(() => build.value?.theme ?? "Build Battle");

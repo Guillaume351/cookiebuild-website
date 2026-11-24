@@ -141,8 +141,8 @@ const { data: build, error: loadError, refresh } = await useAsyncData(
   () => `build:${code}:${locale.value.code}`,
   () => api.get(code, locale.value.code),
 );
-// api.get resolves null for unknown, hidden or private builds: render a real 404.
-if (build.value === null && !loadError.value) throw createError({ statusCode: 404, statusMessage: "Build not found", fatal: true });
+// A missing build is an expected 404. Only client navigation needs the fatal flag to show the error page.
+if (build.value === null && !loadError.value) throw createError({ statusCode: 404, statusMessage: "Build not found", fatal: import.meta.client });
 if (loadError.value && import.meta.server) {
   const event = useRequestEvent();
   if (event) setResponseStatus(event, 503);
