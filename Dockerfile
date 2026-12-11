@@ -1,5 +1,5 @@
 # Dockerfile
-FROM node:24.18.0-alpine AS build-stage
+FROM node:24.24.0-alpine AS build-stage
 
 # Set working directory
 WORKDIR /app
@@ -18,7 +18,7 @@ ENV NODE_ENV=production
 RUN npm test && npm run typecheck && npm run build
 
 # Production stage
-FROM node:24.18.0-alpine AS production-stage
+FROM node:24.24.0-alpine AS production-stage
 
 WORKDIR /app
 
