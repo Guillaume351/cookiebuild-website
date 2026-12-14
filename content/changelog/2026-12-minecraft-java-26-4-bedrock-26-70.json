@@ -1,0 +1,8 @@
+{
+  "slug": "minecraft-java-26-4-bedrock-26-70",
+  "contentType": "changelog",
+  "title": "Minecraft Java 26.4 et Bedrock 26.70",
+  "summary": "Tu peux rejoindre Cookie Build avec Minecraft Java 26.4 ou Bedrock 26.70 à l’adresse habituelle.",
+  "body": "- Sur Java, ViaVersion 5.13.0 permet de jouer avec le client 26.4. Le serveur reste sur Paper 26.3 et passe au build 277. Les nouveautés de gameplay de la 26.4 ne sont donc pas encore disponibles.\n- Sur Bedrock, Geyser 2.12.2 build 1335 prend en charge la version 26.70.\n- ViaBackwards 5.13.0 et ViaRewind 4.2.1 assurent la compatibilité avec les anciennes versions de Java.",
+  "publishedAt": "2026-12-14T16:55:00Z"
+}
