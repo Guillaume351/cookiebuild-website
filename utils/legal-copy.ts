@@ -22,14 +22,14 @@ export interface LegalTranslation {
 }
 export type TranslatedLegalLocale = Exclude<SiteLocaleCode, "en" | "fr">;
 
-// Translations of the existing September 5, 2026 policies. The original English
+// Translations of the privacy policy and terms. The original English
 // and French text remains in the page templates, including its seller bindings.
 export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
   de: {
     sellerUnavailable: "Cookie Build; Käufe sind derzeit nicht verfügbar",
     businessId: "Unternehmensnummer", vat: "USt-IdNr.", mediator: "Verbraucherschlichtungsstelle",
     privacy: {
-      title: "Datenschutzerklärung", updated: "Gültig und zuletzt aktualisiert: 5. September 2026",
+      title: "Datenschutzerklärung", updated: "Gültig und zuletzt aktualisiert: 15. Dezember 2026",
       sections: [
         { title: "Verantwortlicher und Geltungsbereich", paragraphs: ["Cookie Build wird von Guillaume Claverie betrieben. Er ist für die personenbezogenen Daten verantwortlich, die vom Minecraft-Server, der Website und der Begleit-App von Cookie Build verarbeitet werden. Fragen und Anträge zum Datenschutz richten Sie an support@cookie-build.com. Diese Erklärung gilt für die App, die Website und die Spieldienste."] },
         { title: "Verarbeitete Daten", items: [
@@ -42,6 +42,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Bei Bedarf berechnete Freundesvorschläge aus gemeinsam abgeschlossenen Partien der letzten 30 Tage. Vorschläge zeigen weder Partie, Zeitpunkt, Ergebnis, Online-Status noch letzte Aktivität und schließen bestehende Beziehungen, Blockierungen und Meldungen aus.",
           "Aus aktiven Spielsitzungen abgeleitete Anwesenheit. Sie ist nur für bestätigte Freunde und Mitglieder der aktuellen Gruppe sichtbar, abhängig von der Einstellung Freunde und Gruppe, nur Freunde oder verborgen sowie allen Blockierungen.",
           "Bei aktivierten Benachrichtigungen: Installationskennung, FCM-Token, Plattform, App-Version, Sprache, Berechtigungsstatus, Ruhezeiten, tägliche und wöchentliche Erinnerungen sowie eine optional gewählte Online-Meldung für einen bestätigten Freund. Beliebige Spieler können nicht heimlich verfolgt werden.",
+          "In Version 2.4.0 ist „Mitteilungsstatistik teilen“ auf jedem Gerät standardmäßig ausgeschaltet. Sie können diese Option in den Benachrichtigungseinstellungen unabhängig vom Empfang der Mitteilungen ändern. Ist sie aktiv, übermittelt die App an Cookie Build nur die Kategorie der Mitteilungen, die Sie öffnen oder bei geöffneter App empfangen. Wir zählen Öffnungen und Empfänge im Vordergrund getrennt nach Tag und Kategorie. Version 2.3.0 konnte Öffnungen mit der Mitteilungskennung ohne diese gesonderte Einstellung melden.",
+          "Seit Version 2.2.0 sendet die App zur Fehlerdiagnose automatisch gefilterte Fehlerberichte an Cookie Build, auch bei ausgeschalteter Mitteilungsstatistik. Die technischen Protokolle können Fehlermeldung, Aufrufliste, App-Version, Plattform und aktuelle Bildschirmansicht enthalten. Die App fügt keine Konto-, Spieler- oder Gerätekennung hinzu.",
+          "Die Build Battle-Galerie zeigt öffentliche Bauwerke und die Spielnamen ihrer Ersteller. Im Spiel stellt /bb galerie off Ihre bisherigen Bauwerke auf privat und stoppt die Veröffentlichung neuer Bauwerke. Wenn Sie in der App die Bauwerke eines anderen Spielers ausblenden, bleibt diese Einstellung auf Ihrem Gerät.",
+          "Um doppelte Stimmen zu vermeiden und die Galerie zu moderieren, speichern wir „Gefällt mir“-Angaben und Meldungen mit einem Hashwert. Er wird in der App aus der anonymen Firebase-Nutzerkennung und auf der Website aus einer zufälligen Cookie-Kennung gebildet. Bei Meldungen speichern wir auch den gewählten Grund. Diese Einträge bleiben nach dem Löschen des mobilen Kontos bestehen. Sie werden beim Löschen des Bauwerks entfernt.",
           "Ein begrenzter Zähler für App-Erinnerungen im Spiel und das letzte Anzeigedatum, damit nicht verknüpfte Spieler nicht wiederholt Werbung für die App erhalten.",
           "Solange die alte Version 1.2.3 für ältere Android-Geräte verfügbar ist: Minecraft-Name, Google-Play-Produkte und Kaufverlauf, Kauftoken und Signatur sowie Aufrufinteraktionen des früheren Shops und der Google-App-Indexing-Integration.",
           "Kurzzeitig gespeicherte Sicherheitsinformationen wie IP-bezogene Zähler zur Zugriffsbeschränkung und Betriebsprotokolle.",
@@ -66,7 +70,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Der Zeitpunkt einer Freundschaftsanfrage verhindert erneuten Kontakt für 30 Tage nach Rücknahme oder Ablehnung; er wird nach 90 Tagen gelöscht.",
           "Widerrufene Geräte werden nach 30 Tagen, widerrufene Spielerverknüpfungen nach 12 Monaten gelöscht.",
           "Abgelehnte oder abgelaufene Anfragen und Einladungen sowie beendete Gruppen werden nach 90 Tagen gelöscht.",
-          "Meldungen bleiben bis zu 24 Monate gespeichert, länger nur bei einem offenen Sicherheitsfall oder einer gesetzlichen Pflicht.",
+          "Meldungen über Spieler bleiben bis zu 24 Monate gespeichert, länger nur bei einem offenen Sicherheitsfall oder einer gesetzlichen Pflicht.",
           "Zugestellte Benachrichtigungsaufträge werden nach 90 Tagen, Löschvermerke mobiler Konten nach 30 Tagen entfernt.",
           "Spielergebnisse und Gesamtstatistiken bleiben für öffentliche Ranglisten, Fairplay und Integrität während der Lebensdauer des Servers gespeichert, sofern das Gesetz keine frühere Löschung verlangt.",
           "Tägliche und wöchentliche Ziele, Erfolge, XP, Münzen und die Begrenzung der App-Werbung sind Minecraft-Spieldaten und folgen der Aufbewahrungsdauer der Spielstatistiken.",
@@ -102,7 +106,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
     sellerUnavailable: "Cookie Build; as compras estão indisponíveis no momento",
     businessId: "Identificação da empresa", vat: "IVA", mediator: "Mediador de consumo",
     privacy: {
-      title: "Política de Privacidade", updated: "Em vigor e última atualização: 5 de setembro de 2026",
+      title: "Política de Privacidade", updated: "Em vigor e última atualização: 15 de dezembro de 2026",
       sections: [
         { title: "Responsável e abrangência", paragraphs: ["Cookie Build é operado por Guillaume Claverie, responsável pelos dados pessoais tratados pelo servidor Minecraft, site e aplicativo complementar Cookie Build. Para dúvidas ou solicitações de privacidade, entre em contato com support@cookie-build.com. Esta política abrange o aplicativo, o site e os serviços do jogo."] },
         { title: "Dados que tratamos", items: [
@@ -115,6 +119,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Sugestões de amizade calculadas sob demanda a partir de partidas concluídas em conjunto nos últimos 30 dias. Não mostram partida, horário, pontuação, estado online nem última conexão e excluem relações existentes, bloqueios e denúncias.",
           "Presença derivada de sessões de jogo ativas, disponível apenas a amigos aceitos e membros do grupo atual, conforme a opção amigos e grupo, apenas amigos ou oculto e respeitando todos os bloqueios.",
           "Após optar por notificações: identificador de instalação, token FCM, plataforma, versão do aplicativo, idioma, estado da autorização, horários de silêncio, escolhas de lembretes diários e semanais e alerta online opcional para um amigo aceito. Cookie Build não permite acompanhar silenciosamente jogadores arbitrários.",
+          "Na versão 2.4.0, a opção “Compartilhar estatísticas dos alertas” vem desativada em cada dispositivo. Você pode alterá-la nas configurações de notificações, independentemente da permissão para recebê-las. Se ativada, o aplicativo envia ao Cookie Build apenas a categoria dos alertas que você abre ou recebe com o aplicativo em primeiro plano. Contamos separadamente as aberturas e os recebimentos em primeiro plano por dia e categoria. A versão 2.3.0 podia informar as aberturas com o identificador do alerta sem essa opção separada.",
+          "Desde a versão 2.2.0, o aplicativo envia automaticamente ao Cookie Build relatórios de erro filtrados para diagnosticar problemas, mesmo com as estatísticas dos alertas desativadas. Os registros técnicos podem incluir a mensagem de erro, a pilha de chamadas, a versão do aplicativo, a plataforma e a tela atual. O aplicativo não inclui identificadores de conta, jogador ou dispositivo nesses relatórios.",
+          "A galeria Build Battle mostra as construções públicas e os nomes dos autores no jogo. No jogo, o comando /bb galerie off torna privadas as construções anteriores e suspende a publicação das próximas. Se você ocultar as construções de outro jogador no aplicativo, essa escolha fica apenas no seu dispositivo.",
+          "Para evitar votos duplicados e moderar a galeria, armazenamos as curtidas e denúncias com um hash do identificador anônimo do usuário do Firebase no aplicativo ou de um identificador aleatório de cookie no site. A denúncia inclui o motivo escolhido. Esses registros permanecem após a exclusão da conta móvel e são apagados quando a construção é excluída.",
           "Contador limitado e data da última exibição de lembretes do aplicativo no jogo, para não repetir sua divulgação a jogadores não vinculados.",
           "Enquanto a versão antiga 1.2.3 estiver disponível para dispositivos Android antigos: nome Minecraft, produtos e histórico de compras do Google Play, token e assinatura da compra e interações de visualização usadas pela antiga loja e pela integração Google App Indexing.",
           "Informações de segurança temporárias, como contadores de limitação por IP e registros operacionais.",
@@ -139,7 +147,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "O horário de uma solicitação de amizade impede novo contato por 30 dias após cancelamento ou recusa; é removido após 90 dias.",
           "Dispositivos revogados são removidos após 30 dias; vínculos revogados após 12 meses.",
           "Solicitações e convites recusados ou expirados e registros de grupos encerrados são removidos após 90 dias.",
-          "Denúncias são conservadas por até 24 meses, ou mais enquanto houver caso de segurança ou obrigação legal em aberto.",
+          "Denúncias sobre jogadores são conservadas por até 24 meses, ou mais enquanto houver caso de segurança ou obrigação legal em aberto.",
           "Tarefas de notificação entregues e marcadores de contas excluídas são removidos após 90 e 30 dias, respectivamente.",
           "Resultados e estatísticas agregadas permanecem durante a vida do servidor para classificações públicas, equidade e integridade das partidas, salvo exigência legal de exclusão anterior.",
           "Objetivos diários e semanais, conquistas, XP, moedas e limitador de divulgação do aplicativo são registros de jogo Minecraft e seguem o prazo das estatísticas.",
@@ -175,7 +183,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
     sellerUnavailable: "Cookie Build; покупките в момента не са достъпни",
     businessId: "Идентификатор на дружеството", vat: "ДДС", mediator: "Потребителски медиатор",
     privacy: {
-      title: "Политика за поверителност", updated: "В сила и последно актуализирана: 5 септември 2026 г.",
+      title: "Политика за поверителност", updated: "В сила и последно актуализирана: 15 декември 2026 г.",
       sections: [
         { title: "Администратор и обхват", paragraphs: ["Cookie Build се управлява от Guillaume Claverie, администратор на личните данни, обработвани от Minecraft сървъра, сайта и придружаващото приложение Cookie Build. За въпроси и искания относно поверителността пишете на support@cookie-build.com. Политиката обхваща приложението, сайта и игровите услуги."] },
         { title: "Данни, които обработваме", items: [
@@ -188,6 +196,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Предложения за приятели, изчислени при поискване от съвместно завършени мачове през последните 30 дни. Те не показват мача, часа, резултата, онлайн състоянието или последното влизане и изключват съществуващи отношения, блокирания и сигнали.",
           "Присъствие, получено от активни игрови сесии. Видимо е само за приети приятели и членове на текущата група, според настройката приятели и група, само приятели или скрито и при спазване на всички блокирания.",
           "При разрешени известия: идентификатор на инсталацията, FCM токен, платформа, версия, език, състояние на разрешението, тихи часове, избор на дневни и седмични напомняния и незадължително онлайн известие за избран приет приятел. Cookie Build не позволява тайно следене на произволни играчи.",
+          "Във версия 2.4.0 опцията „Споделяне на статистика за известията“ е изключена по подразбиране на всяко устройство. Можете да я промените в настройките за известия независимо от разрешението за получаването им. Ако я включите, приложението изпраща на Cookie Build само категорията на известията, които отваряте или получавате, докато приложението е на преден план. Броим отделно отварянията и получаванията на преден план по дни и категории. Версия 2.3.0 можеше да съобщава за отварянията с идентификатора на известието без тази отделна настройка.",
+          "От версия 2.2.0 приложението автоматично изпраща на Cookie Build филтрирани отчети за грешки за диагностика на проблеми, дори когато статистиката за известията е изключена. Техническите дневници може да съдържат съобщението за грешка, стека на извикванията, версията на приложението, платформата и текущия екран. Приложението не добавя към отчетите идентификатори на акаунт, играч или устройство.",
+          "Галерията Build Battle показва публичните постройки и имената на авторите им в играта. Командата /bb galerie off в играта прави предишните ви постройки лични и спира публикуването на следващите. Ако скриете постройките на друг играч в приложението, изборът ви се пази само на вашето устройство.",
+          "За да избегнем повторни гласове и да модерираме галерията, пазим харесванията и сигналите с хеш на анонимния потребителски идентификатор във Firebase за приложението или на случаен идентификатор от бисквитка за сайта. Сигналите включват избраната причина. Тези записи остават след изтриването на мобилния акаунт и се премахват при изтриването на постройката.",
           "Ограничен брояч и дата на последното показване на напомнянето за приложението в играта, за да не се повтаря рекламата му на несвързан играч.",
           "Докато старата версия 1.2.3 е достъпна за по-стари Android устройства: Minecraft име, продукти и история на покупките в Google Play, токен и подпис на покупката и взаимодействия при преглед, използвани от стария магазин и Google App Indexing.",
           "Краткосрочни данни за сигурност, като броячи за ограничаване на заявки по IP и оперативни дневници.",
@@ -212,7 +224,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Датата на поканата за приятелство предотвратява повторен контакт за 30 дни след отмяна или отказ; изтрива се след 90 дни.",
           "Оттеглените устройства се премахват след 30 дни; оттеглените връзки с играчи — след 12 месеца.",
           "Отказаните или изтекли заявки и покани и записите за приключили групи се изтриват след 90 дни.",
-          "Сигналите се пазят до 24 месеца или по-дълго, докато има отворен случай за безопасност или законово задължение.",
+          "Сигналите за играчи се пазят до 24 месеца или по-дълго, докато има отворен случай за безопасност или законово задължение.",
           "Доставените задачи за известяване се премахват след 90 дни, а маркерите за изтрити профили — след 30 дни.",
           "Резултатите и обобщените игрови статистики се пазят за срока на съществуване на сървъра за публични класации, честна игра и целостта на мачовете, освен ако законът изисква по-ранно изтриване.",
           "Дневните и седмичните цели, постиженията, XP, монетите и ограничителят на рекламата на приложението са Minecraft игрови записи и следват срока на игровата статистика.",
@@ -248,7 +260,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
     sellerUnavailable: "Cookie Build; फ़िलहाल खरीदारी उपलब्ध नहीं है",
     businessId: "व्यवसाय पहचान संख्या", vat: "वैट", mediator: "उपभोक्ता मध्यस्थ",
     privacy: {
-      title: "गोपनीयता नीति", updated: "प्रभावी और अंतिम अद्यतन: 5 सितंबर 2026",
+      title: "गोपनीयता नीति", updated: "प्रभावी और अंतिम अद्यतन: 15 दिसंबर 2026",
       sections: [
         { title: "डेटा नियंत्रक और दायरा", paragraphs: ["Cookie Build का संचालन Guillaume Claverie करते हैं। वे Cookie Build के Minecraft सर्वर, वेबसाइट और साथी ऐप द्वारा संसाधित व्यक्तिगत डेटा के नियंत्रक हैं। गोपनीयता संबंधी प्रश्नों या अनुरोधों के लिए support@cookie-build.com पर लिखें। यह नीति ऐप, वेबसाइट और गेम सेवाओं पर लागू होती है।"] },
         { title: "हम कौन-सा डेटा संसाधित करते हैं", items: [
@@ -261,6 +273,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "पिछले 30 दिनों में साथ खेले गए पूरे मैचों से माँग पर तैयार मित्र सुझाव। सुझाव मैच, समय, स्कोर, ऑनलाइन स्थिति या अंतिम बार दिखने का समय नहीं बताते और मौजूदा संबंधों, ब्लॉक तथा रिपोर्ट को बाहर रखते हैं।",
           "सक्रिय गेम सत्रों से पता चलने वाली उपस्थिति। यह केवल स्वीकृत मित्रों और वर्तमान समूह के सदस्यों को दिखती है, खिलाड़ी की मित्र और समूह, केवल मित्र या छिपा हुआ सेटिंग तथा सभी ब्लॉक के अनुसार।",
           "सूचनाओं के लिए सहमति देने पर: इंस्टॉलेशन पहचानकर्ता, FCM टोकन, प्लेटफ़ॉर्म, ऐप संस्करण, भाषा, अनुमति की स्थिति, शांत समय, दैनिक और साप्ताहिक रिमाइंडर की पसंद और किसी चुने हुए स्वीकृत मित्र के ऑनलाइन आने का वैकल्पिक अलर्ट। Cookie Build मनमाने खिलाड़ियों का चुपचाप पीछा करने की सुविधा नहीं देता।",
+          "संस्करण 2.4.0 में “सूचनाओं के आँकड़े साझा करें” विकल्प हर डिवाइस पर डिफ़ॉल्ट रूप से बंद है। आप इसे सूचना सेटिंग में बदल सकते हैं। यह विकल्प सूचनाएँ पाने की अनुमति से अलग है। इसे चालू करने पर ऐप, Cookie Build को सिर्फ़ उन सूचनाओं की श्रेणी भेजता है जिन्हें आप खोलते हैं या जो ऐप इस्तेमाल करते समय मिलती हैं। हम हर दिन और हर श्रेणी के लिए इन दोनों घटनाओं की अलग-अलग गिनती करते हैं। संस्करण 2.3.0 में इस अलग विकल्प के बिना भी सूचना खोलने की जानकारी उसकी आईडी के साथ भेजी जा सकती थी।",
+          "संस्करण 2.2.0 से ऐप समस्याओं का पता लगाने के लिए फ़िल्टर की गई त्रुटि रिपोर्ट अपने आप Cookie Build को भेजता है, भले ही सूचनाओं के आँकड़े साझा करना बंद हो। तकनीकी लॉग में त्रुटि संदेश, कॉल स्टैक, ऐप का संस्करण, प्लेटफ़ॉर्म और मौजूदा स्क्रीन का नाम हो सकता है। ऐप इन रिपोर्ट में खाते, खिलाड़ी या डिवाइस की आईडी नहीं जोड़ता।",
+          "Build Battle गैलरी में सार्वजनिक निर्माण और उन्हें बनाने वाले खिलाड़ियों के गेम में इस्तेमाल किए गए नाम दिखते हैं। गेम में /bb galerie off चलाने से आपके पुराने निर्माण निजी हो जाते हैं और नए निर्माण का प्रकाशन रुक जाता है। ऐप में किसी दूसरे खिलाड़ी के निर्माण छिपाने का विकल्प सिर्फ़ आपके डिवाइस पर सहेजा जाता है।",
+          "दोबारा वोट देने से रोकने और गैलरी की निगरानी के लिए हम लाइक और शिकायतों के साथ एक हैश सहेजते हैं। ऐप में यह हैश गुमनाम Firebase उपयोगकर्ता आईडी से और वेबसाइट पर रैंडम कुकी आईडी से बनता है। शिकायत में आपका चुना हुआ कारण भी शामिल होता है। मोबाइल खाता मिटाने के बाद भी ये रिकॉर्ड बने रहते हैं। निर्माण मिटाने पर ये भी मिट जाते हैं।",
           "गेम में ऐप रिमाइंडर का सीमित काउंटर और आखिरी बार दिखाने की तारीख, ताकि लिंक न किए हुए खिलाड़ी को बार-बार ऐप का प्रचार न दिखे।",
           "जब तक पुराने Android डिवाइसों के लिए पुराना संस्करण 1.2.3 उपलब्ध है: Minecraft नाम, Google Play उत्पाद और खरीद इतिहास, खरीद टोकन और हस्ताक्षर, तथा पुराने स्टोर और Google App Indexing में इस्तेमाल हुई ऐप देखने की गतिविधियाँ।",
           "अल्पकालिक सुरक्षा जानकारी, जैसे IP-आधारित अनुरोध सीमा के काउंटर और परिचालन लॉग।",
@@ -285,7 +301,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "मित्र अनुरोध का समय रद्द या अस्वीकार होने के बाद 30 दिन तक दोबारा संपर्क रोकता है; समय का रिकॉर्ड 90 दिन बाद हटता है।",
           "वापस ली गई अनुमति वाले डिवाइस 30 दिन बाद और हटाए गए खिलाड़ी लिंक 12 महीने बाद मिटाए जाते हैं।",
           "अस्वीकृत या समाप्त अनुरोध, आमंत्रण और समाप्त समूहों के रिकॉर्ड 90 दिन बाद हटते हैं।",
-          "रिपोर्ट अधिकतम 24 महीने रखी जाती हैं, या सुरक्षा मामला अथवा कानूनी दायित्व खुला रहने तक अधिक समय के लिए।",
+          "खिलाड़ियों के बारे में रिपोर्ट अधिकतम 24 महीने रखी जाती हैं, या सुरक्षा मामला अथवा कानूनी दायित्व खुला रहने तक अधिक समय के लिए।",
           "पहुँचाई गई सूचनाओं के कार्य 90 दिन बाद और हटाए गए खातों के चिह्न 30 दिन बाद मिटते हैं।",
           "मैच परिणाम और कुल गेम आँकड़े सार्वजनिक रैंकिंग, निष्पक्षता और मैच की अखंडता के लिए सर्वर के जीवनकाल तक रहते हैं, जब तक कानून पहले हटाना अनिवार्य न करे।",
           "दैनिक और साप्ताहिक लक्ष्य, उपलब्धियाँ, XP, सिक्के और ऐप प्रचार की सीमा Minecraft गेम रिकॉर्ड हैं और गेम आँकड़ों की अवधि का पालन करते हैं।",
@@ -324,7 +340,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
   "mediator": "Mediatore dei consumatori",
   "privacy": {
     "title": "Informativa sulla privacy",
-    "updated": "In vigore e ultimo aggiornamento: 5 settembre 2026",
+    "updated": "In vigore e ultimo aggiornamento: 15 dicembre 2026",
     "sections": [
       {
         "title": "Titolare del trattamento e ambito",
@@ -344,6 +360,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Suggerimenti di amicizia calcolati su richiesta dalle partite completate insieme negli ultimi 30 giorni. Non rivelano la partita, l’orario, il risultato, lo stato online o l’ultima attività ed escludono relazioni già esistenti, blocchi e segnalazioni.",
           "Presenza ricavata dalle sessioni di gioco attive, visibile soltanto agli amici confermati e ai membri del gruppo attuale, secondo l’impostazione amici e gruppo, solo amici o nascosta, e nel rispetto dei blocchi.",
           "Se attivi le notifiche: identificatore dell’installazione, token FCM, piattaforma, versione dell’app, lingua, stato dell’autorizzazione, orari di silenzio, promemoria giornalieri e settimanali e, facoltativamente, un avviso quando un amico confermato scelto è online. Non è possibile seguire di nascosto giocatori arbitrari.",
+          "Nella versione 2.4.0, l’opzione “Condividi le statistiche degli avvisi” è disattivata per impostazione predefinita su ogni dispositivo. Puoi cambiare questa opzione nelle impostazioni delle notifiche, indipendentemente dal permesso di riceverle. Se la attivi, l’app invia a Cookie Build solo la categoria degli avvisi che apri o che ricevi con l’app in primo piano. Contiamo separatamente le aperture e le ricezioni in primo piano per giorno e categoria. La versione 2.3.0 poteva comunicare le aperture con l’identificativo dell’avviso senza questa opzione separata.",
+          "Dalla versione 2.2.0 l’app invia automaticamente a Cookie Build rapporti di errore filtrati per diagnosticare i problemi, anche se le statistiche degli avvisi sono disattivate. I registri tecnici possono includere il messaggio di errore, la traccia dello stack, la versione dell’app, la piattaforma e la schermata corrente. L’app non aggiunge identificativi dell’account, del giocatore o del dispositivo a questi rapporti.",
+          "La galleria Build Battle mostra le costruzioni pubbliche e i nomi di gioco degli autori. Nel gioco, il comando /bb galerie off rende private le costruzioni precedenti e sospende la pubblicazione delle successive. Se nascondi le costruzioni di un altro giocatore nell’app, questa scelta resta solo sul tuo dispositivo.",
+          "Per evitare voti doppi e moderare la galleria, salviamo i “Mi piace” e le segnalazioni con un hash dell’identificativo utente anonimo di Firebase nell’app o di un identificativo casuale del cookie sul sito. Le segnalazioni includono il motivo scelto. Questi dati restano memorizzati dopo l’eliminazione dell’account mobile e vengono cancellati quando si elimina la costruzione.",
           "Un contatore limitato dei promemoria in gioco per l’app e la data dell’ultima visualizzazione, per evitare di riproporre continuamente la promozione dell’app ai giocatori non collegati.",
           "Finché la vecchia versione 1.2.3 resta disponibile sui dispositivi Android meno recenti: nome Minecraft, prodotti Google Play e cronologia degli acquisti, token e firma di acquisto e interazioni di visualizzazione del vecchio negozio e dell’integrazione Google App Indexing.",
           "Informazioni di sicurezza conservate per brevi periodi, come contatori di limitazione delle richieste basati sull’IP e registri operativi.",
@@ -383,7 +403,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "La data di una richiesta di amicizia impedisce nuovi contatti per 30 giorni dopo il ritiro o il rifiuto; viene eliminata dopo 90 giorni.",
           "I dispositivi revocati vengono eliminati dopo 30 giorni e i collegamenti dei giocatori revocati dopo 12 mesi.",
           "Richieste e inviti rifiutati o scaduti e gruppi chiusi vengono eliminati dopo 90 giorni.",
-          "Le segnalazioni vengono conservate fino a 24 mesi, più a lungo soltanto per un caso di sicurezza ancora aperto o un obbligo legale.",
+          "Le segnalazioni sui giocatori vengono conservate fino a 24 mesi, più a lungo soltanto per un caso di sicurezza ancora aperto o un obbligo legale.",
           "I lavori di notifica consegnati vengono eliminati dopo 90 giorni e i registri di eliminazione degli account mobili dopo 30 giorni.",
           "Risultati delle partite e statistiche aggregate restano per classifiche pubbliche, correttezza e integrità durante la vita del server, salvo obbligo legale di eliminazione anticipata.",
           "Obiettivi giornalieri e settimanali, traguardi, XP, monete e limiti ai promemoria dell’app sono dati di gioco Minecraft e seguono la conservazione delle statistiche di gioco.",
@@ -508,7 +528,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
   "mediator": "Mediador de consumo",
   "privacy": {
     "title": "Política de privacidad",
-    "updated": "Vigente y actualizada por última vez: 5 de septiembre de 2026",
+    "updated": "Vigente y actualizada por última vez: 15 de diciembre de 2026",
     "sections": [
       {
         "title": "Responsable y ámbito",
@@ -528,6 +548,10 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "Sugerencias de amistad calculadas cuando se solicitan a partir de partidas completadas juntos en los últimos 30 días. Las sugerencias no revelan la partida, su fecha, el resultado, la presencia ni la última actividad, y excluyen relaciones existentes, bloqueos y denuncias.",
           "Presencia derivada de sesiones activas de juego, visible únicamente para amigos aceptados e integrantes del grupo actual, según la preferencia de privacidad: amigos y grupo, solo amigos u oculta, y respetando los bloqueos.",
           "Cuando se activan las notificaciones: identificador de instalación, token FCM, plataforma, versión de la aplicación, idioma, estado de autorización, horas de silencio, preferencias de recordatorios diarios y semanales, y una alerta de conexión opcional elegida para un amigo aceptado. No se permite seguir silenciosamente a jugadores arbitrarios.",
+          "En la versión 2.4.0, la opción «Compartir estadísticas de avisos» está desactivada de forma predeterminada en cada dispositivo. Puedes cambiarla en los ajustes de notificaciones, independientemente del permiso para recibirlas. Si la activas, la aplicación envía a Cookie Build solo la categoría de los avisos que abres o recibes con la aplicación en primer plano. Contamos por separado las aperturas y las recepciones en primer plano por día y categoría. La versión 2.3.0 podía comunicar las aperturas con el identificador del aviso sin este ajuste independiente.",
+          "Desde la versión 2.2.0, la aplicación envía automáticamente a Cookie Build informes de errores filtrados para diagnosticar problemas, incluso si las estadísticas de avisos están desactivadas. Los registros técnicos pueden incluir el mensaje de error, la pila de llamadas, la versión de la aplicación, la plataforma y la pantalla actual. La aplicación no añade identificadores de cuenta, jugador ni dispositivo a estos informes.",
+          "La galería Build Battle muestra las construcciones públicas y los nombres de sus autores en el juego. En el juego, el comando /bb galerie off convierte en privadas tus construcciones anteriores y suspende la publicación de las siguientes. Si ocultas las construcciones de otro jugador en la aplicación, esa elección se guarda solo en tu dispositivo.",
+          "Para evitar votos duplicados y moderar la galería, guardamos los «Me gusta» y las denuncias con un hash del identificador de usuario anónimo de Firebase en la aplicación o de un identificador aleatorio de cookie en el sitio web. Las denuncias incluyen el motivo elegido. Estos registros se conservan al eliminar la cuenta móvil y se borran al eliminar la construcción.",
           "Un contador limitado de recordatorios de la aplicación dentro del juego y la fecha de la última visualización, para no insistir con la promoción a jugadores sin vincular.",
           "Mientras la antigua versión 1.2.3 siga disponible para dispositivos Android antiguos: nombre de Minecraft, productos e historial de compras de Google Play, token y firma de compra, e interacciones de visualización de la antigua tienda e integración de Google App Indexing.",
           "Información de seguridad de corta duración, como contadores de limitación de solicitudes asociados a la IP y registros operativos.",
@@ -567,7 +591,7 @@ export const LEGAL_COPY: Record<TranslatedLegalLocale, LegalTranslation> = {
           "La fecha de una solicitud de amistad impide volver a contactar durante 30 días tras su retirada o rechazo; se elimina a los 90 días.",
           "Los dispositivos revocados se eliminan a los 30 días y las vinculaciones de jugadores revocadas, a los 12 meses.",
           "Las solicitudes e invitaciones rechazadas o caducadas y los grupos finalizados se eliminan a los 90 días.",
-          "Las denuncias se conservan hasta 24 meses, o más tiempo si existe un caso de seguridad abierto o una obligación legal.",
+          "Las denuncias sobre jugadores se conservan hasta 24 meses, o más tiempo si existe un caso de seguridad abierto o una obligación legal.",
           "Los trabajos de notificación entregados se eliminan a los 90 días y los registros de eliminación de cuentas móviles, a los 30 días.",
           "Los resultados de partidas y las estadísticas agregadas se conservan durante la vida del servidor para clasificaciones públicas, juego limpio e integridad, salvo que la ley exija eliminarlos antes.",
           "Los objetivos diarios y semanales, logros, XP, monedas y límites de promoción de la aplicación son datos de juego de Minecraft y siguen la conservación de las estadísticas de juego.",

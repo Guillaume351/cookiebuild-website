@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { LEGAL_COPY, legalTranslation } from "../utils/legal-copy";
 import { SITE_LOCALES } from "../utils/site-locales";
 
-function originalSectionsHash(source: string, language: string) {
+function originalSections(source: string, language: string) {
   const sections: string[] = [];
   function walk(node: RootNode | TemplateChildNode) {
     if (node.type === NodeTypes.ELEMENT && node.tag === "section"
@@ -19,7 +19,7 @@ function originalSectionsHash(source: string, language: string) {
     }
   }
   walk(parse(source));
-  return createHash("sha256").update(sections.join("\n")).digest("hex");
+  return sections.join("\n");
 }
 
 describe("complete legal-page translations", () => {
@@ -32,7 +32,7 @@ describe("complete legal-page translations", () => {
       const copy = legalTranslation(locale.code)!;
       expect(copy.privacy.sections).toHaveLength(8);
       expect(copy.terms.sections).toHaveLength(9);
-      expect(copy.privacy.sections[1]?.items).toHaveLength(13);
+      expect(copy.privacy.sections[1]?.items).toHaveLength(17);
       expect(copy.privacy.sections[2]?.items).toHaveLength(6);
       expect(copy.privacy.sections[4]?.items).toHaveLength(13);
       expect(copy.terms.sections[2]?.items).toHaveLength(5);
@@ -60,11 +60,26 @@ describe("complete legal-page translations", () => {
     }
   });
 
+  it("distinguishes notification counts, automatic error reports and gallery data in each language", async () => {
+    const source = await readFile(new URL("../pages/privacy.vue", import.meta.url), "utf8");
+    for (const { code } of SITE_LOCALES) {
+      const items = legalTranslation(code)?.privacy.sections[1]?.items
+        ?? Array.from(originalSections(source, code).matchAll(/<li>([^<]+)<\/li>/g), (match) => match[1]!);
+      const [notifications, errors, gallery, votes] = items.slice(9, 13);
+      expect(notifications, code).toContain("2.4.0");
+      expect(notifications, code).toContain("2.3.0");
+      expect(errors, code).toContain("2.2.0");
+      expect(gallery, code).toContain("Build Battle");
+      expect(gallery, code).toContain("/bb galerie off");
+      expect(votes, code).toContain("Firebase");
+    }
+  });
+
   it("preserves the existing English and French clauses and seller fields byte for byte", async () => {
     const expected = {
       privacy: {
-        en: "f2fa119c2bcae031c8f47ed6ba2acecaf16e90525ed6195dd0f52bfde8a7ea42",
-        fr: "cadd3191547c7e0a42d25bcf0ea6d08e265f2082d56481b8cbfbf6bddd313f19",
+        en: "06750f8149f136b6a07f91b52c8438a3b1450c54487ad08ab064bcc11ceba542",
+        fr: "c94d1488d718781258533a491cb3e19f62fedb5e41c922caf3afaa7db7b6fec0",
       },
       terms: {
         en: "d6b6ce90322d77b6b4a013cb3b9a52349fda704b6eb915ee81519ba10b5efcb8",
@@ -74,7 +89,8 @@ describe("complete legal-page translations", () => {
     for (const page of ["privacy", "terms"] as const) {
       const source = await readFile(new URL(`../pages/${page}.vue`, import.meta.url), "utf8");
       for (const language of ["en", "fr"] as const) {
-        expect(originalSectionsHash(source, language)).toBe(expected[page][language]);
+        const digest = createHash("sha256").update(originalSections(source, language)).digest("hex");
+        expect(digest).toBe(expected[page][language]);
       }
       expect(source).not.toContain("LanguageFallbackNotice");
       expect(source).not.toContain("v-html");

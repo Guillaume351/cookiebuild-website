@@ -1,0 +1,8 @@
+{
+  "slug": "mobile-2-4-0-invitations-et-galerie",
+  "contentType": "changelog",
+  "title": "Cookie Build 2.4.0 sur mobile · Invitations et galerie Build Battle",
+  "summary": "La mise à jour pour Android et iOS facilite les parties entre amis. Tu peux consulter le guide sans lier ton profil Minecraft, partager une Soirée Cookie et retrouver une création publique par son code.",
+  "body": "- Depuis l’accueil, touche « Jouer » pour retrouver les accès Java et Bedrock. Si les chiffres datent d’au moins 90 secondes, ils disparaissent et le guide reste accessible.\n- Choisis « Inviter des amis » pour partager une Soirée Cookie. Le lien indique le jeu et affiche l’heure locale de chaque invité.\n- Dans « Galerie », choisis « Saisir un code de création ». Colle le lien Cookie Build ou saisis le code en respectant les majuscules. Seules les créations publiques s’ouvrent avec ce code.\n- Si ta connexion se coupe pendant que tu réponds à un appel, touche « Vérifier ma réponse » pour savoir si elle a été enregistrée sans la renvoyer. Si l’appel a expiré, tu peux encore consulter le guide et le prochain rendez-vous.\n- Le partage des statistiques des alertes est désactivé par défaut. Tu peux recevoir les appels de joueurs sans activer ce partage.",
+  "publishedAt": "2026-12-15T15:53:00Z"
+}

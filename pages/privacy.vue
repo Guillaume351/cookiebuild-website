@@ -4,7 +4,7 @@
     <section v-if="locale.code === 'en'" id="english" lang="en" class="space-y-8 scroll-mt-8">
       <header>
         <h1 class="mb-3 text-4xl font-bold text-white">Privacy Policy</h1>
-        <p>Effective and last updated: September 5, 2026</p>
+        <p>Effective and last updated: December 15, 2026</p>
       </header>
 
       <section>
@@ -29,6 +29,10 @@
           <li>Friend suggestions calculated on demand from completed matches shared in the last 30 days. Suggestions do not expose the match, time, score, online state, or last-seen time, and exclude existing relationships, blocks, and reports.</li>
           <li>Presence derived from active game sessions. It is available only to accepted friends and current party members, subject to the player’s friends-and-party, friends-only, or hidden setting and all blocks.</li>
           <li>For opted-in notifications: installation ID, FCM token, platform, app version, locale, authorization state, quiet hours, daily/weekly reminder choices, and an optional online alert selected for an accepted friend. Cookie Build does not support silently following arbitrary players.</li>
+          <li>In version 2.4.0, “Share notification statistics” is off by default on each device. You can change it in notification settings separately from permission to receive alerts. When enabled, the app sends Cookie Build only the notification category when you open a notification or when one arrives while the app is in the foreground. We count these events separately by day and category. Version 2.3.0 could report openings with a notification ID without this separate setting.</li>
+          <li>Since version 2.2.0, the app automatically sends filtered error reports to Cookie Build to diagnose problems, even when notification statistics are off. Our technical logs may include the error message, stack trace, app version, platform and current screen. The app adds no account, player or device ID to these reports.</li>
+          <li>The Build Battle gallery shows public builds and their creators’ in-game names. In the game, /bb galerie off makes your past builds private and stops new ones from being published. If you hide another player’s builds in the app, that choice stays on your device.</li>
+          <li>To prevent duplicate votes and moderate the gallery, we store likes and reports with a hash of the anonymous Firebase user ID in the app or of a random cookie ID on the website. Reports include the reason you select. Deleting your mobile account leaves these records in place. Deleting the build removes them.</li>
           <li>A limited in-game app-reminder counter and last-display date, used to avoid repeatedly promoting the app to an unlinked player.</li>
           <li>While legacy version 1.2.3 remains available to older Android devices: Minecraft nickname, Google Play product and purchase history, purchase token and signature, and app-view interactions used by the former shop and Google App Indexing integration.</li>
           <li>Short-lived security information such as IP-based rate-limit counters and operational logs.</li>
@@ -82,7 +86,7 @@
           <li>A friend-request timestamp prevents repeat contact for 30 days after a request is cancelled or declined; the timestamp is removed after 90 days.</li>
           <li>Revoked devices are removed after 30 days; revoked player links after 12 months.</li>
           <li>Declined/expired requests, invitations, and ended-party records are removed after 90 days.</li>
-          <li>Reports are kept for up to 24 months, or longer while a safety case or legal obligation remains open.</li>
+          <li>Reports about players are kept for up to 24 months, or longer while a safety case or legal obligation remains open.</li>
           <li>Delivered notification jobs and deleted-account tombstones are removed after 90 days and 30 days respectively.</li>
           <li>Match results and aggregate gameplay statistics remain for the life of the server for public leaderboards, fair-play, and match integrity, unless law requires earlier deletion.</li>
           <li>Daily/weekly goal progress, achievements, XP, coins, and the app-promotion limiter are Minecraft gameplay records and follow the game-statistics retention period.</li>
@@ -135,7 +139,7 @@
     <section v-if="locale.code === 'fr'" id="francais" lang="fr" class="space-y-8 scroll-mt-8">
       <header>
         <h1 class="mb-3 text-4xl font-bold text-white">Politique de confidentialité</h1>
-        <p>Applicable et mise à jour le 5 septembre 2026</p>
+        <p>Applicable et mise à jour le 15 décembre 2026</p>
       </header>
 
       <section>
@@ -159,13 +163,17 @@
           <li>Suggestions d’amis calculées à la demande depuis les parties terminées jouées ensemble pendant les 30 derniers jours. Ni partie, heure, score, présence ou dernière connexion n’est affiché, et les relations, blocages et signalements sont exclus.</li>
           <li>Présence déduite des sessions actives, visible uniquement par les amis acceptés et membres du groupe actuel, selon le réglage amis et groupe, amis uniquement ou masqué, et dans le respect des blocages.</li>
           <li>Après accord pour les notifications : identifiant d’installation, jeton FCM, plateforme, version, langue, autorisation, heures calmes, rappels quotidiens/hebdomadaires et alerte activée pour un ami accepté. Il n’existe aucun suivi silencieux d’un joueur arbitraire.</li>
+          <li>Dans la version 2.4.0, l’option « Partager les statistiques des alertes » est désactivée par défaut sur chaque appareil. Vous pouvez la modifier dans les réglages des notifications, indépendamment de l’autorisation de les recevoir. Si vous l’activez, l’app transmet uniquement la catégorie de l’alerte à Cookie Build à chaque ouverture et à chaque réception au premier plan. Nous comptons ces deux actions séparément par jour et par catégorie. La version 2.3.0 pouvait signaler les ouvertures avec l’identifiant de l’alerte, sans ce réglage distinct.</li>
+          <li>Depuis la version 2.2.0, l’app envoie automatiquement à Cookie Build des rapports d’erreur filtrés pour diagnostiquer les incidents, même si les statistiques des alertes sont désactivées. Les journaux techniques peuvent contenir le message d’erreur, la pile d’appels, la version de l’app, la plateforme et l’écran concerné. L’app n’y ajoute aucun identifiant de compte, de joueur ou d’appareil.</li>
+          <li>La galerie Build Battle affiche les créations publiques et les pseudos de leurs auteurs. En jeu, la commande /bb galerie off rend vos créations précédentes privées et suspend la publication des suivantes. Si vous masquez les créations d’un autre joueur dans l’app, ce choix reste sur votre appareil.</li>
+          <li>Pour éviter les votes en double et modérer la galerie, nous enregistrons les mentions « J’aime » et les signalements avec une empreinte de l’identifiant Firebase anonyme dans l’app ou d’un identifiant aléatoire de cookie sur le site. Les signalements incluent le motif choisi. Ces données restent enregistrées après la suppression du compte mobile et sont effacées à la suppression de la création.</li>
           <li>Compteur limité et date du dernier rappel de l’app en jeu, afin de ne pas répéter sa promotion auprès d’un joueur non associé.</li>
           <li>Tant que l’ancienne version 1.2.3 reste disponible sur de vieux appareils Android : pseudo Minecraft, produit et historique d’achat Google Play, jeton et signature d’achat, ainsi que les interactions de consultation utilisées par l’ancienne boutique et Google App Indexing.</li>
           <li>Données de sécurité temporaires, notamment les compteurs de limitation par IP et journaux techniques.</li>
           <li>Pour le commerce web : UUID et pseudo Minecraft de la session, hash du jeton de session, références commande/produit, prix total et devise, identifiants et statuts Stripe client/Checkout/abonnement/paiement/facture/charge/remboursement/litige, source d’accès, historique, ainsi que texte, version et dates des CGV, consentements de livraison immédiate, renonciation, résiliation et rétractation.</li>
         </ul>
         <p class="mt-3">
-          L’app actuelle n’utilise ni identifiant publicitaire, ni suivi inter-apps, ni Analytics,
+          L’app actuelle n’utilise ni identifiant publicitaire, ni suivi inter-apps, ni Firebase Analytics,
           ni Crashlytics, ni localisation précise, contacts, caméra, microphone ou paiement.
           L’ancienne version 1.2.3 transmettait ses demandes de boutique sans chiffrement ; la mise
           à jour remplace cette implémentation sur les appareils compatibles. Cette phrase concerne uniquement l’app mobile. Les paiements web sont hébergés par Stripe, qui traite les coordonnées, l’adresse de facturation et les données de carte/paiement. Cookie Build ne reçoit ni ne stocke le numéro complet de carte ou son cryptogramme.
@@ -216,7 +224,7 @@
           <li>La date d’une demande d’ami empêche de recontacter la même personne pendant 30 jours après une annulation ou un refus ; elle est supprimée après 90 jours.</li>
           <li>Appareils révoqués : 30 jours ; associations révoquées : 12 mois.</li>
           <li>Demandes, invitations refusées/expirées et groupes terminés : 90 jours.</li>
-          <li>Signalements : 24 mois, davantage uniquement pour un dossier encore ouvert ou une obligation légale.</li>
+          <li>Les signalements de joueurs sont conservés jusqu’à 24 mois, davantage uniquement pour un dossier encore ouvert ou une obligation légale.</li>
           <li>Tâches de notification livrées : 90 jours ; marqueur de compte supprimé : 30 jours.</li>
           <li>Résultats et statistiques agrégées : pendant la durée de vie du serveur pour le classement, l’équité et l’intégrité des matchs.</li>
           <li>Objectifs quotidiens/hebdomadaires, succès, XP, pièces et limiteur de promotion de l’app : données de jeu conservées selon la même durée que les statistiques Minecraft.</li>
