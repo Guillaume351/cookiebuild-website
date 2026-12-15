@@ -3,7 +3,7 @@
     <!-- Hero Section -->
     <section
       aria-labelledby="home-title"
-      class="relative overflow-hidden rounded-3xl bg-gray-900 text-center text-white shadow-2xl"
+      class="relative -mt-6 overflow-hidden rounded-3xl bg-gray-900 text-center text-white shadow-2xl md:mt-0"
       :class="seasonalHeroClass"
     >
       <img
@@ -102,16 +102,19 @@
       </div>
 
       <div class="relative z-20 mx-auto max-w-5xl px-4 py-8 sm:px-7 md:py-14">
-        <p class="mb-3 text-sm font-black uppercase tracking-[0.23em] text-orange-300 drop-shadow">
+        <p class="mb-3 hidden text-sm font-black uppercase tracking-[0.23em] text-orange-300 drop-shadow sm:block">
           Cookie Build <span aria-hidden="true">🍪</span>
         </p>
-        <h1 id="home-title" class="mx-auto max-w-4xl text-3xl font-extrabold tracking-tight drop-shadow-lg md:text-5xl">
+        <h1 id="home-title" class="mx-auto max-w-4xl text-2xl font-extrabold leading-7 tracking-tight drop-shadow-lg min-[360px]:text-[28px] min-[360px]:leading-8 md:text-5xl">
           {{ copy.home.h1 }}
         </h1>
-        <p class="mx-auto mt-4 max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow-md md:text-lg">
-          {{ play.intro }}
-        </p>
-        <JoinActions placement="home" class="mt-5 [&>div]:justify-center" />
+        <JoinActions placement="home" class="mt-4 [&>div]:justify-center">
+          <template #intro>
+            <p class="mx-auto max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow-md md:mb-2 md:text-lg">
+              {{ play.intro }}
+            </p>
+          </template>
+        </JoinActions>
         <PlayChoices class="mt-4" />
         <SessionLink class="mt-5" />
         <PlayerCounter class="mx-auto mt-4 w-fit" />

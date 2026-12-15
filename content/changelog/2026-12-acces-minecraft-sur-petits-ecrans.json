@@ -1,0 +1,8 @@
+{
+  "slug": "acces-minecraft-sur-petits-ecrans",
+  "contentType": "changelog",
+  "title": "Rejoindre Cookie Build sur un petit écran",
+  "summary": "Sur téléphone, les accès Bedrock et Java passent sous le titre du jeu ou l’heure du rendez-vous.",
+  "body": "Sur l’accueil, les pages de jeu et les invitations, tu peux maintenant ajouter le serveur sur Bedrock ou copier l’adresse Java avant de lire les explications. Sur les écrans les plus courts, les deux boutons sont côte à côte.\n\nLe choix de la mesure d’audience prend moins de place. Tu peux toujours la refuser ou l’accepter, puis changer d’avis en bas de page. Les deux accès au jeu restent disponibles quel que soit ton choix.",
+  "publishedAt": "2026-12-15T11:43:00Z"
+}

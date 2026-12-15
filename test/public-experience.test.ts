@@ -95,6 +95,33 @@ describe("public experience", () => {
     expect(consent).toContain("analytics.setConsent('granted')");
   });
 
+  it("keeps the mobile join actions grouped ahead of the long description", async () => {
+    const actions = await source("../components/JoinActions.vue");
+    const [home, game, invite] = await Promise.all([
+      source("../pages/index.vue"), source("../components/GameLandingPage.vue"), source("../pages/invite.vue"),
+    ]);
+    for (const [view, intro] of [[home, "play.intro"], [game, "game.heroIntro"], [invite, "play.account"]] as const) {
+      const slot = view.split("<template #intro>")[1]?.split("</template>")[0];
+      expect(slot).toContain(intro);
+    }
+    expect(actions).toContain('<slot name="intro"');
+    expect(actions).toMatch(/join-buttons order-first[^"]+md:order-none/);
+    expect(actions).toMatch(/max-height: 41rem[\s\S]+grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+    expect(actions.match(/data-edition="(?:java|bedrock)"[\s\S]*?class="[^"]*min-h-12/g)).toHaveLength(2);
+  });
+
+  it("presents the same size, emphasis and first-level access for each consent choice", async () => {
+    const view = await source("../components/AnalyticsConsent.vue");
+    const choices = [...view.matchAll(/<button[^>]+class="([^"]+)"[^>]+setConsent\('([a-z]+)'\)/g)];
+    expect(choices.map((choice) => choice[2])).toEqual(["denied", "granted"]);
+    const sizes = choices.map((choice) => choice[1]);
+    expect(new Set(sizes).size).toBe(1);
+    expect(sizes.at(0)).toContain("min-h-11");
+    expect(view).toContain("consentCopy.description");
+    expect(view).toContain("localizePath('/privacy')");
+    expect(view).toContain("overflow-y-auto");
+  });
+
   it("exposes the cosmetics inventory without technical preview claims", async () => {
     const [catalog, history, header] = await Promise.all([
       source("../pages/shop/index.vue"), source("../pages/shop/history.vue"), source("../components/AppHeader.vue"),

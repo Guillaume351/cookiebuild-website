@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-16">
-    <section class="relative overflow-hidden rounded-3xl border border-orange-500/20 bg-zinc-950 text-white shadow-2xl">
+    <section class="relative -mt-6 overflow-hidden rounded-3xl border border-orange-500/20 bg-zinc-950 text-white shadow-2xl md:mt-0">
       <img
         v-if="game.heroImage"
         :src="game.heroImage"
@@ -11,19 +11,24 @@
       <div v-else class="hero-lobby absolute inset-0 bg-cover bg-center opacity-30"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/90 to-orange-950/60"></div>
 
-      <div class="relative px-5 py-7 md:px-12 md:py-12">
-        <NuxtLink :to="localizePath('/games')" class="mb-4 inline-flex text-sm font-bold text-orange-300 hover:text-orange-200">
-          {{ copy.gameUi.allGames }}
-        </NuxtLink>
-        <div class="max-w-4xl">
-          <div class="mb-5 flex items-center gap-3">
-            <img :src="game.icon" alt="" width="44" height="44" class="h-11 w-11" />
+      <div class="relative px-3 pb-6 pt-2 min-[360px]:px-4 md:px-12 md:py-12">
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 md:mb-5 md:flex-col md:items-start md:gap-4">
+          <NuxtLink :to="localizePath('/games')" class="inline-flex min-h-11 items-center text-sm font-bold text-orange-300 hover:text-orange-200 md:min-h-0">
+            <span class="md:hidden">← {{ copy.navigation.games }}</span>
+            <span class="hidden md:inline">{{ copy.gameUi.allGames }}</span>
+          </NuxtLink>
+          <div class="flex items-center gap-2 md:gap-3">
+            <img :src="game.icon" alt="" width="44" height="44" class="hidden h-7 w-7 min-[380px]:block md:h-11 md:w-11" />
             <Badge class="bg-green-600 hover:bg-green-600">{{ game.badgeLabel || copy.gameUi.available }}</Badge>
           </div>
-          <h1 class="text-3xl font-black tracking-tight text-white md:text-5xl">{{ game.h1 }}</h1>
-          <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-200 md:text-xl">{{ game.heroIntro }}</p>
-
-          <JoinActions placement="game" class="mt-5" />
+        </div>
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-black leading-7 tracking-tight text-white min-[360px]:text-[28px] min-[360px]:leading-8 md:text-5xl">{{ game.h1 }}</h1>
+          <JoinActions placement="game" class="mt-3 md:mt-4">
+            <template #intro>
+              <p class="max-w-3xl text-base leading-relaxed text-zinc-200 md:mb-2 md:text-xl">{{ game.heroIntro }}</p>
+            </template>
+          </JoinActions>
           <SessionLink :mode="playMode(game.slug) ?? 'buildbattles'" class="mt-4" />
           <PlayerCounter class="mt-4 w-fit" />
         </div>

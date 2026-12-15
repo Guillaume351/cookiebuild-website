@@ -1,18 +1,21 @@
 <template>
   <div class="mx-auto max-w-5xl space-y-6">
-    <section class="grid overflow-hidden rounded-3xl border border-orange-400/30 bg-zinc-950 text-white shadow-xl md:grid-cols-[1fr_auto]">
-      <div class="relative min-w-0 bg-gradient-to-br from-orange-950/60 to-zinc-950 p-5 sm:p-9">
-        <p class="mb-3 text-sm font-bold uppercase tracking-widest text-orange-300">Cookie Build · {{ play.play }}</p>
+    <section class="-mt-6 grid overflow-hidden rounded-3xl border border-orange-400/30 bg-zinc-950 text-white shadow-xl md:mt-0 md:grid-cols-[1fr_auto]">
+      <div class="relative min-w-0 bg-gradient-to-br from-orange-950/60 to-zinc-950 p-3 min-[360px]:p-4 sm:p-9">
+        <p class="mb-3 hidden text-sm font-bold uppercase tracking-widest text-orange-300 sm:block">Cookie Build · {{ play.play }}</p>
         <h1 class="text-3xl font-black tracking-tight sm:text-5xl">{{ game.name }}</h1>
         <p v-if="expired" role="status" class="mt-4 font-bold text-amber-300">{{ play.expired }}</p>
-        <div v-if="chosen" class="mt-4">
+        <div v-if="chosen" class="mt-2 sm:mt-4">
           <p class="font-semibold text-emerald-300">{{ live(chosen) ? play.live : play.next }}</p>
-          <time :datetime="chosen.startsAt" class="mt-1 block text-lg font-bold">{{ time(chosen) }}</time>
+          <time :datetime="chosen.startsAt" class="mt-1 block font-bold sm:text-lg">{{ time(chosen) }}</time>
         </div>
         <p v-else-if="!pending" class="mt-4 text-amber-200">{{ play.noDate }}</p>
         <button v-if="error" class="min-h-11 font-bold underline" @click="refresh()">{{ play.retry }}</button>
-        <p class="mt-4 max-w-xl text-zinc-300">{{ play.account }}</p>
-        <JoinActions placement="invite" class="mt-5" />
+        <JoinActions placement="invite" class="mt-3 md:mt-4">
+          <template #intro>
+            <p class="max-w-xl text-zinc-300 md:mb-2">{{ play.account }}</p>
+          </template>
+        </JoinActions>
       </div>
       <aside class="flex flex-col items-start justify-center gap-3 border-t border-orange-300/10 bg-zinc-900/60 p-5 sm:p-8 md:max-w-xs md:border-l md:border-t-0">
         <img :src="game.icon" alt="" width="56" height="56" />
