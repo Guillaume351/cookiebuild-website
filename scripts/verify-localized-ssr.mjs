@@ -156,6 +156,15 @@ try {
     assert(!sitemapUrls.includes(origin + route), `${route}: invitations must not be in the sitemap`);
     routeCount += 1;
   }
+  // Verify direct Nitro compression locally. Reverse proxies may renegotiate it.
+  if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(localOrigin).hostname)) {
+    for (const encoding of ["gzip", "br"]) {
+      const response = await fetch(`${localOrigin}/fr`, { headers: { accept: "text/html", "accept-encoding": encoding } });
+      assert(response.status === 200, `/fr: expected 200 for ${encoding}`);
+      assert(response.headers.get("content-encoding") === encoding, `/fr: missing ${encoding} compression`);
+      assert((await response.text()).includes('lang="fr"'), `/fr: unreadable HTML for ${encoding}`);
+    }
+  }
   const missing = await fetch(`${localOrigin}/bg/not-a-cookie-build-page`);
   assert(missing.status === 404, `localized catch-all expected 404, got ${missing.status}`);
 

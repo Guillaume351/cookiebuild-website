@@ -17,6 +17,8 @@ export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV !== "production" },
   modules: ["@nuxtjs/tailwindcss", "shadcn-nuxt"],
   nitro: { compressPublicAssets: true },
+  // Nuxt transforms unctx for SSR. Vite must bundle it to avoid an external module conflict.
+  vite: { ssr: { noExternal: ["unctx"] } },
   hooks: {
     "pages:resolved": addLocalizedPreviewAliases,
   },

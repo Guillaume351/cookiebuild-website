@@ -1,6 +1,6 @@
 import { promisify } from "node:util";
 import { brotliCompress, constants, gzip } from "node:zlib";
-import { getRequestHeader, getRequestURL } from "h3";
+import { getRequestHeader } from "h3";
 import { appendVaryAcceptEncoding, negotiateHtmlEncoding } from "../../utils/http-compression";
 
 const brotli = promisify(brotliCompress);
@@ -14,8 +14,9 @@ const MIN_COMPRESSIBLE_BYTES = 1024;
  */
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook("render:response", async (response, { event }) => {
-    // Nuxt reads this internal error response as text before sending it to the browser.
-    if (getRequestHeader(event, "x-nuxt-error") === "true" && getRequestURL(event).pathname.endsWith("/__nuxt_error")) return;
+    // Nuxt reads the internal error render as text. Its server-side context
+    // identifies that render independently of the browser's URL and headers.
+    if (event.context.nuxt?.["~rendering-error"] === true) return;
 
     const headers = (response.headers ??= {}) as Record<string, string | string[] | number | undefined>;
     const contentType = String(headers["content-type"] ?? headers["Content-Type"] ?? "");
