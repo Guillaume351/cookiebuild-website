@@ -21,6 +21,7 @@ import {
   type NotificationAudience,
   type NotificationPreferenceKind,
 } from "../utils/mobile-notification";
+import { localizedRallyMessages } from "../utils/rally-copy";
 import { recordRallyCounts } from "./mobile-engagement-counters";
 import { rallyDeliveryCounts, remainingRallyMs } from "../utils/rally-delivery";
 import { completeFirebaseIdentityDeletion } from "./mobile-account";
@@ -259,6 +260,7 @@ async function recipientsFor(
       deviceId: mobileDevices.id,
       platform: mobileDevices.platform,
       fcmToken: mobileDevices.fcmToken,
+      locale: mobileDevices.locale,
       timezone: sql<
         string | null
       >`coalesce(${mobileDevices.timezone}, ${mobileUsers.timezone})`,
@@ -475,14 +477,17 @@ async function deliverNotification(
     }
     const batch = recipients.slice(offset, offset + FCM_BATCH_SIZE);
     try {
+      const message = multicastMessage(
+        row,
+        batch.map((recipient) => recipient.fcmToken),
+        payload,
+      );
+      const localized = isRally
+        ? localizedRallyMessages(message, batch.map((recipient) => recipient.locale))
+        : null;
+      const messaging = getMessaging(firebaseApp());
       const response = await timeout(
-        getMessaging(firebaseApp()).sendEachForMulticast(
-          multicastMessage(
-            row,
-            batch.map((recipient) => recipient.fcmToken),
-            payload,
-          ),
-        ),
+        localized ? messaging.sendEach(localized) : messaging.sendEachForMulticast(message),
         config.sendTimeoutMs,
       );
       response.responses.forEach((item, index) => {

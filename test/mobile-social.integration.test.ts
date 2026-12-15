@@ -4,6 +4,9 @@ import postgres, { type Sql } from "postgres";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const firebaseMessaging = vi.hoisted(() => ({
+  sendEach: vi.fn(async (messages: { token: string }[]) => ({
+    responses: messages.map(() => ({ success: true })),
+  })),
   sendEachForMulticast: vi.fn(async (message: { tokens: string[] }) => ({
     responses: message.tokens.map(() => ({ success: true })),
   })),
@@ -14,6 +17,7 @@ const h3Mocks = vi.hoisted(() => ({
 
 vi.mock("firebase-admin/messaging", () => ({
   getMessaging: () => ({
+    sendEach: firebaseMessaging.sendEach,
     sendEachForMulticast: firebaseMessaging.sendEachForMulticast,
   }),
 }));
@@ -799,8 +803,11 @@ integration("mobile social service", () => {
     `;
     await setupSql`
       INSERT INTO mobile_devices
-        (mobile_user_id, installation_id, platform, fcm_token, notifications_authorized)
-      SELECT id, 'admin-call-install', 'android', 'admin-call-token', true
+        (mobile_user_id, installation_id, platform, fcm_token, notifications_authorized, locale)
+      SELECT id, 'admin-call-install', 'android', 'admin-call-token', true, 'fr-FR'
+        FROM mobile_users WHERE firebase_uid = ${responder}
+      UNION ALL
+      SELECT id, 'admin-call-ios', 'ios', 'admin-call-ios-token', true, 'en-AU'
         FROM mobile_users WHERE firebase_uid = ${responder}
     `;
     const id = "ab3233cd-20d2-4d15-b093-2caaf4cd7774";
@@ -826,18 +833,45 @@ integration("mobile social service", () => {
     // Reapplying the release DDL keeps existing calls and grants no new consent.
     await setupSql.unsafe(await readFile(new URL("../drizzle/0029_rally_delivery.sql", import.meta.url), "utf8"));
     firebaseMessaging.sendEachForMulticast.mockClear();
+    firebaseMessaging.sendEach.mockClear();
+    firebaseMessaging.sendEach.mockImplementationOnce(async (messages) => ({
+      responses: messages.map(({ token }) => token === "admin-call-token"
+        ? { success: false, error: { code: "messaging/server-unavailable" } }
+        : { success: true }),
+    }));
     await notificationOutbox.processMobileNotificationOutbox({
       batchSize: 10, concurrency: 1, maxAttempts: 3, staleLockSeconds: 60, sendTimeoutMs: 5_000,
     });
-    expect(firebaseMessaging.sendEachForMulticast).toHaveBeenCalledWith(
+    expect(firebaseMessaging.sendEachForMulticast).not.toHaveBeenCalled();
+    expect(firebaseMessaging.sendEach).toHaveBeenCalledTimes(1);
+    expect(firebaseMessaging.sendEach).toHaveBeenCalledWith(expect.arrayContaining([
       expect.objectContaining({
-        tokens: expect.arrayContaining(["admin-call-token"]),
+        token: "admin-call-token",
         data: expect.objectContaining({ source: "admin", rallyId: id }),
+        notification: { title: "On cherche du monde pour BedWars", body: "1 en file · Encore 1 pour lancer la partie." },
       }),
-    );
-    const messages = JSON.stringify(firebaseMessaging.sendEachForMulticast.mock.calls);
+      expect.objectContaining({
+        token: "admin-call-ios-token",
+        data: expect.objectContaining({ source: "admin", rallyId: id }),
+        notification: { title: "Players needed for BedWars", body: "1 queued, 1 more needed to start." },
+      }),
+    ]));
+    const messages = JSON.stringify(firebaseMessaging.sendEach.mock.calls);
+    expect(messages).not.toContain("fr-FR");
     expect(messages).not.toContain(target.name);
     expect(messages).not.toContain("rally-disabled-token");
+    await setupSql`UPDATE mobile_notification_outbox SET available_at = now() WHERE id = ${outbox!.id}`;
+    await expect(notificationOutbox.processMobileNotificationOutbox({
+      batchSize: 10, concurrency: 1, maxAttempts: 3, staleLockSeconds: 60, sendTimeoutMs: 5_000,
+    })).resolves.toBe(1);
+    expect(firebaseMessaging.sendEach).toHaveBeenCalledTimes(2);
+    expect(firebaseMessaging.sendEach.mock.calls[1]?.[0]).toEqual([
+      expect.objectContaining({
+        token: "admin-call-token",
+        notification: { title: "On cherche du monde pour BedWars", body: "1 en file · Encore 1 pour lancer la partie." },
+      }),
+    ]);
+    expect(firebaseMessaging.sendEachForMulticast).not.toHaveBeenCalled();
     const visible = { source: "admin", gamemode: "bedwars", targetPlayerName: null };
     await expect(rallies.getPlayerRally(responder, id)).resolves.toMatchObject(visible);
     await expect(rallies.respondToPlayerRally(responder, id, "joining"))

@@ -309,12 +309,11 @@ cancels pairwise pending party invites, and separates players who share a party.
 invite creation adds `friend_request` and `party_invite` rows to the existing FCM outbox in the same
 transaction.
 
-`GET|PUT /notification-preferences` exposes `rallyEnabled` for player-call notifications. It is
-`false` by default and must be explicitly enabled by the user.
-
-Mobile 2.1 additionally exposes `dailyReminderEnabled`, `weeklyReminderEnabled`, and
-`friendOnlineEnabled`; all three default to `false`. Friend-online delivery also requires an
-enabled per-friend alert on an accepted friendship. `onlineVisibility` is one of
+`GET|PUT /notification-preferences` exposes `rallyEnabled` for player calls. Since
+migration 0020, the server defaults for `rallyEnabled`, `dailyReminderEnabled` and
+`friendOnlineEnabled` are true. Explicit choices remain authoritative. The app checks OS
+authorization independently. `weeklyReminderEnabled` defaults to false. Friend-online delivery
+also requires an enabled per-friend alert on an accepted friendship. `onlineVisibility` is one of
 `friends_and_party`, `friends`, or `hidden`. Blocking removes the friendship and suppresses both
 presence and queued online-alert production. Quiet hours are applied only when
 `quietHoursEnabled` is true; numeric hour values sent by the mobile app are normalized to the
@@ -433,8 +432,7 @@ CookieDough inserts a rally into the shared outbox with `kind = 'player_rally'`,
 ```
 
 `source` is `login`, `player`, `admin`, or `automatic`. Login rallies use `gamemode = 'network'`, zero queue
-counts, and a bounded `actorDisplayName`. The website generates
-`<actorDisplayName> is online and looking for players`. Queue rallies use one of `microbattles`,
+counts, and a bounded `actorDisplayName`. Queue rallies use one of `microbattles`,
 `pitchout`, `skywars`, `buildbattles`, `bedwars`, or `turfwars` and never use `network`.
 An `admin` call comes from the existing AdminBridge for an underfilled queue with at least
 one waiting player and one missing player. The same preferences, quiet hours and limits apply.
@@ -458,6 +456,14 @@ response per rally and responder. Login, player-requested, admin and automatic r
 because each registry row has a `target_player_id`. The public DTO exposes only `id`, `source`,
 `gamemode`, `targetPlayerName`, `expiresAt`, and `response`. Response rows remain pending until
 CookieDough sets `delivered_at` after showing the predefined result in game.
+
+Player call title and body use the language tag already registered for each device.
+The server supports English, French, Spanish, Brazilian Portuguese, German, Italian, Bulgarian
+and Hindi. An absent or unknown language falls back to English. Locale selection runs after
+eligibility checks and keeps the existing token order and batch size. A mixed-language batch
+uses [Firebase Admin sendEach](https://firebase.google.com/docs/reference/admin/node/firebase-admin.messaging.messaging#messagingsendeach)
+so each reply maps to its own device. The data fields and deep link are identical across
+translations. Device language stays on the server.
 
 The worker caps Android TTL and APNs expiration at the remaining registry lifetime.
 A missing or expired registry entry never generates a send. The three-hour device cap still

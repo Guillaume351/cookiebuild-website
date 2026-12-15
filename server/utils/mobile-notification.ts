@@ -43,7 +43,7 @@ const PLAYER_RALLY_FIELDS = new Set([
   "neededCount",
   "actorDisplayName",
 ]);
-const PLAYER_RALLY_GAMEMODES = {
+export const PLAYER_RALLY_GAMEMODES = {
   network: "Cookie Build",
   microbattles: "MicroBattles",
   pitchout: "Pitchout",
