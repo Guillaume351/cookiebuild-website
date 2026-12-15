@@ -1,7 +1,7 @@
 <template>
   <div class="player-counter" role="status" aria-live="polite">
     <Users class="mr-2 h-5 w-5" aria-hidden="true" />
-    <span v-if="pending">{{ copy.status.checking }}</span>
+    <span v-if="pending && !status">{{ copy.status.checking }}</span>
     <template v-else-if="status">
       <span v-if="status.online && status.players > 0">
         {{ status.players }} {{ status.players === 1 ? copy.status.onePlayer : copy.status.players }} {{ copy.status.online }}
@@ -23,21 +23,9 @@
 
 <script setup lang="ts">
 import { Users } from "@lucide/vue";
+import type { EditionStatus } from "@/utils/status-freshness";
 
-interface EditionStatus {
-  online: boolean;
-  reachable: boolean;
-  players: number;
-}
-
-interface ServerStatus {
-  online: boolean;
-  players: number;
-  java: EditionStatus;
-  bedrock: EditionStatus;
-}
-
-const { data: status, pending } = useFetch<ServerStatus>("/api/server-status");
+const { status, pending } = useServerStatus();
 const { copy } = useSiteLocale();
 function editionLabel(edition: EditionStatus) {
   if (!edition.reachable) return copy.value.status.checkUnavailable;
@@ -61,6 +49,10 @@ function editionLabel(edition: EditionStatus) {
 
 .edition-status {
   display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow-wrap: anywhere;
   gap: 0.5rem;
   margin-left: 0.5rem;
   padding-left: 0.75rem;
@@ -68,5 +60,14 @@ function editionLabel(edition: EditionStatus) {
   color: rgb(228 228 231);
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .edition-status {
+    gap: 0.125rem 0.75rem;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
 }
 </style>

@@ -1,6 +1,6 @@
-import { fetchMobileServerStatus } from "../../../services/mobile-status";
+import { currentServerStatus } from "../../../utils/current-server-status";
 
-export default defineCachedEventHandler(
-  async () => ({ data: await fetchMobileServerStatus() }),
-  { maxAge: 30, name: "cookie-build-mobile-status-v1" },
-);
+export default defineEventHandler(async (event) => {
+  setHeader(event, "Cache-Control", "no-store");
+  return { data: await currentServerStatus() };
+});

@@ -25,12 +25,17 @@ async function statusFor(
   try {
     const status = await $fetch<McStatusResponse>(
       `https://api.mcstatus.io/v2/status/${edition}/${address}`,
-      { timeout: 3_000 },
+      { timeout: 3_000, retry: 0 },
     );
+    if (typeof status?.online !== "boolean") throw new Error("Missing edition status");
+    const players = status.online ? status.players?.online : 0;
+    if (typeof players !== "number" || !Number.isSafeInteger(players) || players < 0) {
+      throw new Error("Missing online player count");
+    }
     return {
-      online: Boolean(status.online),
+      online: status.online,
       reachable: true,
-      players: Math.max(0, Number(status.players?.online ?? 0)),
+      players,
       maximumPlayers: Math.max(0, Number(status.players?.max ?? 0)),
       version: status.version?.name_clean ?? status.version?.name ?? null,
       motd: status.motd?.clean ?? null,
@@ -82,20 +87,47 @@ export function aggregateModeCounts(snapshots: ReadonlyArray<{ games: unknown }>
     .sort((a, b) => b.playing - a.playing || a.id.localeCompare(b.id));
 }
 
-/** Undefined when no fresh runtime snapshot exists (bridge disabled or server down). */
-export async function liveModeCounts(): Promise<ModePlayingCount[] | undefined> {
+interface ModeSnapshot {
+  modes: ModePlayingCount[];
+  updatedAt: string;
+}
+
+async function readModeSnapshot(): Promise<ModeSnapshot | undefined> {
   try {
     const { default: db } = await import("../../db/client");
-    const rows = await db.execute<{ games: unknown }>(sql`
-      SELECT payload -> 'games' AS games
-        FROM admin_runtime_snapshots
-       WHERE updated_at >= now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
-         AND observed_at >= now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
-    `);
+    const rows = await db.transaction(async (tx) => {
+      await tx.execute(sql`SET LOCAL statement_timeout = '900ms'`);
+      return tx.execute<{ games: unknown; observed_ms: number }>(sql`
+        SELECT payload -> 'games' AS games,
+               floor(extract(epoch from least(updated_at, observed_at)) * 1000)::float8 AS observed_ms
+          FROM admin_runtime_snapshots
+         WHERE updated_at > now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
+           AND observed_at > now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
+           AND updated_at <= now() AND observed_at <= now()
+      `);
+    }, { accessMode: "read only" });
     if (!rows.length) return undefined;
-    return aggregateModeCounts([...rows]);
+    const oldest = Math.min(...rows.map((row) => row.observed_ms));
+    return { modes: aggregateModeCounts([...rows]), updatedAt: new Date(oldest).toISOString() };
   } catch {
     return undefined;
+  }
+}
+
+// Also bound the wait for a database connection. A slow pool must not
+// accumulate a new pending query on every refresh of the public counter.
+let pendingModes: Promise<ModeSnapshot | undefined> | undefined;
+async function liveModeCounts() {
+  if (pendingModes) return undefined;
+  pendingModes = readModeSnapshot().finally(() => { pendingModes = undefined; });
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+  const unavailable = new Promise<undefined>((resolve) => {
+    deadline = setTimeout(() => resolve(undefined), 1_200);
+  });
+  try {
+    return await Promise.race([pendingModes, unavailable]);
+  } finally {
+    clearTimeout(deadline);
   }
 }
 
@@ -110,6 +142,18 @@ export async function fetchMobileServerStatus() {
     online: java.online || bedrock.online,
     java,
     bedrock,
-    ...(modes ? { modes } : {}),
+    ...modes,
   };
+}
+
+// Recheck on every request. The game snapshot can expire before the
+// cached network check. Never mutate the shared value when omitting it.
+export function withFreshModes(sample: Awaited<ReturnType<typeof fetchMobileServerStatus>>, now: number) {
+  const { modes, updatedAt, ...network } = sample;
+  if (!modes || !updatedAt) return network;
+  const observed = Date.parse(updatedAt);
+  if (observed <= Date.parse(network.checkedAt) && observed <= now && now - observed < MODE_SNAPSHOT_MAX_AGE_SECONDS * 1000) {
+    return { ...network, modes, updatedAt };
+  }
+  return network;
 }

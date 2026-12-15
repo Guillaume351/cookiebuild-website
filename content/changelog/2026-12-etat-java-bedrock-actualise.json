@@ -1,0 +1,8 @@
+{
+  "slug": "etat-java-bedrock-actualise",
+  "contentType": "changelog",
+  "title": "Un état plus récent pour Java et Bedrock",
+  "summary": "Le site actualise le nombre de joueurs quand tu reviens sur l’onglet et distingue une mesure indisponible d’un serveur vide.",
+  "body": "Le compteur vérifie régulièrement les deux éditions tant que la page reste visible. Si tu reviens après une pause, il vérifie à nouveau les chiffres anciens. Les boutons pour rejoindre Cookie Build restent utilisables pendant la vérification.\n\nSur la page État du serveur, un tiret signifie que la vérification n’a pas abouti. Un zéro indique qu’aucun joueur n’a été compté. Tu peux aussi relancer la vérification avec le bouton d’actualisation.",
+  "publishedAt": "2026-12-15T12:52:00Z"
+}

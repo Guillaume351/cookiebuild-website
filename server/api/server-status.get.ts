@@ -1,14 +1,11 @@
-import { fetchMobileServerStatus } from "../services/mobile-status";
+import { currentServerStatus } from "../utils/current-server-status";
 
-export default defineCachedEventHandler(
-  async () => {
-    const status = await fetchMobileServerStatus();
-    return {
-      ...status,
-      // Java and Bedrock share one Minecraft network. Taking the highest
-      // edition count avoids presenting the same connected player twice.
-      players: Math.max(status.java.players, status.bedrock.players),
-    };
-  },
-  { maxAge: 30, name: "cookie-build-server-status" },
-);
+export default defineEventHandler(async (event) => {
+  setHeader(event, "Cache-Control", "no-store");
+  const status = await currentServerStatus();
+  return {
+    ...status,
+    // Both editions share a network. Summing them would count players twice.
+    players: Math.max(status.java.players, status.bedrock.players),
+  };
+});

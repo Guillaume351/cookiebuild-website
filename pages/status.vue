@@ -10,20 +10,20 @@
 
 
     <section
-      class="rounded-3xl border border-zinc-800 bg-zinc-950 p-6 shadow-xl md:p-8"
+      class="rounded-3xl border border-zinc-800 bg-zinc-950 p-4 shadow-xl sm:p-6 md:p-8"
       aria-labelledby="current-status"
     >
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="current-status" class="text-2xl font-black text-white">{{ copy.currentStatus }}</h2>
-          <p class="mt-1 text-sm text-zinc-500" aria-live="polite">
+          <p class="mt-1 text-sm text-zinc-400" aria-live="polite">
             {{ checkedAtLabel }}
           </p>
         </div>
         <Button
           type="button"
           variant="outline"
-          class="border-zinc-700 bg-zinc-900 text-white hover:bg-zinc-800"
+          class="min-h-11 border-zinc-700 bg-zinc-900 text-white hover:bg-zinc-800"
           :disabled="pending"
           @click="refresh()"
         >
@@ -32,14 +32,14 @@
         </Button>
       </div>
 
-      <div v-if="status" class="mt-8 grid gap-5 md:grid-cols-2">
+      <div v-if="status" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <article
           v-for="edition in editions"
           :key="edition.id"
-          class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6"
+          class="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-4 [overflow-wrap:anywhere] sm:p-6"
         >
-          <div class="flex items-center justify-between gap-4">
-            <h3 class="text-2xl font-bold text-white">{{ edition.name }}</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-bold text-white sm:text-2xl">{{ edition.name }}</h3>
             <span
               class="rounded-full px-3 py-1 text-sm font-bold"
               :class="statusTone(edition.status)"
@@ -47,20 +47,20 @@
               {{ statusLabel(edition.status) }}
             </span>
           </div>
-          <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div>
-              <dt class="text-zinc-500">{{ copy.playersReported }}</dt>
-              <dd class="mt-1 text-xl font-black text-white">{{ edition.status.players }}</dd>
+              <dt class="text-zinc-400">{{ copy.playersReported }}</dt>
+              <dd class="mt-1 text-xl font-black text-white">{{ edition.status.reachable ? edition.status.players : "—" }}</dd>
             </div>
             <div>
-              <dt class="text-zinc-500">{{ copy.version }}</dt>
+              <dt class="text-zinc-400">{{ copy.version }}</dt>
               <dd class="mt-1 font-bold text-white">{{ edition.status.version || copy.notReported }}</dd>
             </div>
           </dl>
         </article>
       </div>
 
-      <div v-else class="mt-8 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-amber-100">
+      <div v-else-if="!pending" class="mt-8 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-amber-100">
         {{ copy.checksUnavailable }}
       </div>
 
@@ -104,28 +104,12 @@ import Badge from "@/components/ui/badge/Badge.vue";
 import { Button } from "@/components/ui/button";
 import { publicPageSeo } from "@/utils/public-page-seo";
 import { STATUS_COPY } from "@/utils/status-copy";
-
-interface EditionStatus {
-  online: boolean;
-  reachable: boolean;
-  players: number;
-  version: string | null;
-}
-
-interface ServerStatus {
-  checkedAt: string;
-  online: boolean;
-  players: number;
-  java: EditionStatus;
-  bedrock: EditionStatus;
-}
-
-
+import type { EditionStatus } from "@/utils/status-freshness";
 
 const { locale, localizePath } = useSiteLocale();
 const copy = computed(() => STATUS_COPY[locale.value.code]);
 
-const { data: status, pending, refresh } = await useFetch<ServerStatus>("/api/server-status");
+const { status, pending, refresh } = useServerStatus();
 
 const editions = computed(() => status.value
   ? [

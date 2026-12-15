@@ -12,7 +12,14 @@ Admin before touching account data.
   runtime snapshot (admin bridge) is younger than 90 seconds it also returns
   `modes: [{ id, playing }]`, players currently in a game instance per normalized mode ID
   (`microbattles`, `skywars`, …). An OPEN queue is excluded from active matches.
-  The field is omitted when no fresh snapshot exists. The site uses a separate `GET /api/queue`
+  The field is omitted when no fresh snapshot exists or the optional read times out.
+  The site and app share a 30-second server cache. An expired sample is refreshed before
+  sending it. HTTP responses use `Cache-Control: no-store`. `checkedAt` is the network check
+  time. When `modes` is present, `updatedAt` is the oldest observation used for these counts.
+  Clients showing both should use `updatedAt` if present, falling back to `checkedAt`, and
+  hide readings aged 90 seconds or more. An unreachable edition has no confirmed player
+  count, even though its numeric placeholder remains zero for older clients.
+  The site uses a separate `GET /api/queue`
   for a single OPEN arena with open admission, a waiting player, available capacity and a
   snapshot younger than 15 seconds. No player names, server ids or arena ids are returned.
 - `GET /leaderboards`: the existing stats query with `gamemode`, `period`, `search`, `page`, and
