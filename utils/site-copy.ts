@@ -1,3 +1,4 @@
+import { PLAY_COPY } from "./play-copy";
 import type { SiteLocaleCode } from "./site-locales";
 
 interface HomeFeatureCopy {
@@ -165,7 +166,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Copy", copied: "copied", available: "Available Now", comingSoon: "Coming Soon", beta: "BETA", serverAddress: "Server address", bedrockPort: "Bedrock port", viewStats: "View player stats", socialImageAlt: "Cookie Build Minecraft server lobby" },
     home: {
       title: "Minecraft Mini-Games Server – Java & Bedrock | Cookie Build",
-      description: "Free Minecraft mini-games server for Java & Bedrock: BedWars, SkyWars, Skyblock, Fat King and more. IP play.cookie-build.com, Bedrock port 19132.",
+      description: "Free Java & Bedrock Minecraft server. Try Build Battle solo for 3 min, share a build in 3D or start a Skyblock island. play.cookie-build.com · Bedrock 19132.",
       h1: "Minecraft mini-games server for Java & Bedrock", addBedrockDirect: "Add to Minecraft Bedrock", joinGuidesLink: "Step-by-step guides for every platform", historyLink: "Read our story",
       shopBadge: "Shop · a free effect for everyone", shopTitle: "Leave a little glow with Cookie Sparkles", shopBody: "Discover your free lobby effect and optional cosmetics. No purchase needed to play or equip your sparkles.", shopCta: "Explore the shop",
       latestBadge: "Fresh from the network", latestTitle: "Latest updates", latestIntro: "News and player-facing changes, shared with the Cookie Build app.", latestAll: "View all updates",
@@ -174,7 +175,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Open Minecraft Java Edition and select Multiplayer.", "Select Add Server.", "Paste the address below and join."],
       bedrockSteps: ["On Windows, Android, or iOS, open Play → Servers → Add Server.", "Use the address below with port 19132.", "The button can add it automatically when your device supports Minecraft links."],
       addBedrock: "Add to Bedrock", bedrockFallback: "If Minecraft does not open, add the address and port manually.", consoleText: "PlayStation, Xbox and Nintendo Switch have no “Add Server” button, but you can still join Cookie Build: point your console’s DNS to the free BedrockConnect service, then enter play.cookie-build.com and port 19132. Pick your console for step-by-step instructions.", consoleGuide: "Open the console setup guide", consoleNotice: "BedrockConnect is a free community service; it is not operated by Cookie Build.",
-      mobileBadge: "Mobile 2.1", mobileTitle: "Cookie Build in your pocket", mobileBody: "Check Java and Bedrock status, see your rank and goals, find online friends and party members, and manage player calls and progress reminders.", actionTitle: "Stay close to the action", actionBody: "Updates, events and app alerts help you find the next active play session.", allUpdates: "See all updates",
+      mobileBadge: "Mobile", mobileTitle: "Cookie Build in your pocket", mobileBody: "Check Java and Bedrock status, see your rank and goals, find online friends and party members, and manage player calls and progress reminders.", actionTitle: "Stay close to the action", actionBody: "Updates, events and app alerts help you find the next active play session.", allUpdates: "See all updates",
       history: "History", historyBody: "Cookie Build started in 2014 as a small project and grew into a mini-games server for the Minecraft PE community. It is still maintained today with Java and Bedrock support.", launched: "Launched", peakScale: "Peak Scale", players: "players", projectStatus: "Project Status", active: "Active",
       features: [
         { title: "Unique Games", description: "Play homemade mini-games built from scratch and found nowhere else." },
@@ -185,7 +186,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Fast four-team battles. Gather resources, build defenses and be the last team standing." },
         pitchout: { description: "A chaotic sumo game with knockback weapons and five lives to protect." },
-        "build-battle": { description: "Build an amazing creation from a voted theme before time runs out." },
+        "build-battle": { description: PLAY_COPY["en"].build },
         skywars: { description: "Battle on floating islands, loot chests, bridge to the middle and survive." },
         turfwars: { description: "Build defenses and land bow hits to capture the opposing team's territory." },
         bedwars: { description: "Protect your bed, collect bakery cookies, upgrade your team and eliminate every rival.", status: "Open Beta" },
@@ -212,9 +213,9 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     footer: { history: "Notre histoire", play: "Jouer", joinGuide: "Comment rejoindre", joinMobile: "Bedrock (mobile, Windows)", analyticsPreferences: "Préférences de mesure d’audience", description: "Le serveur classique de mini-jeux Minecraft qui rassemble les joueurs depuis 2014.", quickLinks: "Liens rapides", serverStatus: "Statut du serveur", rules: "Règles", support: "Assistance", deleteAccount: "Supprimer le compte de l’app", privacy: "Confidentialité", terms: "Conditions", help: "Assistance", helpText: "Besoin d’aide ? Contacte notre équipe.", contact: "Contacter l’assistance", legal: "Sans affiliation avec Mojang ou Microsoft." },
     common: { copy: "Copier", copied: "copié", available: "Disponible maintenant", comingSoon: "Bientôt disponible", beta: "BÊTA", serverAddress: "Adresse du serveur", bedrockPort: "Port Bedrock", viewStats: "Voir les statistiques", socialImageAlt: "Lobby du serveur Minecraft Cookie Build" },
     home: {
-      title: "Serveur Minecraft mini-jeux français Java & Bedrock | Cookie Build",
-      description: "Serveur Minecraft mini-jeux français et gratuit, Java & Bedrock : BedWars, SkyWars, Skyblock, Fat King et plus. IP play.cookie-build.com, port Bedrock 19132.",
-      h1: "Serveur Minecraft mini-jeux français Java & Bedrock", addBedrockDirect: "Ajouter à Minecraft Bedrock", joinGuidesLink: "Guides pas à pas pour chaque plateforme", historyLink: "Découvre notre histoire",
+      title: "Mini-jeux Minecraft en français sur Java et Bedrock | Cookie Build",
+      description: "Serveur Minecraft Java et Bedrock. Joue 3 min en solo sur Build Battle, partage en 3D ou crée ton île Skyblock. play.cookie-build.com · Bedrock 19132.",
+      h1: "Mini-jeux Minecraft en français sur Java et Bedrock", addBedrockDirect: "Ajouter à Minecraft Bedrock", joinGuidesLink: "Guides pas à pas pour chaque plateforme", historyLink: "Découvre notre histoire",
       shopBadge: "Boutique · un effet offert à tous", shopTitle: "Fais briller ton passage avec Étincelles de cookie", shopBody: "Découvre ton effet gratuit pour le lobby et les cosmétiques facultatifs. Aucun achat nécessaire pour jouer ou activer les étincelles.", shopCta: "Découvrir la boutique",
       latestBadge: "Tout frais sur le réseau", latestTitle: "Dernières actualités", latestIntro: "Les nouveautés et changements pour les joueurs, partagés avec l’app Cookie Build.", latestAll: "Voir toutes les actualités",
       galleryTitle: "Découvre les mondes où tu vas jouer", galleryIntro: "De vrais rendus des maps Cookie Build, exportés depuis les mondes du jeu.", galleryAlt: "Map {game} « {name} » sur Cookie Build", galleryAll: "Parcourir le catalogue des maps",
@@ -222,7 +223,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Ouvre Minecraft Java Edition puis Multijoueur.", "Sélectionne Ajouter un serveur.", "Colle l’adresse ci-dessous et rejoins le serveur."],
       bedrockSteps: ["Sur Windows, Android ou iOS, ouvre Jouer → Serveurs → Ajouter un serveur.", "Utilise l’adresse ci-dessous avec le port 19132.", "Le bouton peut ajouter le serveur automatiquement si ton appareil accepte les liens Minecraft."],
       addBedrock: "Ajouter à Bedrock", bedrockFallback: "Si Minecraft ne s’ouvre pas, ajoute manuellement l’adresse et le port.", consoleText: "PlayStation, Xbox et Nintendo Switch n’ont pas de bouton « Ajouter un serveur », mais tu peux quand même rejoindre Cookie Build : règle le DNS de ta console sur le service gratuit BedrockConnect, puis saisis play.cookie-build.com et le port 19132. Choisis ta console pour suivre le guide pas à pas.", consoleGuide: "Ouvrir le guide console", consoleNotice: "BedrockConnect est un service communautaire gratuit, il n’est pas exploité par Cookie Build.",
-      mobileBadge: "Application 2.1", mobileTitle: "Cookie Build dans ta poche", mobileBody: "Consulte le statut Java et Bedrock, ton rang et tes objectifs, trouve tes amis en ligne et gère tes rappels de progression.", actionTitle: "Reste au cœur de l’action", actionBody: "Actualités, événements et alertes t’aident à rejoindre la prochaine session active.", allUpdates: "Voir toutes les actualités",
+      mobileBadge: "Application", mobileTitle: "Cookie Build dans ta poche", mobileBody: "Consulte le statut Java et Bedrock, ton rang et tes objectifs, trouve tes amis en ligne et gère tes rappels de progression.", actionTitle: "Reste au cœur de l’action", actionBody: "Actualités, événements et alertes t’aident à rejoindre la prochaine session active.", allUpdates: "Voir toutes les actualités",
       history: "Histoire", historyBody: "Cookie Build est né en 2014 comme un petit projet avant de devenir un serveur de mini-jeux pour la communauté Minecraft PE. Il continue aujourd’hui avec Java et Bedrock.", launched: "Lancement", peakScale: "Record", players: "joueurs", projectStatus: "État du projet", active: "Actif",
       features: [
         { title: "Jeux uniques", description: "Découvre des mini-jeux maison créés de zéro et introuvables ailleurs." },
@@ -233,7 +234,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Des combats rapides entre quatre équipes. Récupère des ressources, bâtis tes défenses et survis." },
         pitchout: { description: "Un sumo chaotique avec des armes de recul et cinq vies à protéger." },
-        "build-battle": { description: "Construis une création étonnante sur le thème choisi avant la fin du temps imparti." },
+        "build-battle": { description: PLAY_COPY["fr"].build },
         skywars: { description: "Combats sur des îles flottantes, fouille les coffres, construis des ponts et survis." },
         turfwars: { description: "Construis des défenses et touche tes adversaires à l’arc pour conquérir leur territoire." },
         bedwars: { description: "Protège ton lit, récolte des cookies, améliore ton équipe et élimine tous tes rivaux.", status: "Bêta ouverte" },
@@ -261,7 +262,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Kopieren", copied: "kopiert", available: "Jetzt verfügbar", comingSoon: "Demnächst", beta: "BETA", serverAddress: "Serveradresse", bedrockPort: "Bedrock-Port", viewStats: "Spielerstatistik ansehen", socialImageAlt: "Minecraft-Serverlobby von Cookie Build" },
     home: {
       title: "Minecraft-Minigames-Server – Java & Bedrock | Cookie Build",
-      description: "Kostenloser Minecraft-Minigames-Server für Java & Bedrock: BedWars, SkyWars, Skyblock, Fat King und mehr. IP play.cookie-build.com, Bedrock-Port 19132.",
+      description: "Minecraft Java und Bedrock. Baue 3 Min. allein in Build Battle, teile dein Werk in 3D oder starte auf Skyblock. play.cookie-build.com · Bedrock 19132.",
       h1: "Minecraft-Minigames-Server für Java & Bedrock", addBedrockDirect: "Zu Minecraft Bedrock hinzufügen", joinGuidesLink: "Schritt-für-Schritt-Anleitungen für jede Plattform", historyLink: "Unsere Geschichte lesen",
       shopBadge: "Shop · ein Gratis-Effekt für alle", shopTitle: "Hinterlasse einen Schimmer mit Cookie-Funken", shopBody: "Entdecke deinen kostenlosen Lobby-Effekt und optionale Kosmetik. Zum Spielen oder Aktivieren der Funken ist kein Kauf nötig.", shopCta: "Shop entdecken",
       latestBadge: "Neu im Netzwerk", latestTitle: "Neueste Updates", latestIntro: "Neuigkeiten und Änderungen für Spieler, auch in der Cookie-Build-App.", latestAll: "Alle Updates ansehen",
@@ -270,7 +271,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Öffne Minecraft Java Edition und wähle Mehrspieler.", "Wähle Server hinzufügen.", "Füge die Adresse unten ein und tritt bei."],
       bedrockSteps: ["Öffne unter Windows, Android oder iOS Spielen → Server → Server hinzufügen.", "Nutze die Adresse unten mit Port 19132.", "Die Schaltfläche kann den Server automatisch hinzufügen, wenn dein Gerät Minecraft-Links unterstützt."],
       addBedrock: "Zu Bedrock hinzufügen", bedrockFallback: "Falls Minecraft nicht geöffnet wird, füge Adresse und Port manuell hinzu.", consoleText: "PlayStation, Xbox und Nintendo Switch haben keinen „Server hinzufügen“-Button, trotzdem kannst du Cookie Build beitreten: Stelle den DNS deiner Konsole auf den kostenlosen Dienst BedrockConnect um und gib dann play.cookie-build.com mit Port 19132 ein. Wähle deine Konsole für die Schritt-für-Schritt-Anleitung.", consoleGuide: "Konsolenanleitung öffnen", consoleNotice: "BedrockConnect ist ein kostenloser Community-Dienst und wird nicht von Cookie Build betrieben.",
-      mobileBadge: "Mobile App 2.1", mobileTitle: "Cookie Build für unterwegs", mobileBody: "Prüfe Java- und Bedrock-Status, Rang und Ziele, finde Freunde online und verwalte Fortschrittserinnerungen.", actionTitle: "Bleib mitten im Geschehen", actionBody: "Neuigkeiten, Events und App-Benachrichtigungen helfen dir, die nächste aktive Runde zu finden.", allUpdates: "Alle Neuigkeiten",
+      mobileBadge: "Mobile App", mobileTitle: "Cookie Build für unterwegs", mobileBody: "Prüfe Java- und Bedrock-Status, Rang und Ziele, finde Freunde online und verwalte Fortschrittserinnerungen.", actionTitle: "Bleib mitten im Geschehen", actionBody: "Neuigkeiten, Events und App-Benachrichtigungen helfen dir, die nächste aktive Runde zu finden.", allUpdates: "Alle Neuigkeiten",
       history: "Geschichte", historyBody: "Cookie Build begann 2014 als kleines Projekt und wurde zu einem Minispiele-Server für die Minecraft-PE-Community. Heute wird es mit Java- und Bedrock-Unterstützung weitergeführt.", launched: "Gestartet", peakScale: "Höchststand", players: "Spieler", projectStatus: "Projektstatus", active: "Aktiv",
       features: [
         { title: "Einzigartige Spiele", description: "Spiele selbst entwickelte Minispiele, die du nirgendwo sonst findest." },
@@ -281,7 +282,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Schnelle Kämpfe mit vier Teams. Sammle Ressourcen, baue Verteidigungen und bleib als letztes Team übrig." },
         pitchout: { description: "Ein chaotisches Sumo-Spiel mit Rückstoßwaffen und fünf Leben." },
-        "build-battle": { description: "Baue vor Ablauf der Zeit eine großartige Kreation zum gewählten Thema." },
+        "build-battle": { description: PLAY_COPY["de"].build },
         skywars: { description: "Kämpfe auf schwebenden Inseln, plündere Kisten, baue Brücken und überlebe." },
         turfwars: { description: "Baue Deckungen und erobere mit Bogentreffern das gegnerische Gebiet." },
         bedwars: { description: "Beschütze dein Bett, sammle Cookies, verbessere dein Team und schalte alle Gegner aus.", status: "Offene Beta" },
@@ -309,7 +310,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Copia", copied: "copiato", available: "Disponibile ora", comingSoon: "Prossimamente", beta: "BETA", serverAddress: "Indirizzo del server", bedrockPort: "Porta Bedrock", viewStats: "Vedi statistiche", socialImageAlt: "Lobby del server Minecraft Cookie Build" },
     home: {
       title: "Server Minecraft di minigiochi – Java e Bedrock | Cookie Build",
-      description: "Server Minecraft di minigiochi gratuito per Java e Bedrock: BedWars, SkyWars, Skyblock, Fat King e altro. IP play.cookie-build.com, porta Bedrock 19132.",
+      description: "Minecraft Java e Bedrock. Gioca 3 min da solo a Build Battle, condividi in 3D o crea la tua isola Skyblock. play.cookie-build.com · Bedrock 19132.",
       h1: "Server Minecraft di minigiochi per Java e Bedrock", addBedrockDirect: "Aggiungi a Minecraft Bedrock", joinGuidesLink: "Guide passo passo per ogni piattaforma", historyLink: "Leggi la nostra storia",
       shopBadge: "Negozio · un effetto gratis per tutti", shopTitle: "Lascia una scia luminosa con Scintille di cookie", shopBody: "Scopri il tuo effetto lobby gratuito e i cosmetici opzionali. Nessun acquisto necessario per giocare o attivare le scintille.", shopCta: "Scopri il negozio",
       latestBadge: "Novità dal network", latestTitle: "Ultimi aggiornamenti", latestIntro: "Notizie e modifiche per i giocatori, condivise con l’app Cookie Build.", latestAll: "Vedi tutti gli aggiornamenti",
@@ -318,7 +319,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Apri Minecraft Java Edition e seleziona Multigiocatore.", "Seleziona Aggiungi server.", "Incolla l’indirizzo qui sotto ed entra."],
       bedrockSteps: ["Su Windows, Android o iOS, apri Gioca → Server → Aggiungi server.", "Usa l’indirizzo qui sotto con la porta 19132.", "Il pulsante può aggiungere il server automaticamente se il dispositivo supporta i link Minecraft."],
       addBedrock: "Aggiungi a Bedrock", bedrockFallback: "Se Minecraft non si apre, aggiungi manualmente indirizzo e porta.", consoleText: "PlayStation, Xbox e Nintendo Switch non hanno il pulsante “Aggiungi server”, ma puoi comunque entrare su Cookie Build: imposta il DNS della console sul servizio gratuito BedrockConnect, poi inserisci play.cookie-build.com e la porta 19132. Scegli la tua console per la guida passo passo.", consoleGuide: "Apri la guida per console", consoleNotice: "BedrockConnect è un servizio gratuito della community, non gestito da Cookie Build.",
-      mobileBadge: "App mobile 2.1", mobileTitle: "Cookie Build sempre con te", mobileBody: "Controlla lo stato Java e Bedrock, il tuo grado e gli obiettivi, trova amici online e gestisci i promemoria dei progressi.", actionTitle: "Resta vicino all’azione", actionBody: "Novità, eventi e avvisi dell’app ti aiutano a trovare la prossima sessione attiva.", allUpdates: "Vedi tutte le novità",
+      mobileBadge: "App mobile", mobileTitle: "Cookie Build sempre con te", mobileBody: "Controlla lo stato Java e Bedrock, il tuo grado e gli obiettivi, trova amici online e gestisci i promemoria dei progressi.", actionTitle: "Resta vicino all’azione", actionBody: "Novità, eventi e avvisi dell’app ti aiutano a trovare la prossima sessione attiva.", allUpdates: "Vedi tutte le novità",
       history: "Storia", historyBody: "Cookie Build è nato nel 2014 come piccolo progetto ed è diventato un server di minigiochi per la community di Minecraft PE. Oggi continua con il supporto Java e Bedrock.", launched: "Lancio", peakScale: "Picco massimo", players: "giocatori", projectStatus: "Stato del progetto", active: "Attivo",
       features: [
         { title: "Giochi unici", description: "Gioca a minigiochi originali creati da zero e introvabili altrove." },
@@ -329,7 +330,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Battaglie rapide tra quattro squadre. Raccogli risorse, costruisci difese e resta l’ultima squadra." },
         pitchout: { description: "Un caotico gioco di sumo con armi a rinculo e cinque vite da proteggere." },
-        "build-battle": { description: "Costruisci una creazione fantastica sul tema votato prima che scada il tempo." },
+        "build-battle": { description: PLAY_COPY["it"].build },
         skywars: { description: "Combatti su isole sospese, saccheggia bauli, costruisci ponti e sopravvivi." },
         turfwars: { description: "Costruisci difese e colpisci con l’arco per conquistare il territorio avversario." },
         bedwars: { description: "Proteggi il letto, raccogli cookie, potenzia la squadra ed elimina tutti gli avversari.", status: "Beta aperta" },
@@ -357,7 +358,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Копирай", copied: "е копирано", available: "Достъпно сега", comingSoon: "Очаквайте скоро", beta: "БЕТА", serverAddress: "Адрес на сървъра", bedrockPort: "Bedrock порт", viewStats: "Статистика на играчите", socialImageAlt: "Minecraft лобито на сървъра Cookie Build" },
     home: {
       title: "Minecraft сървър с мини игри – Java и Bedrock | Cookie Build",
-      description: "Безплатен Minecraft сървър с мини игри за Java и Bedrock: BedWars, SkyWars, Skyblock, Fat King и още. IP play.cookie-build.com, Bedrock порт 19132.",
+      description: "Minecraft Java и Bedrock. Играй 3 минути сам в Build Battle, сподели в 3D или създай остров в Skyblock. play.cookie-build.com · Bedrock 19132.",
       h1: "Minecraft сървър с мини игри за Java и Bedrock", addBedrockDirect: "Добави в Minecraft Bedrock", joinGuidesLink: "Ръководства стъпка по стъпка за всяка платформа", historyLink: "Прочети нашата история",
       shopBadge: "Магазин · безплатен ефект за всички", shopTitle: "Остави блестяща следа с Бисквитени искри", shopBody: "Открий безплатния си ефект за лобито и незадължителните козметики. Не е нужна покупка, за да играеш или да активираш искрите.", shopCta: "Разгледай магазина",
       latestBadge: "Ново в мрежата", latestTitle: "Последни новини", latestIntro: "Новини и промени за играчите, споделени с приложението Cookie Build.", latestAll: "Виж всички новини",
@@ -366,7 +367,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Отвори Minecraft Java Edition и избери Мрежова игра.", "Избери Добавяне на сървър.", "Постави адреса отдолу и се свържи."],
       bedrockSteps: ["В Windows, Android или iOS отвори Игра → Сървъри → Добавяне на сървър.", "Използвай адреса отдолу и порт 19132.", "Бутонът може да добави сървъра автоматично, ако устройството поддържа Minecraft връзки."],
       addBedrock: "Добави в Bedrock", bedrockFallback: "Ако Minecraft не се отвори, добави адреса и порта ръчно.", consoleText: "PlayStation, Xbox и Nintendo Switch нямат бутон „Добави сървър“, но пак можеш да влезеш в Cookie Build: настрой DNS на конзолата към безплатната услуга BedrockConnect, след това въведи play.cookie-build.com и порт 19132. Избери конзолата си за ръководство стъпка по стъпка.", consoleGuide: "Ръководство за конзоли", consoleNotice: "BedrockConnect е безплатна услуга на общността и не се управлява от Cookie Build.",
-      mobileBadge: "Мобилно приложение 2.1", mobileTitle: "Cookie Build в джоба ти", mobileBody: "Проверявай Java и Bedrock, следи ранга и целите си, намирай приятели онлайн и управлявай известията.", actionTitle: "Бъди близо до играта", actionBody: "Новините, събитията и известията ти помагат да намериш следващата активна сесия.", allUpdates: "Всички новини",
+      mobileBadge: "Мобилно приложение", mobileTitle: "Cookie Build в джоба ти", mobileBody: "Проверявай Java и Bedrock, следи ранга и целите си, намирай приятели онлайн и управлявай известията.", actionTitle: "Бъди близо до играта", actionBody: "Новините, събитията и известията ти помагат да намериш следващата активна сесия.", allUpdates: "Всички новини",
       history: "История", historyBody: "Cookie Build започва през 2014 г. като малък проект и се превръща в сървър с миниигри за Minecraft PE. Днес продължава да се развива с поддръжка за Java и Bedrock.", launched: "Стартира", peakScale: "Рекорден мащаб", players: "играчи", projectStatus: "Статус на проекта", active: "Активен",
       features: [
         { title: "Уникални игри", description: "Играй авторски миниигри, създадени от нулата." },
@@ -377,7 +378,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Бързи битки между четири отбора. Събирай ресурси, строй защити и остани последен." },
         pitchout: { description: "Хаотично сумо с оръжия за отблъскване и пет живота." },
-        "build-battle": { description: "Построй невероятно творение по избрана тема, преди времето да изтече." },
+        "build-battle": { description: PLAY_COPY["bg"].build },
         skywars: { description: "Бий се на летящи острови, събирай плячка, строй мостове и оцелей." },
         turfwars: { description: "Строй защити и уцелвай с лък, за да завладееш територията на противника." },
         bedwars: { description: "Пази леглото си, събирай сладкарски бисквитки, подобрявай отбора и победи всички съперници.", status: "Отворена бета" },
@@ -405,7 +406,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Copiar", copied: "copiado", available: "Disponible ahora", comingSoon: "Próximamente", beta: "BETA", serverAddress: "Dirección del servidor", bedrockPort: "Puerto de Bedrock", viewStats: "Ver estadísticas", socialImageAlt: "Lobby del servidor de Minecraft Cookie Build" },
     home: {
       title: "Servidor de minijuegos de Minecraft – Java y Bedrock | Cookie Build",
-      description: "Servidor gratuito de minijuegos de Minecraft para Java y Bedrock: BedWars, SkyWars, Skyblock, Fat King y más. IP play.cookie-build.com, puerto Bedrock 19132.",
+      description: "Servidor de Minecraft Java y Bedrock. Juega 3 min a Build Battle en solitario, comparte en 3D o crea tu isla Skyblock. play.cookie-build.com · Bedrock 19132.",
       h1: "Servidor de minijuegos de Minecraft para Java y Bedrock", addBedrockDirect: "Añadir a Minecraft Bedrock", joinGuidesLink: "Guías paso a paso para cada plataforma", historyLink: "Lee nuestra historia",
       shopBadge: "Tienda · un efecto gratis para todos", shopTitle: "Deja un rastro brillante con Chispas de galleta", shopBody: "Descubre tu efecto gratuito para el lobby y los cosméticos opcionales. No hace falta comprar nada para jugar ni para activar las chispas.", shopCta: "Ver la tienda",
       latestBadge: "Recién llegado a la red", latestTitle: "Últimas novedades", latestIntro: "Noticias y cambios para jugadores, compartidos con la app Cookie Build.", latestAll: "Ver todas las novedades",
@@ -414,7 +415,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Abre Minecraft Java Edition y selecciona Multijugador.", "Selecciona Añadir servidor.", "Pega la dirección de abajo y entra."],
       bedrockSteps: ["En Windows, Android o iOS, abre Jugar → Servidores → Añadir servidor.", "Usa la dirección de abajo con el puerto 19132.", "El botón puede añadirlo automáticamente si tu dispositivo admite enlaces de Minecraft."],
       addBedrock: "Añadir a Bedrock", bedrockFallback: "Si Minecraft no se abre, añade manualmente la dirección y el puerto.", consoleText: "PlayStation, Xbox y Nintendo Switch no tienen el botón “Añadir servidor”, pero igual puedes entrar a Cookie Build: configura el DNS de tu consola con el servicio gratuito BedrockConnect y luego escribe play.cookie-build.com con el puerto 19132. Elige tu consola para ver la guía paso a paso.", consoleGuide: "Abrir guía para consolas", consoleNotice: "BedrockConnect es un servicio gratuito de la comunidad; no lo gestiona Cookie Build.",
-      mobileBadge: "Aplicación móvil 2.1", mobileTitle: "Cookie Build en tu bolsillo", mobileBody: "Comprueba Java y Bedrock, consulta tu rango y objetivos, encuentra amigos conectados y controla los avisos.", actionTitle: "No te pierdas la acción", actionBody: "Las novedades, eventos y alertas te ayudan a encontrar la próxima sesión activa.", allUpdates: "Ver todas las novedades",
+      mobileBadge: "Aplicación móvil", mobileTitle: "Cookie Build en tu bolsillo", mobileBody: "Comprueba Java y Bedrock, consulta tu rango y objetivos, encuentra amigos conectados y controla los avisos.", actionTitle: "No te pierdas la acción", actionBody: "Las novedades, eventos y alertas te ayudan a encontrar la próxima sesión activa.", allUpdates: "Ver todas las novedades",
       history: "Historia", historyBody: "Cookie Build nació en 2014 como un pequeño proyecto y creció como servidor de minijuegos para Minecraft PE. Hoy sigue activo con soporte para Java y Bedrock.", launched: "Lanzamiento", peakScale: "Máximo alcanzado", players: "jugadores", projectStatus: "Estado del proyecto", active: "Activo",
       features: [
         { title: "Juegos únicos", description: "Disfruta de minijuegos propios creados desde cero." },
@@ -425,7 +426,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Batallas rápidas de cuatro equipos. Reúne recursos, construye defensas y sé el último equipo en pie." },
         pitchout: { description: "Un caótico juego de sumo con armas de empuje y cinco vidas que proteger." },
-        "build-battle": { description: "Construye una creación increíble según el tema votado antes de que se acabe el tiempo." },
+        "build-battle": { description: PLAY_COPY["es"].build },
         skywars: { description: "Lucha en islas flotantes, saquea cofres, construye puentes y sobrevive." },
         turfwars: { description: "Construye defensas y acierta con el arco para conquistar el territorio rival." },
         bedwars: { description: "Protege tu cama, reúne galletas, mejora tu equipo y elimina a todos los rivales.", status: "Beta abierta" },
@@ -453,7 +454,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "कॉपी करें", copied: "कॉपी हो गया", available: "अभी उपलब्ध", comingSoon: "जल्द आ रहा है", beta: "बीटा", serverAddress: "सर्वर पता", bedrockPort: "Bedrock पोर्ट", viewStats: "खिलाड़ी आँकड़े देखें", socialImageAlt: "Cookie Build Minecraft सर्वर की लॉबी" },
     home: {
       title: "Minecraft मिनी-गेम्स सर्वर – Java और Bedrock | Cookie Build",
-      description: "Java और Bedrock के लिए मुफ़्त Minecraft मिनी-गेम्स सर्वर: BedWars, SkyWars, Skyblock, Fat King और भी बहुत कुछ। IP play.cookie-build.com, Bedrock पोर्ट 19132।",
+      description: "Minecraft Java और Bedrock पर Build Battle में 3 मिनट अकेले खेलें, 3D में साझा करें या Skyblock द्वीप बनाएँ। play.cookie-build.com · Bedrock 19132.",
       h1: "Java और Bedrock के लिए Minecraft मिनी-गेम्स सर्वर", addBedrockDirect: "Minecraft Bedrock में जोड़ें", joinGuidesLink: "हर प्लेटफ़ॉर्म के लिए चरण-दर-चरण गाइड", historyLink: "हमारी कहानी पढ़ें",
       shopBadge: "शॉप · सभी के लिए एक मुफ़्त इफ़ेक्ट", shopTitle: "Cookie Sparkles से अपनी चमक छोड़ें", shopBody: "लॉबी के लिए अपना मुफ़्त इफ़ेक्ट और वैकल्पिक कॉस्मेटिक्स देखें। खेलने या स्पार्कल्स चालू करने के लिए कोई ख़रीदारी ज़रूरी नहीं है।", shopCta: "शॉप देखें",
       latestBadge: "नेटवर्क से ताज़ा", latestTitle: "ताज़ा अपडेट", latestIntro: "खिलाड़ियों के लिए समाचार और बदलाव, Cookie Build ऐप के साथ साझा।", latestAll: "सभी अपडेट देखें",
@@ -462,7 +463,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Minecraft Java Edition खोलें और मल्टीप्लेयर चुनें।", "सर्वर जोड़ें चुनें।", "नीचे दिया पता पेस्ट करें और जुड़ें।"],
       bedrockSteps: ["Windows, Android या iOS पर खेलें → सर्वर → सर्वर जोड़ें खोलें।", "नीचे दिया पता और पोर्ट 19132 इस्तेमाल करें।", "यदि डिवाइस Minecraft लिंक समर्थित करता है, तो बटन सर्वर अपने आप जोड़ सकता है।"],
       addBedrock: "Bedrock में जोड़ें", bedrockFallback: "Minecraft न खुले तो पता और पोर्ट हाथ से जोड़ें।", consoleText: "PlayStation, Xbox और Nintendo Switch में “Add Server” बटन नहीं होता, फिर भी आप Cookie Build से जुड़ सकते हैं: अपने कंसोल का DNS मुफ़्त BedrockConnect सेवा पर सेट करें, फिर play.cookie-build.com और पोर्ट 19132 डालें। चरण-दर-चरण गाइड के लिए अपना कंसोल चुनें।", consoleGuide: "कंसोल सेटअप गाइड खोलें", consoleNotice: "BedrockConnect एक मुफ़्त सामुदायिक सेवा है; इसे Cookie Build संचालित नहीं करता।",
-      mobileBadge: "मोबाइल ऐप 2.1", mobileTitle: "Cookie Build आपकी जेब में", mobileBody: "Java और Bedrock की स्थिति, अपना रैंक और लक्ष्य देखें, ऑनलाइन दोस्तों को खोजें और सूचनाएँ नियंत्रित करें।", actionTitle: "खेल से जुड़े रहें", actionBody: "अपडेट, इवेंट और ऐप अलर्ट अगला सक्रिय खेल सत्र खोजने में मदद करते हैं।", allUpdates: "सभी अपडेट देखें",
+      mobileBadge: "मोबाइल ऐप", mobileTitle: "Cookie Build आपकी जेब में", mobileBody: "Java और Bedrock की स्थिति, अपना रैंक और लक्ष्य देखें, ऑनलाइन दोस्तों को खोजें और सूचनाएँ नियंत्रित करें।", actionTitle: "खेल से जुड़े रहें", actionBody: "अपडेट, इवेंट और ऐप अलर्ट अगला सक्रिय खेल सत्र खोजने में मदद करते हैं।", allUpdates: "सभी अपडेट देखें",
       history: "इतिहास", historyBody: "Cookie Build 2014 में एक छोटे प्रोजेक्ट के रूप में शुरू हुआ और Minecraft PE समुदाय का मिनी-गेम सर्वर बना। आज Java और Bedrock समर्थन के साथ इसे लगातार बेहतर किया जा रहा है।", launched: "शुरुआत", peakScale: "सबसे बड़ा स्तर", players: "खिलाड़ी", projectStatus: "प्रोजेक्ट स्थिति", active: "सक्रिय",
       features: [
         { title: "अनोखे गेम", description: "शुरू से बनाए गए खास मिनी-गेम खेलें।" },
@@ -473,7 +474,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "चार टीमों की तेज़ लड़ाई। संसाधन जुटाएँ, सुरक्षा बनाएँ और आखिरी टीम बनें।" },
         pitchout: { description: "नॉकबैक हथियारों और बचाने के लिए पाँच जानों वाला मज़ेदार सूमो गेम।" },
-        "build-battle": { description: "समय खत्म होने से पहले चुनी गई थीम पर शानदार निर्माण बनाएँ।" },
+        "build-battle": { description: PLAY_COPY["hi"].build },
         skywars: { description: "हवा में तैरते द्वीपों पर लड़ें, चेस्ट लूटें, पुल बनाएँ और जीवित रहें।" },
         turfwars: { description: "सुरक्षा बनाएँ और धनुष से निशाना लगाकर दूसरी टीम की ज़मीन जीतें।" },
         bedwars: { description: "अपना बेड बचाएँ, बेकरी कुकी जुटाएँ, टीम अपग्रेड करें और सभी विरोधियों को हराएँ।", status: "ओपन बीटा" },
@@ -501,7 +502,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
     common: { copy: "Copiar", copied: "copiado", available: "Disponível agora", comingSoon: "Em breve", beta: "BETA", serverAddress: "Endereço do servidor", bedrockPort: "Porta Bedrock", viewStats: "Ver estatísticas", socialImageAlt: "Lobby do servidor de Minecraft Cookie Build" },
     home: {
       title: "Servidor de minigames de Minecraft – Java e Bedrock | Cookie Build",
-      description: "Servidor gratuito de minigames de Minecraft para Java e Bedrock: BedWars, SkyWars, Skyblock, Fat King e mais. IP play.cookie-build.com, porta Bedrock 19132.",
+      description: "Minecraft Java e Bedrock. Jogue 3 min de Build Battle no modo solo, compartilhe em 3D ou crie uma ilha Skyblock. play.cookie-build.com · Bedrock 19132.",
       h1: "Servidor de minigames de Minecraft para Java e Bedrock", addBedrockDirect: "Adicionar ao Minecraft Bedrock", joinGuidesLink: "Guias passo a passo para cada plataforma", historyLink: "Leia nossa história",
       shopBadge: "Loja · um efeito grátis para todos", shopTitle: "Deixe um brilho com as Faíscas de cookie", shopBody: "Descubra seu efeito gratuito para o lobby e os cosméticos opcionais. Nenhuma compra é necessária para jogar ou ativar as faíscas.", shopCta: "Conhecer a loja",
       latestBadge: "Novidades da rede", latestTitle: "Últimas atualizações", latestIntro: "Notícias e mudanças para jogadores, compartilhadas com o app Cookie Build.", latestAll: "Ver todas as atualizações",
@@ -510,7 +511,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       javaSteps: ["Abra o Minecraft Java Edition e escolha Multijogador.", "Escolha Adicionar servidor.", "Cole o endereço abaixo e entre."],
       bedrockSteps: ["No Windows, Android ou iOS, abra Jogar → Servidores → Adicionar servidor.", "Use o endereço abaixo com a porta 19132.", "O botão pode adicionar o servidor automaticamente quando o aparelho aceita links do Minecraft."],
       addBedrock: "Adicionar ao Bedrock", bedrockFallback: "Se o Minecraft não abrir, adicione o endereço e a porta manualmente.", consoleText: "PlayStation, Xbox e Nintendo Switch não têm o botão “Adicionar servidor”, mas você ainda pode entrar no Cookie Build: configure o DNS do console para o serviço gratuito BedrockConnect e depois digite play.cookie-build.com com a porta 19132. Escolha seu console para ver o guia passo a passo.", consoleGuide: "Abrir guia para consoles", consoleNotice: "BedrockConnect é um serviço gratuito da comunidade; não é operado pelo Cookie Build.",
-      mobileBadge: "App móvel 2.1", mobileTitle: "Cookie Build no seu bolso", mobileBody: "Confira Java e Bedrock, veja seu rank e objetivos, encontre amigos online e controle os avisos.", actionTitle: "Fique perto da ação", actionBody: "Novidades, eventos e alertas ajudam você a encontrar a próxima sessão ativa.", allUpdates: "Ver todas as novidades",
+      mobileBadge: "App móvel", mobileTitle: "Cookie Build no seu bolso", mobileBody: "Confira Java e Bedrock, veja seu rank e objetivos, encontre amigos online e controle os avisos.", actionTitle: "Fique perto da ação", actionBody: "Novidades, eventos e alertas ajudam você a encontrar a próxima sessão ativa.", allUpdates: "Ver todas as novidades",
       history: "História", historyBody: "O Cookie Build começou em 2014 como um pequeno projeto e virou um servidor de minijogos para a comunidade Minecraft PE. Hoje continua ativo com suporte para Java e Bedrock.", launched: "Lançamento", peakScale: "Maior escala", players: "jogadores", projectStatus: "Status do projeto", active: "Ativo",
       features: [
         { title: "Jogos únicos", description: "Jogue minijogos próprios, criados do zero." },
@@ -521,7 +522,7 @@ export const SITE_COPY: Record<SiteLocaleCode, SiteCopy> = {
       games: {
         microbattles: { description: "Batalhas rápidas entre quatro equipes. Colete recursos, construa defesas e seja a última equipe viva." },
         pitchout: { description: "Um jogo caótico de sumô com armas de repulsão e cinco vidas para proteger." },
-        "build-battle": { description: "Crie uma construção incrível a partir do tema votado antes que o tempo acabe." },
+        "build-battle": { description: PLAY_COPY["pt-BR"].build },
         skywars: { description: "Lute em ilhas flutuantes, saqueie baús, construa pontes e sobreviva." },
         turfwars: { description: "Construa defesas e acerte flechas para conquistar o território adversário." },
         bedwars: { description: "Proteja sua cama, colete cookies, melhore a equipe e elimine todos os rivais.", status: "Beta aberto" },

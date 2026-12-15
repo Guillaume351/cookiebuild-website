@@ -6,11 +6,11 @@
       <div class="flex items-center">
         <NuxtLink :to="localizePath('/')" class="flex items-center">
           <img
-            src="/android-chrome-192x192.png"
+            src="/cookie-build-mark.png"
             alt=""
             width="40"
             height="40"
-            class="h-10 w-10 mr-3"
+            class="mr-3 h-10 w-10 rounded-xl"
           />
           <span class="text-xl font-bold text-white">Cookie Build</span>
           <span v-if="seasonalTheme === 'halloween'" aria-hidden="true" class="ml-2 text-lg leading-none">🎃</span>

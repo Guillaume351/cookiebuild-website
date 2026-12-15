@@ -44,7 +44,7 @@ const assert = (condition, message) => {
 const externalOrigin = process.env.COOKIEBUILD_SSR_BASE_URL;
 const port = externalOrigin ? null : await getFreePort();
 const localOrigin = externalOrigin || `http://127.0.0.1:${port}`;
-const server = externalOrigin ? null : spawn(process.execPath, [".output/server/index.mjs"], {
+const server = externalOrigin ? null : spawn(process.execPath, ["--import", "./scripts/local-ssr-offline.mjs", ".output/server/index.mjs"], {
   cwd: process.cwd(),
   env: {
     ...process.env,
@@ -52,6 +52,12 @@ const server = externalOrigin ? null : spawn(process.execPath, [".output/server/
     PORT: String(port),
     NUXT_DATABASE_URL: "postgresql://unused:unused@127.0.0.1:1/unused",
     COOKIEBUILD_BUILD_GALLERY_MOCK: "1",
+    MOBILE_RETENTION_WORKER_ENABLED: "false",
+    MOBILE_NOTIFICATION_WORKER_ENABLED: "false",
+    MOBILE_SOIREE_COOKIE_ENABLED: "false",
+    DISCORD_EVENTS_WEBHOOK_URL: "",
+    BB_GALLERY_BESTOF_REWARDS_ENABLED: "false",
+    STRIPE_SECRET_KEY: "",
   },
   stdio: ["ignore", "ignore", "pipe"],
 });
@@ -106,6 +112,13 @@ try {
       assert(response.status === 200, `${route}: expected 200, got ${response.status}`);
       assert(html.includes(`lang="${locale.lang}"`), `${route}: missing html lang ${locale.lang}`);
       assert(html.includes(`rel="canonical" href="${origin}${route}"`), `${route}: missing self canonical`);
+      if (path === "/") {
+        assert(!/<h3\b(?:(?!<\/h3>)[\s\S])*?<h[1-6]\b/i.test(html), `${route}: nested heading will break hydration`);
+      }
+      if (path === "/builds") {
+        assert(!/<img\b[^>]*\bsrc="https:\/\/www\.cookie-build\.com\/api\/builds\//.test(html),
+          `${route}: preview should stay on its own host`);
+      }
       const sharingUrls = [...html.matchAll(/property="og:url" content="([^"]+)"/g)].map((match) => match[1]);
       assert(sharingUrls.length === 1 && sharingUrls[0] === `${origin}${route}`, `${route}: sharing URL points to the wrong page or is duplicated`);
       for (const alternate of locales) {
@@ -131,6 +144,18 @@ try {
     }
   }
 
+  for (const locale of locales) {
+    const route = localize("/invite", locale);
+    const response = await fetch(`${localOrigin}${route}?game=skyblock&at=2020-04-04T19:00:00Z`);
+    const html = await response.text();
+    assert(response.status === 200, `${route}: expected a working invitation`);
+    assert(html.includes('name="robots" content="noindex, follow"'), `${route}: not excluded from indexing`);
+    assert(html.includes('data-join-cta="invite"') && html.includes('minecraft://?addExternalServer'), `${route}: missing join actions`);
+    assert(/<h1[^>]*>Skyblock<\/h1>/.test(html), `${route}: missing selected mode`);
+    assert(!html.includes("DTSTART%3A20200404T190000Z"), `${route}: expired date produced a calendar`);
+    assert(!sitemapUrls.includes(origin + route), `${route}: invitations must not be in the sitemap`);
+    routeCount += 1;
+  }
   const missing = await fetch(`${localOrigin}/bg/not-a-cookie-build-page`);
   assert(missing.status === 404, `localized catch-all expected 404, got ${missing.status}`);
 

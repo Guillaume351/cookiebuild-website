@@ -87,9 +87,10 @@ describe("gallery cursor pagination", () => {
     const cursor = encodeGalleryCursor({ sort: "top", likeCount: 7, createdUs: "1790000000123456", id: row(2, 7).id });
     const top = render(galleryListStatement(parseGalleryListQuery({ sort: "top", period: "week", cursor, limit: "24", player: "Steve" }), new Date("2026-10-03T12:00:00Z")));
     expect(top.sql).toContain("build.status = 'published'");
-    expect(top.sql).toContain("(build.like_count, build.created_at, build.id) < ($");
+    expect(top.sql).toContain("build.like_count < $");
+    expect(top.sql).toContain("AND (build.created_at, build.id) > (");
     expect(top.sql).toContain("TIMESTAMPTZ 'epoch' + $");
-    expect(top.sql).toContain("ORDER BY build.like_count DESC, build.created_at DESC, build.id DESC");
+    expect(top.sql).toContain("ORDER BY build.like_count DESC, build.created_at ASC, build.id ASC");
     expect(top.sql).toContain("lower(player.name) = lower($");
     expect(top.params).toContain("2026-09-27T22:00:00.000Z"); // Monday 2026-09-28 00:00 Paris
     expect(top.params).toContain(25); // limit + 1

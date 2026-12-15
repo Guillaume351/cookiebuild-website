@@ -4,7 +4,10 @@
     <header class="relative isolate overflow-hidden rounded-[2rem] border border-orange-500/20 bg-zinc-950">
       <img src="/maps/nomad-oasis.webp" :alt="`Nomad Wars — ${ui.image}: Sunken Oasis`" fetchpriority="high" width="1200" height="900" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-60" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/95 via-black/70 to-black/10" />
-      <div class="max-w-3xl px-6 py-16 sm:px-12 md:py-24"><p class="mb-6 inline-block rounded-full border border-orange-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-orange-300">{{ copy.badge }}</p><h1 class="text-5xl font-black tracking-tighter text-white sm:text-7xl md:text-8xl">NOMAD<br /><span class="text-orange-400">WARS</span></h1><p class="mt-7 text-2xl font-bold text-white sm:text-3xl">{{ copy.headline }}</p><p class="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">{{ copy.intro }}</p><div class="mt-8 flex flex-wrap gap-3"><a href="#preview-maps" class="inline-flex min-h-12 items-center rounded-xl bg-orange-600 px-5 font-bold text-white hover:bg-orange-500">{{ copy.mapsTitle }} ↓</a><button type="button" class="min-h-12 rounded-xl border border-white/30 bg-black/30 px-5 font-bold text-white hover:bg-black/60" @click="share">{{ copy.share }}</button></div><p role="status" class="mt-3 break-all text-sm text-orange-200">{{ shareStatus }}</p></div>
+      <div class="max-w-3xl px-6 py-7 sm:px-10 md:py-12"><p class="mb-6 inline-block rounded-full border border-orange-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-orange-300">{{ copy.badge }} · {{ play.minimum.replace("{n}", "2") }}</p><h1 class="text-5xl font-black tracking-tighter text-white sm:text-7xl md:text-8xl">NOMAD<br /><span class="text-orange-400">WARS</span></h1><p class="mt-4 text-xl font-bold text-white sm:text-3xl">{{ copy.headline }}</p><p class="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">{{ copy.intro }}</p>
+        <p class="mt-4 font-bold text-emerald-200">{{ play.command.replace("{command}", "/nomadwars play") }}</p>
+        <JoinActions placement="beta" mode="nomadwars" class="mt-5" />
+        <div class="mt-8 flex flex-wrap gap-3"><a href="#preview-maps" class="inline-flex min-h-12 items-center rounded-xl bg-orange-600 px-5 font-bold text-white hover:bg-orange-500">{{ copy.mapsTitle }} ↓</a><button type="button" class="min-h-12 rounded-xl border border-white/30 bg-black/30 px-5 font-bold text-white hover:bg-black/60" @click="share">{{ copy.share }}</button></div><p role="status" class="mt-3 break-all text-sm text-orange-200">{{ shareStatus }}</p></div>
     </header>
     <p class="rounded-2xl border border-orange-500/25 bg-orange-950/20 p-5 leading-relaxed text-orange-200">{{ copy.status }}</p>
     <BetaPlayInstructions command="/nomadwars play" />
@@ -35,4 +38,5 @@ async function share() {
 watch(language, () => { shareStatus.value = ''; });
 useLocalizedSeo(stripSiteLocale(route.path), () => `Nomad Wars — ${ui.value.beta} | Cookie Build`, () => copy.value.intro);
 useSeoMeta({ ogImage: 'https://www.cookie-build.com/maps/nomad-oasis.webp', twitterImage: 'https://www.cookie-build.com/maps/nomad-oasis.webp', ogImageAlt: () => `${ui.value.image}: Sunken Oasis`, twitterImageAlt: () => `${ui.value.image}: Sunken Oasis` });
+const play = usePlayCopy();
 </script>

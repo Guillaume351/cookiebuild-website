@@ -48,7 +48,7 @@ const PLAYER_RALLY_GAMEMODES = {
   microbattles: "MicroBattles",
   pitchout: "Pitchout",
   skywars: "SkyWars",
-  buildbattles: "BuildBattles",
+  buildbattles: "Build Battle",
   turfwars: "TurfWars",
   bedwars: "BedWars",
 } as const;

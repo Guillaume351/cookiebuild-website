@@ -51,6 +51,7 @@ export function decodeGalleryCursor(value: unknown, sort: BuildSort): GalleryCur
 export function galleryPeriodStart(period: BuildPeriod, now = new Date()): Date | null {
   if (period === "all") return null;
   const today = parisDateKey(now);
+  if (period === "previous") return parisWallTimeToUtc(addDaysToDateKey(today, -6 - isoWeekdayOfDateKey(today)), 0, 0);
   if (period === "week") return parisWallTimeToUtc(addDaysToDateKey(today, 1 - isoWeekdayOfDateKey(today)), 0, 0);
   return parisWallTimeToUtc(`${today.slice(0, 8)}01`, 0, 0);
 }
@@ -71,7 +72,7 @@ export function parseGalleryListQuery(query: Record<string, unknown>): GalleryLi
   const sort = query.sort === undefined || query.sort === "" ? "top" : query.sort;
   if (sort !== "top" && sort !== "recent") throw createError({ statusCode: 400, statusMessage: "Invalid sort" });
   const period = query.period === undefined || query.period === "" ? "all" : query.period;
-  if (period !== "week" && period !== "month" && period !== "all") {
+  if (period !== "week" && period !== "previous" && period !== "month" && period !== "all") {
     throw createError({ statusCode: 400, statusMessage: "Invalid period" });
   }
   let limit: number = GALLERY_PAGE.defaultLimit;

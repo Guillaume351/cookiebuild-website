@@ -143,12 +143,12 @@ export const gameLandings: GameLanding[] = [
       {
         title: "Grow your island",
         description:
-          "Start on a protected Cookie Orchard island, harvest its resources and expand safely over the void.",
+          "Harvest 12 ripe wheat on your island to unlock the farmer. Deposit your resources in the island warehouse.",
       },
       {
         title: "Upgrade and automate",
         description:
-          "Improve the generator, complete quests and collect worker production to unlock stronger progression.",
+          "Collect 32 items from your workers. When your group is ready, generator tier II costs 500 island coins and 128 available cobblestone in the warehouse.",
       },
       {
         title: "Trade and cooperate",
@@ -158,7 +158,7 @@ export const gameLandings: GameLanding[] = [
     ],
     highlightHeading: "Manage Skyblock in game and from the mobile app",
     highlightBody:
-      "The Cookie Build app can inspect your island and inventory. Generator upgrades, worker collection, quest claims, co-op invitations and Skyblock Merchant trades require the live island-management capability; player-market writes have a separate live capability. Disabled workspaces stay clearly read-only. The minigame kit shop remains a separate service.",
+      "The app shows your island and warehouse. If management is available, collect items and claim completed quests. Each member can claim the shared generator milestone once. The coins go to the island bank.",
     socialDescription:
       "Build a persistent island, upgrade, trade and cooperate in Cookie Build Skyblock on Java, Bedrock and mobile.",
     faqs: [
@@ -195,16 +195,16 @@ export const gameLandings: GameLanding[] = [
     name: "Build Battle",
     icon: "/buildbattle-icon.svg",
     cardDescription:
-      "Vote for a theme, build on your own plot for five minutes, then judge every creation.",
-    seoTitle: "Build Battle Minecraft Bedrock Server | Cookie Build",
-    metaDescription: `Play Build Battle on a free Minecraft Bedrock and Java server. Join ${COOKIE_BUILD_SERVER_IP} on Bedrock port ${COOKIE_BUILD_BEDROCK_PORT} and start building.`,
-    h1: "Build Battle Minecraft Server for Bedrock & Java",
+      "Build solo, or rate each other’s work with friends. Publish your creation to share it in 3D.",
+    seoTitle: "Minecraft Build Battle · Solo or with friends",
+    metaDescription: `Minecraft Build Battle on Java and Bedrock. Play solo for 3 min or vote with friends. ${COOKIE_BUILD_SERVER_IP} · Bedrock ${COOKIE_BUILD_BEDROCK_PORT}.`,
+    h1: "Minecraft Build Battle · Solo or with friends",
     heroIntro:
-      "Looking for a Build Battle Minecraft Bedrock server? Join Cookie Build to vote for a theme, create your build in five minutes, and score every plot with Java and Bedrock players in the same game. This is a live multiplayer server, not a Marketplace map or download.",
+      "Play solo for 3 minutes by default. With friends, vote on each other’s builds. Keep at least 20 blocks above the floor and enable publishing to see your build in 3D after a successful save.",
     joinHeading: "Play Build Battle on Minecraft Bedrock",
     joinIntro:
       "Cookie Build supports Minecraft Bedrock on Windows, Android, and iOS, as well as Minecraft Java. Both editions join the same Build Battle games.",
-    lobbyLabel: "Build Battles",
+    lobbyLabel: "Build Battle",
     gameplayEyebrow: "One theme, endless ideas",
     gameplayHeading: "How Cookie Build's Build Battle works",
     steps: [
@@ -214,27 +214,27 @@ export const gameLandings: GameLanding[] = [
           "Choose from three proposed themes while players join the game.",
       },
       {
-        title: "Build for five minutes",
+        title: "Choose your build time",
         description:
-          "Create something memorable on your own plot with the cross-play building palette.",
+          "The default is 3 minutes solo and 5 minutes with others. You can vote for 5, 10 or 15 minutes.",
       },
       {
-        title: "Judge every plot",
+        title: "Rate other builds",
         description:
-          "Visit the other creations, rate them from 1 to 5, and see the final ranking.",
+          "In multiplayer, rate the other builds from 1 to 5. In a duel, both builders need to vote. Solo rounds have no ranking.",
       },
     ],
-    highlightHeading: "A cross-play Build Battle server",
+    highlightHeading: "Public gallery",
     highlightBody:
-      "Theme voting, eight private building plots, a cross-play item palette, floor customization, and 1-to-5 judging are designed to work across Bedrock and Java. Match rewards contribute to your Cookie Build progression.",
+      "Keep at least 20 blocks above the floor and enable publishing. After a successful save, your build can be viewed in 3D. Your first choice is private by default. Use /bb galerie list to find your builds. /bb galerie off makes past builds private too. Turning sharing back on only applies to future builds.",
     socialDescription:
-      "Vote for a theme, build for five minutes, and judge every plot on Cookie Build's free cross-play server.",
+      "Build solo, or rate each other’s work with friends. Publish your creation to share it in 3D.",
     faqs: [
       {
         question: "Is Cookie Build a Build Battle Minecraft Bedrock server?",
-        answer: `Yes. Bedrock players can join ${COOKIE_BUILD_SERVER_IP} on port ${COOKIE_BUILD_BEDROCK_PORT} and play Build Battles with Java players.`,
+        answer: `Yes. Bedrock players can join ${COOKIE_BUILD_SERVER_IP} on port ${COOKIE_BUILD_BEDROCK_PORT} and play Build Battle with Java players.`,
       },
-      joinFaq("Build Battles"),
+      joinFaq("Build Battle"),
       {
         question: "Can Minecraft Java and Bedrock players build together?",
         answer:
@@ -243,7 +243,11 @@ export const gameLandings: GameLanding[] = [
       {
         question: "How long is the building phase?",
         answer:
-          "Players get five minutes to complete their themed build before judging begins.",
+          "The default is 3 minutes solo and 5 minutes with others. You can vote for 5, 10 or 15 minutes.",
+      },
+      {
+        question: "How do multiplayer votes work?",
+        answer: "In multiplayer, rate the other builds from 1 to 5. In a duel, both builders need to vote. Solo rounds have no ranking.",
       },
     ],
   },

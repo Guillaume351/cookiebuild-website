@@ -9,6 +9,8 @@ import {
 import { localizedSitePath, type SiteLocaleCode } from "./site-locales";
 
 interface GameTranslationSeed {
+  headline?: string;
+  searchIntro?: string;
   cardDescription: string;
   heroIntro: string;
   joinIntro: string;
@@ -87,12 +89,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Développe ton île",
           description:
-            "Commence sur une Cookie Orchard protégée, récolte ses ressources et construis prudemment au-dessus du vide.",
+            "Récolte 12 blés mûrs sur ton île pour débloquer le fermier. Dépose tes ressources dans l’entrepôt de l’île.",
         },
         {
           title: "Améliore et automatise",
           description:
-            "Améliore le générateur, accomplis des quêtes et récupère la production des ouvriers.",
+            "Récupère 32 objets auprès des ouvriers. Pour passer au générateur II, réunis 500 pièces d’île et 128 blocs de pierre disponibles dans l’entrepôt.",
         },
         {
           title: "Échange et coopère",
@@ -102,7 +104,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Gère Skyblock en jeu et depuis l’application",
       highlightBody:
-        "L’application permet de consulter l’île et le stockage. Les améliorations, ouvriers, quêtes, invitations et échanges avec le Marchand Skyblock exigent l’activation de la gestion de l’île ; les écritures du Marché entre joueurs ont une activation distincte. Les espaces désactivés restent clairement en lecture seule. La Boutique de kits des mini-jeux est un service séparé.",
+        "L’app affiche ton île et l’entrepôt. Si la gestion est disponible, tu peux récupérer la production et réclamer tes récompenses. Chaque membre peut réclamer une fois la quête du générateur commun. Les pièces vont à la banque de l’île.",
       faqs: [
         {
           question: "Mon île est-elle conservée entre les sessions ?",
@@ -122,10 +124,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Build Battle sur Minecraft · Seul ou entre amis",
+      searchIntro: "Build Battle sur Minecraft Java et Bedrock. Joue 3 min en solo ou vote entre amis.",
       cardDescription:
-        "Vote pour un thème, construis cinq minutes sur ta parcelle puis note chaque création.",
+        "Construis en solo ou note les créations de tes amis. Publie la tienne pour la partager en 3D.",
       heroIntro:
-        "Rejoins Build Battle depuis Bedrock ou Java, vote pour un thème, crée ta construction en cinq minutes puis note toutes les parcelles. Il s’agit d’un vrai serveur multijoueur, pas d’une carte à télécharger.",
+        "En solo, tu as 3 min par défaut. À plusieurs, votez pour les autres créations. Garde au moins 20 blocs au-dessus du sol et active la publication pour retrouver ta création en 3D après une sauvegarde réussie.",
       joinIntro:
         "Les joueurs Windows, Android, iOS et Java partagent les mêmes parties de Build Battle.",
       gameplayEyebrow: "Un thème, des idées sans limite",
@@ -137,19 +141,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Choisis l’un des trois thèmes proposés pendant que la partie se remplit.",
         },
         {
-          title: "Construis cinq minutes",
+          title: "Choisis ta durée",
           description:
-            "Crée une construction mémorable sur ta parcelle avec la palette commune à Java et Bedrock.",
+            "Tu as 3 min par défaut en solo et 5 min à plusieurs. Tu peux voter pour 5, 10 ou 15 min.",
         },
         {
-          title: "Note les parcelles",
+          title: "Note les autres créations",
           description:
-            "Visite les créations, attribue une note de 1 à 5 et découvre le classement final.",
+            "À plusieurs, donne une note de 1 à 5 aux autres créations. En duel, les deux joueurs doivent voter. En solo, il n’y a pas de classement.",
         },
       ],
-      highlightHeading: "Build Battle sur toutes les plateformes",
+      highlightHeading: "Galerie publique",
       highlightBody:
-        "Vote du thème, huit parcelles privées, choix des blocs, personnalisation du sol et notation de 1 à 5 fonctionnent de la même manière sur Bedrock et Java.",
+        "Garde au moins 20 blocs au-dessus du sol et active la publication. Après une sauvegarde réussie, retrouve ta création en 3D. Au premier choix, ta création reste privée par défaut. Retrouve tes créations avec /bb galerie list. La commande /bb galerie off rend aussi les anciennes privées. La réactivation ne publie que les prochaines.",
       faqs: [
         {
           question: "Est-ce un serveur Build Battle Bedrock ?",
@@ -159,12 +163,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           question: "Combien de temps dure la construction ?",
           answer:
-            "Chaque joueur dispose de cinq minutes pour terminer sa création avant les votes.",
+            "Tu as 3 min par défaut en solo et 5 min à plusieurs. Tu peux voter pour 5, 10 ou 15 min.",
         },
         {
           question: "Comment le gagnant est-il choisi ?",
           answer:
-            "Les joueurs notent chaque parcelle de 1 à 5 et le meilleur total remporte la partie.",
+            "À plusieurs, donne une note de 1 à 5 aux autres créations. En duel, les deux joueurs doivent voter. En solo, il n’y a pas de classement.",
         },
       ],
     },
@@ -418,12 +422,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Entwickle deine Insel",
           description:
-            "Beginne auf einer geschützten Cookie Orchard, ernte Rohstoffe und baue sicher über der Leere.",
+            "Ernte auf deiner Insel 12 reife Weizenpflanzen, um den Bauern freizuschalten. Lege deine Rohstoffe ins Insellager.",
         },
         {
           title: "Verbessere und automatisiere",
           description:
-            "Verbessere den Generator, erledige Aufgaben und sammle die Produktion deiner Arbeiter.",
+            "Hole 32 Gegenstände bei den Arbeitern ab. Für Generatorstufe II braucht ihr 500 Inselmünzen und 128 verfügbare Bruchsteinblöcke im Lager.",
         },
         {
           title: "Handle und arbeite zusammen",
@@ -433,7 +437,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Verwalte Skyblock im Spiel und in der App",
       highlightBody:
-        "Die App zeigt Insel und Lager. Verbesserungen, Arbeiter, Aufgaben, Einladungen und Handel beim Skyblock-Händler benötigen die Live-Inselverwaltung; Schreibzugriffe auf den Spielermarkt haben eine eigene Freigabe. Deaktivierte Bereiche bleiben klar im Lesemodus. Der Minispiel-Kit-Shop ist getrennt.",
+        "Die App zeigt Insel und Lager. Bei aktiver Verwaltung kannst du Gegenstände und Belohnungen abholen. Jedes Mitglied kann die Generatorbelohnung einmal einlösen. Die Münzen gehen an die Inselbank.",
       faqs: [
         {
           question: "Bleibt meine Insel zwischen Sitzungen erhalten?",
@@ -453,10 +457,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Minecraft Build Battle · Allein oder mit Freunden",
+      searchIntro: "Minecraft Build Battle auf Java und Bedrock. Baue 3 Min. allein oder spiele mit Freunden.",
       cardDescription:
-        "Stimme über ein Thema ab, baue fünf Minuten auf deinem Grundstück und bewerte alle Kreationen.",
+        "Baue allein oder bewerte mit Freunden. Veröffentliche dein Bauwerk und teile es in 3D.",
       heroIntro:
-        "Tritt Build Battle mit Bedrock oder Java bei, stimme über ein Thema ab, baue fünf Minuten und bewerte jedes Grundstück. Dies ist ein echter Mehrspieler-Server und keine Karte zum Herunterladen.",
+        "Allein hast du standardmäßig 3 Minuten. In der Gruppe bewertet ihr eure Bauwerke gegenseitig. Lass mindestens 20 Blöcke über dem Boden stehen und aktiviere die Veröffentlichung. Nach dem Speichern kannst du dein Werk in 3D ansehen.",
       joinIntro:
         "Spieler unter Windows, Android, iOS und Java teilen dieselben Build-Battle-Partien.",
       gameplayEyebrow: "Ein Thema, grenzenlose Ideen",
@@ -468,19 +474,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Wähle eines von drei vorgeschlagenen Themen, während sich die Partie füllt.",
         },
         {
-          title: "Baue fünf Minuten",
+          title: "Wähle die Bauzeit",
           description:
-            "Erschaffe auf deinem Grundstück ein einprägsames Bauwerk mit der gemeinsamen Java- und Bedrock-Palette.",
+            "Standardmäßig hast du allein 3 Minuten und in der Gruppe 5 Minuten. Zur Wahl stehen 5, 10 oder 15 Minuten.",
         },
         {
-          title: "Bewerte die Grundstücke",
+          title: "Bewerte die anderen Bauwerke",
           description:
-            "Besuche alle Kreationen, vergib 1 bis 5 Punkte und sieh dir die Rangliste an.",
+            "Bewerte im Mehrspielermodus die anderen Bauwerke mit 1 bis 5 Punkten. Im Duell müssen beide abstimmen. Allein gibt es keine Rangliste.",
         },
       ],
-      highlightHeading: "Build Battle auf allen Plattformen",
+      highlightHeading: "Öffentliche Galerie",
       highlightBody:
-        "Themenwahl, acht private Grundstücke, Blockauswahl, Bodengestaltung und Bewertung von 1 bis 5 funktionieren auf Bedrock und Java gleich.",
+        "Lass mindestens 20 Blöcke über dem Boden stehen und aktiviere die Veröffentlichung. Nach dem Speichern kannst du dein Bauwerk in 3D ansehen. Beim ersten Mal ist die private Option voreingestellt. /bb galerie list zeigt deine Bauwerke. /bb galerie off macht auch frühere Bauwerke privat. Nach der Reaktivierung werden nur neue veröffentlicht.",
       faqs: [
         {
           question: "Ist dies ein Bedrock-Build-Battle-Server?",
@@ -489,12 +495,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         },
         {
           question: "Wie lange dauert die Bauphase?",
-          answer: "Jeder hat fünf Minuten Zeit, bevor die Bewertung beginnt.",
+          answer: "Standardmäßig hast du allein 3 Minuten und in der Gruppe 5 Minuten. Zur Wahl stehen 5, 10 oder 15 Minuten.",
         },
         {
           question: "Wie wird der Gewinner bestimmt?",
           answer:
-            "Die Spieler bewerten jedes Grundstück von 1 bis 5; die höchste Gesamtwertung gewinnt.",
+            "Bewerte im Mehrspielermodus die anderen Bauwerke mit 1 bis 5 Punkten. Im Duell müssen beide abstimmen. Allein gibt es keine Rangliste.",
         },
       ],
     },
@@ -745,12 +751,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Sviluppa la tua isola",
           description:
-            "Inizia su una Cookie Orchard protetta, raccogli risorse e costruisci in sicurezza sopra il vuoto.",
+            "Raccogli 12 piante di grano maturo per sbloccare il contadino. Deposita le risorse nel magazzino dell’isola.",
         },
         {
           title: "Potenzia e automatizza",
           description:
-            "Migliora il generatore, completa missioni e raccogli la produzione dei lavoratori.",
+            "Ritira 32 oggetti dagli operai. Il generatore di livello II costa 500 monete dell’isola e 128 blocchi di pietrisco disponibili nel magazzino.",
         },
         {
           title: "Commercia e collabora",
@@ -760,7 +766,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Gestisci Skyblock nel gioco e dall’app",
       highlightBody:
-        "L’app mostra isola e deposito. Potenziamenti, lavoratori, missioni, inviti e scambi con il Mercante Skyblock richiedono la gestione isola live; le scritture del Mercato tra giocatori hanno un’abilitazione separata. Gli spazi disattivati restano in sola lettura. Il negozio kit dei minigiochi è separato.",
+        "L’app mostra isola e magazzino. Con la gestione attiva puoi ritirare oggetti e ricompense. Ogni membro può riscuotere la missione del generatore una volta. Le monete vanno nella banca dell’isola.",
       faqs: [
         {
           question: "L’isola resta tra una sessione e l’altra?",
@@ -780,10 +786,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Build Battle su Minecraft · Da solo o con amici",
+      searchIntro: "Build Battle su Minecraft Java e Bedrock. Gioca 3 min da solo o vota con gli amici.",
       cardDescription:
-        "Vota un tema, costruisci per cinque minuti sul tuo lotto e valuta ogni creazione.",
+        "Costruisci da solo o vota insieme agli amici. Pubblica la tua creazione e condividila in 3D.",
       heroIntro:
-        "Entra in Build Battle da Bedrock o Java, vota un tema, crea una costruzione in cinque minuti e valuta tutti i lotti. È un vero server multigiocatore, non una mappa da scaricare.",
+        "Da solo hai 3 minuti di base. In gruppo votate le altre costruzioni. Lascia almeno 20 blocchi sopra il pavimento e attiva la pubblicazione per vedere l’opera in 3D dopo il salvataggio.",
       joinIntro:
         "I giocatori Windows, Android, iOS e Java condividono le stesse partite Build Battle.",
       gameplayEyebrow: "Un tema, idee infinite",
@@ -795,19 +803,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Scegli uno dei tre temi proposti mentre la partita si riempie.",
         },
         {
-          title: "Costruisci per cinque minuti",
+          title: "Scegli il tempo di costruzione",
           description:
-            "Crea qualcosa di memorabile sul tuo lotto con la tavolozza condivisa Java e Bedrock.",
+            "Di base hai 3 minuti da solo e 5 minuti in gruppo. Puoi votare per 5, 10 o 15 minuti.",
         },
         {
-          title: "Valuta i lotti",
+          title: "Vota le altre costruzioni",
           description:
-            "Visita le creazioni, assegna un voto da 1 a 5 e scopri la classifica finale.",
+            "In gruppo dai un voto da 1 a 5 alle altre opere. In un duello devono votare entrambi i giocatori. Da solo non c’è classifica.",
         },
       ],
-      highlightHeading: "Build Battle su tutte le piattaforme",
+      highlightHeading: "Galleria pubblica",
       highlightBody:
-        "Voto del tema, otto lotti privati, scelta dei blocchi, personalizzazione del pavimento e voti da 1 a 5 funzionano allo stesso modo su Bedrock e Java.",
+        "Lascia almeno 20 blocchi sopra il pavimento e attiva la pubblicazione. Dopo il salvataggio vedrai la tua costruzione in 3D. Alla prima scelta, la tua opera è privata per impostazione predefinita. Usa /bb galerie list per trovare le tue creazioni. /bb galerie off rende private anche le precedenti. Riattivando, pubblicherai solo le prossime.",
       faqs: [
         {
           question: "È un server Build Battle per Bedrock?",
@@ -817,12 +825,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           question: "Quanto dura la fase di costruzione?",
           answer:
-            "Ogni giocatore ha cinque minuti prima dell’inizio delle votazioni.",
+            "Di base hai 3 minuti da solo e 5 minuti in gruppo. Puoi votare per 5, 10 o 15 minuti.",
         },
         {
           question: "Come viene scelto il vincitore?",
           answer:
-            "I giocatori valutano ogni lotto da 1 a 5; vince il punteggio totale più alto.",
+            "In gruppo dai un voto da 1 a 5 alle altre opere. In un duello devono votare entrambi i giocatori. Da solo non c’è classifica.",
         },
       ],
     },
@@ -1073,12 +1081,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Развивай острова",
           description:
-            "Започни на защитен Cookie Orchard, събирай ресурси и строй безопасно над бездната.",
+            "Събери 12 узрели стръка пшеница, за да отключиш фермера. Остави ресурсите в склада на острова.",
         },
         {
           title: "Подобрявай и автоматизирай",
           description:
-            "Подобрявай генератора, изпълнявай задачи и събирай продукцията на работниците.",
+            "Прибери 32 предмета от работниците. За генератор II са нужни 500 островни монети и 128 налични блока калдъръм в склада.",
         },
         {
           title: "Търгувай и работи заедно",
@@ -1088,7 +1096,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Управлявай Skyblock в играта и мобилното приложение",
       highlightBody:
-        "Приложението показва острова и склада. Подобренията, работниците, задачите, поканите и търговията със Skyblock търговеца изискват активирано управление на острова; записите в пазара между играчи се включват отделно. Изключените екрани остават само за четене. Магазинът за комплекти за миниигри е отделен.",
+        "Приложението показва острова и склада. С активно управление можеш да събираш предмети и награди. Всеки член получава наградата за генератора еднократно. Монетите отиват в банката на острова.",
       faqs: [
         {
           question: "Запазва ли се островът между сесиите?",
@@ -1108,10 +1116,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Minecraft Build Battle · Сам или с приятели",
+      searchIntro: "Build Battle в Minecraft Java и Bedrock. Играй 3 минути сам или гласувай с приятели.",
       cardDescription:
-        "Гласувай за тема, строй пет минути в собствен парцел и оцени всяко творение.",
+        "Строй сам или гласувай с приятели. Публикувай творбата си и я сподели в 3D.",
       heroIntro:
-        "Влез в Build Battle от Bedrock или Java, гласувай за тема, създай постройка за пет минути и оцени всички парцели. Това е истински мултиплейър сървър, а не карта за изтегляне.",
+        "Сам имаш 3 минути по подразбиране. В група оценявате другите творби. Остави поне 20 блока над пода и разреши публикуването, за да видиш творбата в 3D след успешно запазване.",
       joinIntro:
         "Играчите от Windows, Android, iOS и Java споделят едни и същи Build Battle мачове.",
       gameplayEyebrow: "Една тема, безкрайни идеи",
@@ -1123,19 +1133,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Избери една от три предложени теми, докато мачът се запълва.",
         },
         {
-          title: "Строй пет минути",
+          title: "Избери време за строеж",
           description:
-            "Създай запомняща се постройка в своя парцел с общата палитра за Java и Bedrock.",
+            "По подразбиране имаш 3 минути сам и 5 минути в група. Може да гласуваш за 5, 10 или 15 минути.",
         },
         {
-          title: "Оцени парцелите",
+          title: "Оцени другите творби",
           description:
-            "Разгледай творенията, дай оценка от 1 до 5 и виж крайното класиране.",
+            "В група оценяваш другите творби от 1 до 5. При дуел и двамата трябва да гласуват. Когато играеш сам, няма класиране.",
         },
       ],
-      highlightHeading: "Build Battle за всички платформи",
+      highlightHeading: "Публична галерия",
       highlightBody:
-        "Гласуване за тема, осем отделни парцела, избор на блокове, промяна на пода и оценяване от 1 до 5 работят еднакво в Bedrock и Java.",
+        "Остави поне 20 блока над пода и включи публикуването. След успешно запазване ще видиш постройката си в 3D. При първия избор творбата е лична по подразбиране. /bb galerie list показва твоите постройки. /bb galerie off скрива и старите. При повторно включване се публикуват само новите.",
       faqs: [
         {
           question: "Това Bedrock Build Battle сървър ли е?",
@@ -1145,12 +1155,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           question: "Колко продължава строенето?",
           answer:
-            "Всеки има пет минути да завърши постройката си преди оценяването.",
+            "По подразбиране имаш 3 минути сам и 5 минути в група. Може да гласуваш за 5, 10 или 15 минути.",
         },
         {
           question: "Как се избира победителят?",
           answer:
-            "Играчите оценяват всеки парцел от 1 до 5, а най-високият общ резултат печели.",
+            "В група оценяваш другите творби от 1 до 5. При дуел и двамата трябва да гласуват. Когато играеш сам, няма класиране.",
         },
       ],
     },
@@ -1401,12 +1411,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Desarrolla tu isla",
           description:
-            "Empieza en una Cookie Orchard protegida, reúne recursos y construye con seguridad sobre el vacío.",
+            "Cosecha 12 plantas de trigo maduro para desbloquear al granjero. Deposita los recursos en el almacén de la isla.",
         },
         {
           title: "Mejora y automatiza",
           description:
-            "Mejora el generador, completa misiones y recoge la producción de los trabajadores.",
+            "Recoge 32 objetos de los trabajadores. El generador de nivel II cuesta 500 monedas de isla y 128 bloques de roca disponibles en el almacén.",
         },
         {
           title: "Comercia y coopera",
@@ -1416,7 +1426,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Gestiona Skyblock en el juego y desde la aplicación",
       highlightBody:
-        "La aplicación muestra la isla y el almacén. Mejoras, trabajadores, misiones, invitaciones y operaciones con el Mercader Skyblock requieren la gestión de isla activa; las escrituras del Mercado entre jugadores tienen una activación independiente. Las áreas desactivadas quedan en modo lectura. La tienda de kits de minijuegos es independiente.",
+        "La app muestra tu isla y el almacén. Si la gestión está activa, recoge la producción y las recompensas. Cada miembro puede reclamar una vez la misión del generador. Las monedas van al banco de la isla.",
       faqs: [
         {
           question: "¿La isla se conserva entre sesiones?",
@@ -1436,10 +1446,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Build Battle en Minecraft · Solo o con amigos",
+      searchIntro: "Build Battle en Minecraft Java y Bedrock. Juega 3 min en solitario o vota con amigos.",
       cardDescription:
-        "Vota por un tema, construye cinco minutos en tu parcela y puntúa cada creación.",
+        "Construye en solitario o vota con amigos. Publica tu creación para compartirla en 3D.",
       heroIntro:
-        "Entra a Build Battle desde Bedrock o Java, vota por un tema, crea una construcción en cinco minutos y puntúa todas las parcelas. Es un servidor multijugador, no un mapa para descargar.",
+        "En solitario, tienes 3 minutos por defecto. En grupo, vota por las demás construcciones. Deja al menos 20 bloques sobre el suelo y activa la publicación para ver tu obra en 3D tras guardarla con éxito.",
       joinIntro:
         "Windows, Android, iOS y Java comparten las mismas partidas de Build Battle.",
       gameplayEyebrow: "Un tema, infinitas ideas",
@@ -1451,19 +1463,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Elige entre tres temas propuestos mientras se completa la partida.",
         },
         {
-          title: "Construye cinco minutos",
+          title: "Elige cuánto tiempo construir",
           description:
-            "Crea algo memorable en tu parcela con una paleta compatible con Java y Bedrock.",
+            "Tienes 3 minutos por defecto en solitario y 5 en grupo. Puedes votar por 5, 10 o 15 minutos.",
         },
         {
-          title: "Puntúa las parcelas",
+          title: "Valora las demás obras",
           description:
-            "Visita las creaciones, puntúa del 1 al 5 y descubre la clasificación final.",
+            "En grupo, puntúa las otras obras del 1 al 5. En un duelo, ambos jugadores deben votar. En solitario no hay clasificación.",
         },
       ],
-      highlightHeading: "Build Battle multiplataforma",
+      highlightHeading: "Galería pública",
       highlightBody:
-        "La votación, ocho parcelas privadas, la paleta de bloques, el suelo personalizable y las puntuaciones funcionan igual en Bedrock y Java.",
+        "Deja al menos 20 bloques sobre el suelo y activa la publicación. Cuando se guarde tu construcción, podrás verla en 3D. La primera vez, la opción privada está seleccionada por defecto. Usa /bb galerie list para ver tus creaciones. /bb galerie off también oculta las anteriores. Al reactivar, solo se publican las nuevas.",
       faqs: [
         {
           question: "¿Es un servidor Build Battle para Bedrock?",
@@ -1473,12 +1485,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           question: "¿Cuánto dura la fase de construcción?",
           answer:
-            "Cada participante tiene cinco minutos antes de comenzar la votación.",
+            "Tienes 3 minutos por defecto en solitario y 5 en grupo. Puedes votar por 5, 10 o 15 minutos.",
         },
         {
           question: "¿Cómo se elige al ganador?",
           answer:
-            "Todos puntúan cada parcela del 1 al 5 y gana la mayor puntuación total.",
+            "En grupo, puntúa las otras obras del 1 al 5. En un duelo, ambos jugadores deben votar. En solitario no hay clasificación.",
         },
       ],
     },
@@ -1729,12 +1741,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "द्वीप बढ़ाएँ",
           description:
-            "सुरक्षित Cookie Orchard से शुरू करें, संसाधन लें और शून्य के ऊपर सावधानी से निर्माण करें।",
+            "किसान को अनलॉक करने के लिए 12 पके गेहूँ के पौधे काटें। संसाधनों को द्वीप के गोदाम में जमा करें।",
         },
         {
           title: "अपग्रेड और ऑटोमेट करें",
           description:
-            "जनरेटर बेहतर करें, क्वेस्ट पूरी करें और वर्कर का उत्पादन इकट्ठा करें।",
+            "कामगारों से 32 वस्तुएँ इकट्ठी करें। लेवल II जनरेटर के लिए द्वीप के 500 सिक्के और गोदाम में 128 उपलब्ध कोबलस्टोन ब्लॉक चाहिए।",
         },
         {
           title: "व्यापार और सहयोग करें",
@@ -1744,7 +1756,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "गेम और मोबाइल ऐप से Skyblock सँभालें",
       highlightBody:
-        "ऐप द्वीप और स्टोरेज दिखाता है। अपग्रेड, वर्कर, क्वेस्ट, निमंत्रण और Skyblock व्यापारी ट्रेड के लिए लाइव द्वीप प्रबंधन चालू होना चाहिए; प्लेयर मार्केट में बदलाव अलग से चालू होते हैं। बंद स्क्रीन केवल पढ़ने योग्य रहती हैं। मिनीगेम किट शॉप अलग सेवा है।",
+        "ऐप में द्वीप और गोदाम देखें। प्रबंधन उपलब्ध हो तो वस्तुएँ और इनाम लें। हर सदस्य जनरेटर के मिशन का इनाम एक बार ले सकता है। सिक्के द्वीप के बैंक में जाते हैं।",
       faqs: [
         {
           question: "क्या द्वीप अगली बार भी रहता है?",
@@ -1764,10 +1776,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Minecraft Build Battle · अकेले या दोस्तों के साथ",
+      searchIntro: "Minecraft Java और Bedrock पर Build Battle खेलें। अकेले 3 मिनट खेलें या दोस्तों के साथ वोट दें।",
       cardDescription:
-        "थीम चुनें, अपने प्लॉट पर पाँच मिनट बनाएँ और हर रचना को अंक दें।",
+        "अकेले बनाएँ या दोस्तों के साथ वोट दें। रचना प्रकाशित करके उसे 3D में साझा करें।",
       heroIntro:
-        "Bedrock या Java से Build Battle खेलें, थीम के लिए वोट करें, पाँच मिनट में निर्माण बनाएँ और सभी प्लॉट को अंक दें। यह असली मल्टीप्लेयर सर्वर है, डाउनलोड वाली मैप नहीं।",
+        "अकेले खेलने पर डिफ़ॉल्ट समय 3 मिनट है। समूह में दूसरे खिलाड़ियों के निर्माण को अंक दें। फ़र्श के ऊपर कम से कम 20 ब्लॉक रखें और प्रकाशन चालू करें। सफलतापूर्वक सहेजने पर निर्माण 3D में देखें।",
       joinIntro:
         "Windows, Android, iOS और Java खिलाड़ी एक ही Build Battle मैच खेलते हैं।",
       gameplayEyebrow: "एक थीम, अनगिनत विचार",
@@ -1779,19 +1793,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "मैच भरते समय तीन सुझाई गई थीम में से एक के लिए वोट करें।",
         },
         {
-          title: "पाँच मिनट बनाएँ",
+          title: "निर्माण का समय चुनें",
           description:
-            "Java और Bedrock की साझा ब्लॉक सूची से अपने प्लॉट पर यादगार निर्माण बनाएँ।",
+            "अकेले डिफ़ॉल्ट समय 3 मिनट और समूह में 5 मिनट है। आप 5, 10 या 15 मिनट के लिए वोट दे सकते हैं।",
         },
         {
-          title: "हर प्लॉट को अंक दें",
+          title: "दूसरे निर्माण को अंक दें",
           description:
-            "सभी रचनाएँ देखें, 1 से 5 अंक दें और अंतिम रैंकिंग देखें।",
+            "समूह में दूसरे निर्माण को 1 से 5 अंक दें। दो खिलाड़ियों के मुकाबले में दोनों को वोट देना होता है। अकेले खेलने पर रैंक नहीं मिलती।",
         },
       ],
-      highlightHeading: "क्रॉस-प्लेटफ़ॉर्म Build Battle",
+      highlightHeading: "सार्वजनिक गैलरी",
       highlightBody:
-        "थीम वोट, आठ निजी प्लॉट, ब्लॉक सूची, फ़्लोर बदलना और 1 से 5 अंक देना Bedrock और Java दोनों पर समान चलता है।",
+        "फ़र्श के ऊपर कम से कम 20 ब्लॉक रखें और प्रकाशन चालू करें। सफलतापूर्वक सेव होने पर अपनी रचना 3D में देखें। पहली बार निजी विकल्प पहले से चुना होता है। /bb galerie list से अपनी रचनाएँ खोजें। /bb galerie off पुरानी रचनाओं को भी निजी बनाता है। फिर से चालू करने पर सिर्फ़ नई रचनाएँ प्रकाशित होंगी।",
       faqs: [
         {
           question: "क्या यह Bedrock Build Battle सर्वर है?",
@@ -1800,12 +1814,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         },
         {
           question: "निर्माण के लिए कितना समय मिलता है?",
-          answer: "अंक देने से पहले हर खिलाड़ी को पाँच मिनट मिलते हैं।",
+          answer: "अकेले डिफ़ॉल्ट समय 3 मिनट और समूह में 5 मिनट है। आप 5, 10 या 15 मिनट के लिए वोट दे सकते हैं।",
         },
         {
           question: "विजेता कैसे चुना जाता है?",
           answer:
-            "खिलाड़ी हर प्लॉट को 1 से 5 अंक देते हैं और सबसे अधिक कुल अंक वाला जीतता है।",
+            "समूह में दूसरे निर्माण को 1 से 5 अंक दें। दो खिलाड़ियों के मुकाबले में दोनों को वोट देना होता है। अकेले खेलने पर रैंक नहीं मिलती।",
         },
       ],
     },
@@ -2053,12 +2067,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           title: "Desenvolva sua ilha",
           description:
-            "Comece em uma Cookie Orchard protegida, colete recursos e construa com segurança sobre o vazio.",
+            "Colha 12 pés de trigo maduro para liberar o fazendeiro. Deposite os recursos no armazém da ilha.",
         },
         {
           title: "Melhore e automatize",
           description:
-            "Melhore o gerador, conclua missões e recolha a produção dos trabalhadores.",
+            "Recolha 32 itens dos trabalhadores. O gerador de nível II custa 500 moedas da ilha e 128 blocos de pedregulho disponíveis no armazém.",
         },
         {
           title: "Negocie e coopere",
@@ -2068,7 +2082,7 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
       highlightHeading: "Gerencie o Skyblock no jogo e pelo aplicativo",
       highlightBody:
-        "O aplicativo mostra a ilha e o armazenamento. Melhorias, trabalhadores, missões, convites e trocas com o Mercador Skyblock exigem o gerenciamento da ilha ativo; as escritas do Mercado entre jogadores têm ativação separada. Áreas desativadas ficam somente leitura. A loja de kits de minijogos é separada.",
+        "O app mostra a ilha e o armazém. Com o gerenciamento ativo, recolha itens e recompensas. Cada membro pode resgatar a recompensa do gerador uma vez. As moedas vão para o banco da ilha.",
       faqs: [
         {
           question: "A ilha continua entre as sessões?",
@@ -2088,10 +2102,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
       ],
     },
     "build-battle": {
+      headline: "Build Battle no Minecraft · Jogue só ou com amigos",
+      searchIntro: "Build Battle no Minecraft Java e Bedrock. Jogue 3 min no modo solo ou vote com amigos.",
       cardDescription:
-        "Vote em um tema, construa por cinco minutos no seu terreno e avalie cada criação.",
+        "Construa só ou vote com os amigos. Publique sua criação para compartilhá-la em 3D.",
       heroIntro:
-        "Entre no Build Battle pelo Bedrock ou Java, vote em um tema, crie uma construção em cinco minutos e avalie todos os terrenos. É um servidor multiplayer real, não um mapa para download.",
+        "No modo solo, você tem 3 minutos por padrão. Em grupo, vote nas outras construções. Deixe pelo menos 20 blocos acima do chão e ative a publicação para ver sua criação em 3D depois de salvá-la com sucesso.",
       joinIntro:
         "Windows, Android, iOS e Java compartilham as mesmas partidas de Build Battle.",
       gameplayEyebrow: "Um tema, infinitas ideias",
@@ -2103,19 +2119,19 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
             "Escolha entre três temas enquanto a partida recebe jogadores.",
         },
         {
-          title: "Construa por cinco minutos",
+          title: "Escolha o tempo de construção",
           description:
-            "Crie algo memorável no seu terreno com a paleta para Java e Bedrock.",
+            "Por padrão, você tem 3 minutos no modo solo e 5 em grupo. É possível votar em 5, 10 ou 15 minutos.",
         },
         {
-          title: "Avalie os terrenos",
+          title: "Avalie as outras construções",
           description:
-            "Visite as criações, dê notas de 1 a 5 e confira a classificação final.",
+            "Em grupo, dê uma nota de 1 a 5 às outras construções. Em um duelo, os dois participantes precisam votar. No modo solo, não há classificação.",
         },
       ],
-      highlightHeading: "Build Battle multiplataforma",
+      highlightHeading: "Galeria pública",
       highlightBody:
-        "Votação, oito terrenos privados, paleta de blocos, personalização do piso e notas funcionam da mesma forma no Bedrock e Java.",
+        "Deixe pelo menos 20 blocos acima do chão e ative a publicação. Quando sua construção for salva, você poderá vê-la em 3D. Na primeira escolha, sua criação fica privada por padrão. Use /bb galerie list para ver suas construções. /bb galerie off também torna as anteriores privadas. Ao reativar, só as próximas serão publicadas.",
       faqs: [
         {
           question: "É um servidor Build Battle para Bedrock?",
@@ -2125,12 +2141,12 @@ const LOCALIZED_SEEDS: LocalizedSeeds = {
         {
           question: "Quanto dura a construção?",
           answer:
-            "Cada jogador tem cinco minutos antes de começar a avaliação.",
+            "Por padrão, você tem 3 minutos no modo solo e 5 em grupo. É possível votar em 5, 10 ou 15 minutos.",
         },
         {
           question: "Como o vencedor é escolhido?",
           answer:
-            "Todos avaliam cada terreno de 1 a 5 e a maior pontuação total vence.",
+            "Em grupo, dê uma nota de 1 a 5 às outras construções. Em um duelo, os dois participantes precisam votar. No modo solo, não há classificação.",
         },
       ],
     },
@@ -2440,9 +2456,11 @@ export function localizedGameLandings(locale: SiteLocaleCode): GameLanding[] {
         ? template.imageAlt(game.name)
         : undefined,
       cardDescription: seed.cardDescription,
-      seoTitle: template.seoTitle(game.name),
-      metaDescription: template.meta(game.name),
-      h1: template.h1(game.name),
+      seoTitle: seed.headline ?? template.seoTitle(game.name),
+      metaDescription: seed.searchIntro
+        ? `${seed.searchIntro} ${COOKIE_BUILD_SERVER_IP} · Bedrock ${COOKIE_BUILD_BEDROCK_PORT}.`
+        : template.meta(game.name),
+      h1: seed.headline ?? template.h1(game.name),
       heroIntro: seed.heroIntro,
       joinHeading: template.joinHeading(game.name),
       joinIntro: seed.joinIntro,

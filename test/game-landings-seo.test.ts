@@ -21,7 +21,8 @@ describe("game mode SEO landing pages", () => {
     expect(new Set(gameLandings.map((game) => game.seoTitle)).size).toBe(gameLandings.length);
 
     for (const game of gameLandings) {
-      expect(game.seoTitle).toContain("Minecraft Bedrock Server");
+      if (game.slug === "build-battle") expect(game.seoTitle).toBe("Minecraft Build Battle · Solo or with friends");
+      else expect(game.seoTitle).toContain("Minecraft Bedrock Server");
       expect(game.seoTitle.length).toBeLessThanOrEqual(60);
       expect(game.metaDescription).toContain(COOKIE_BUILD_SERVER_IP);
       expect(game.metaDescription).toContain(COOKIE_BUILD_BEDROCK_PORT);
@@ -64,8 +65,11 @@ describe("game mode SEO landing pages", () => {
       readSource("../composables/useGameLandingSeo.ts"),
     ]);
 
-    expect(page).toContain("copy.gameUi.bedrockIp");
-    expect(page).toContain("copy.gameUi.javaIp");
+    expect(page).toContain('<JoinActions placement="game"');
+    const actions = await readSource("../components/JoinActions.vue");
+    expect(actions).toContain("BEDROCK_ADD_SERVER_URL");
+    expect(actions).toContain("SERVER_ADDRESS");
+    expect(actions).toContain("BEDROCK_PORT");
     expect(page).toContain('import Badge from "@/components/ui/badge/Badge.vue"');
     expect(page).toContain('import { Button } from "@/components/ui/button"');
     expect(page).toContain("game.heroIntro");

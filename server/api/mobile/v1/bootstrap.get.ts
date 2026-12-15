@@ -39,7 +39,9 @@ export default defineCachedEventHandler(
           { id: "microbattles", name: "MicroBattles", icon: "/microbattles-icon.svg", available: true },
           { id: "pitchout", name: "Pitchout", icon: "/pitchout-icon.svg", available: true },
           { id: "skywars", name: "SkyWars", icon: "/skywars-icon.svg", available: true },
-          { id: "buildbattles", name: "BuildBattles", icon: "/buildbattle-icon.svg", available: true },
+          { id: "buildbattles", name: "Build Battle", icon: "/buildbattle-icon.svg", available: true },
+          { id: "nomadwars", name: "Nomad Wars", icon: "/nomadwars-icon.svg", available: true, releaseStage: "beta" },
+          { id: "fatking", name: "Fat King", icon: "/unique-games-icon.svg", available: true, releaseStage: "beta" },
           { id: "turfwars", name: "TurfWars", icon: "/turfwars-icon.svg", available: true },
           {
             id: "bedwars",

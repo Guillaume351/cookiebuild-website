@@ -271,7 +271,7 @@ describe("mobile notification validation", () => {
         "player_rally",
       ),
     ).toMatchObject({
-      title: "BuildBattles is starting soon",
+      title: "Build Battle is starting soon",
       body: "3 players are ready. Join now before the match starts.",
       data: { neededCount: "0", source: "automatic" },
     });

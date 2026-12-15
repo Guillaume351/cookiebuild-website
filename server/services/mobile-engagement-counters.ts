@@ -1,9 +1,11 @@
 import { sql } from "drizzle-orm";
+import type { RallyCount } from "../utils/rally-delivery";
 import db from "../../db/client";
 import { parisDateKey } from "../utils/paris-time";
 
 export type EngagementMetric =
   | "notification_opened"
+  | "notification_received"
   | "player_link_claimed"
   | "daily_chest_claimed";
 
@@ -61,6 +63,23 @@ export async function incrementEngagementCounter(
     ON CONFLICT (day, metric, kind)
     DO UPDATE SET count = mobile_engagement_daily.count + 1, updated_at = now()
   `);
+}
+
+/** Aggregate by attempt and platform, never persist recipients in analytics. */
+export async function recordRallyCounts(counts: RallyCount[], now = new Date()) {
+  if (!counts.length) return;
+  const day = parisDateKey(now);
+  try {
+    await db.execute(sql`
+      INSERT INTO mobile_engagement_daily (day, metric, kind, count)
+      VALUES ${sql.join(counts.map(({ metric, kind, count }) => sql`(${day}::date, ${metric}, ${kind}, ${count})`), sql`, `)}
+      ON CONFLICT (day, metric, kind)
+      DO UPDATE SET count = mobile_engagement_daily.count + EXCLUDED.count, updated_at = now()
+    `);
+  } catch {
+    // A counter failure must never requeue a push that Firebase already accepted.
+    console.warn("[mobile-engagement-counters]", JSON.stringify({ event: "rally_counts_unavailable" }));
+  }
 }
 
 /** Best-effort variant for side counters that must never fail the main action. */

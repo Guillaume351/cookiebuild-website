@@ -30,6 +30,7 @@ export interface BuildRow extends Record<string, unknown> {
   sizeY: number;
   sizeZ: number;
   likeCount: number;
+  liked?: boolean;
   createdAt: Date | string;
   /** created_at in microseconds since the epoch (exact keyset position). */
   createdUs: string;
@@ -70,6 +71,7 @@ export function toBuildSummary(row: BuildRow, locale: GalleryLocale | null): Bui
     blockCount: Number(row.blockCount),
     size: [Number(row.sizeX), Number(row.sizeY), Number(row.sizeZ)],
     likeCount,
+    ...(typeof row.liked === "boolean" && { liked: row.liked }),
     createdAt: new Date(row.createdAt).toISOString(),
     url: buildPageUrl(row.shortCode, locale),
     ogImageUrl: buildOgImageUrl(row.shortCode, likeCount, locale),
@@ -77,22 +79,29 @@ export function toBuildSummary(row: BuildRow, locale: GalleryLocale | null): Bui
 }
 
 /** Builds the keyset-paginated listing statement (exported for static tests). */
-export function galleryListStatement(query: GalleryListQuery, now = new Date()): SQL {
+export function galleryListStatement(query: GalleryListQuery, now = new Date(), likerKey?: string | null): SQL {
   const conditions: SQL[] = [sql`build.status = 'published'`];
   const periodStart = galleryPeriodStart(query.period, now);
   if (periodStart) conditions.push(sql`build.created_at >= ${periodStart.toISOString()}::timestamptz`);
+  if (query.period === "previous") conditions.push(sql`build.created_at < ${galleryPeriodStart("week", now)!.toISOString()}::timestamptz`);
   if (query.player) conditions.push(sql`lower(player.name) = lower(${query.player})`);
   const cursor = query.cursor;
   if (cursor && query.sort === "top") {
-    conditions.push(sql`(build.like_count, build.created_at, build.id) < (${cursor.likeCount}::integer, ${microsToTimestamp(cursor.createdUs)}, ${cursor.id}::uuid)`);
+    conditions.push(sql`(build.like_count < ${cursor.likeCount}::integer OR (
+      build.like_count = ${cursor.likeCount}::integer
+      AND (build.created_at, build.id) > (${microsToTimestamp(cursor.createdUs)}, ${cursor.id}::uuid)
+    ))`);
   } else if (cursor) {
     conditions.push(sql`(build.created_at, build.id) < (${microsToTimestamp(cursor.createdUs)}, ${cursor.id}::uuid)`);
   }
   const order = query.sort === "top"
-    ? sql`build.like_count DESC, build.created_at DESC, build.id DESC`
+    ? sql`build.like_count DESC, build.created_at ASC, build.id ASC`
     : sql`build.created_at DESC, build.id DESC`;
   return sql`
     SELECT ${SUMMARY_COLUMNS}
+           ${likerKey ? sql`, EXISTS (
+             SELECT 1 FROM buildbattle_build_likes vote WHERE vote.build_id = build.id AND vote.liker_key = ${likerKey}
+           ) AS liked` : sql``}
       FROM buildbattle_builds build
       JOIN playerdata player ON player.id = build.player_id
      WHERE ${sql.join(conditions, sql` AND `)}
@@ -111,8 +120,8 @@ export function galleryPage(rows: BuildRow[], query: GalleryListQuery) {
   return { items: items.map((row) => toBuildSummary(row, query.locale)), nextCursor };
 }
 
-export async function listGalleryBuilds(query: GalleryListQuery, now = new Date()) {
-  const rows = await db.execute<BuildRow>(galleryListStatement(query, now));
+export async function listGalleryBuilds(query: GalleryListQuery, now = new Date(), likerKey?: string | null) {
+  const rows = await db.execute<BuildRow>(galleryListStatement(query, now, likerKey));
   return galleryPage([...rows], query);
 }
 

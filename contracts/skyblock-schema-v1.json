@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameplayMigrationSha256": "d243ae407e3b4cb93bd1f2fe9619666cefbf31062b1c6ca1a7e91e061c78ffa1",
-  "gameplayEconomyV2MigrationSha256": "e6800d902e318f0e777dd979bf38aba5150ab3edd0a166ba07fe624eeafa1108",
+  "gameplayEconomyV2MigrationSha256": "8e16c04a88350da6810a3362e3bd8f56999a26b775dc2bfa6e257296d6629e76",
   "tables": {
     "skyblock_islands": [
       "owner_player_id",

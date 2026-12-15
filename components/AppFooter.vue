@@ -103,9 +103,11 @@
         </p>
       </div>
     </div>
-    <div v-if="analytics.enabled" class="container mx-auto px-4 pb-6 text-center">
-      <button class="min-h-11 px-3 text-sm text-zinc-400 underline hover:text-white" @click="analytics.preferencesOpen.value = true">{{ copy.footer.analyticsPreferences }}</button>
-    </div>
+    <ClientOnly>
+      <div v-if="analytics.enabled" class="container mx-auto px-4 pb-6 text-center">
+        <button class="min-h-11 px-3 text-sm text-zinc-400 underline hover:text-white" @click="analytics.preferencesOpen.value = true">{{ copy.footer.analyticsPreferences }}</button>
+      </div>
+    </ClientOnly>
   </footer>
 </template>
 

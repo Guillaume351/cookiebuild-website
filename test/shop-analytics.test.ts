@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { analyticsProductionHost, defaultAnalyticsConsent, dispatchSiteAnalytics, trafficSourceGroup } from "../utils/site-analytics";
+import { analyticsPage, analyticsProductionHost, defaultAnalyticsConsent, dispatchSiteAnalytics, trafficSourceGroup } from "../utils/site-analytics";
 import { dispatchShopAnalytics, shopAnalyticsPayload, validAnalyticsId } from "../utils/shop-analytics";
 
 describe("consent-gated shop analytics", () => {
@@ -36,11 +36,11 @@ import { readFile } from "node:fs/promises";
 import ts from "typescript";
 import { ref, watch, nextTick, effectScope } from "vue";
 
-async function browserFixture(previousConsent: "granted" | "denied" | null = null, hostname = "www.cookie-build.com", signals = {}) {
+async function browserFixture(previousConsent: "granted" | "denied" | null = null, hostname = "www.cookie-build.com", signals = {}, client = true) {
   const source = (await readFile(new URL("../composables/useShopAnalytics.ts", import.meta.url), "utf8"))
-    .replace(/^import .*;\n/gm, "").replace("export function", "function").replaceAll("import.meta.client", "true");
+    .replace(/^import .*;\n/gm, "").replace("export function", "function").replaceAll("import.meta.client", String(client));
   const javascript = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-  const target: Record<string, any> = {};
+  const target: Record<string, any> = { matchMedia: () => ({ matches: true }) };
   const append = vi.fn(); const state = new Map(); const savedConsent = ref(null);
   const document = { referrer: "https://www.google.fr/search?q=private", cookie: "_ga=fixture; _ga_TEST123456=fixture; essential=retained", createElement: () => ({ remove: vi.fn() }), head: { append } };
   const factory = new Function("window", "document", "location", "navigator", "useRuntimeConfig", "useCookie", "useState", "dispatchShopAnalytics", "validAnalyticsId", "dispatchSiteAnalytics", "trafficSourceGroup", "analyticsProductionHost", "defaultAnalyticsConsent", javascript + "\nreturn useShopAnalytics;");
@@ -88,7 +88,9 @@ it("tracks the already-open shop once when permission is granted without navigat
   const mounted: Array<() => void> = [];
   const scope = effectScope();
   try {
-    scope.run(() => setup(useAnalytics, (callback: () => void) => mounted.push(callback), watch));
+    scope.run(() => setup(useAnalytics, (callback: () => void) => mounted.push(callback), watch, vi.fn(), analyticsPage, target, {
+      addEventListener: vi.fn(), removeEventListener: vi.fn(), hidden: false,
+    }));
     for (const callback of mounted) callback();
     expect(target.dataLayer).toBeUndefined();
     const banner = useAnalytics();
@@ -111,15 +113,17 @@ it("tracks the already-open shop once when permission is granted without navigat
 it("tracks public navigation once per path, including acceptance on an already open page", async () => {
   const { useAnalytics, target, append } = await browserFixture();
   const source = await readFile(new URL("../components/SiteAnalytics.vue", import.meta.url), "utf8");
-  const script = source.split('<script setup lang="ts">')[1]!.split("</script>")[0]!;
+  const script = source.split('<script setup lang="ts">')[1]!.split("</script>")[0]!.replace(/^import .*;\n/gm, "");
   const javascript = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const route = ref({ path: "/fr/skyblock" });
-  const setup = new Function("useShopAnalytics", "useRoute", "onMounted", "watch", javascript);
+  const setup = new Function("useShopAnalytics", "useRoute", "onMounted", "watch", "onBeforeUnmount", "analyticsPage", "window", "document", javascript);
   const mounted: Array<() => void> = [];
   const scope = effectScope();
   const events = () => (target.dataLayer || []).map((args: IArguments) => Array.from(args)).filter((args: unknown[]) => args[0] === "event");
   try {
-    scope.run(() => setup(useAnalytics, () => route.value, (callback: () => void) => mounted.push(callback), watch));
+    scope.run(() => setup(useAnalytics, () => route.value, (callback: () => void) => mounted.push(callback), watch, vi.fn(), analyticsPage, target, {
+      addEventListener: vi.fn(), removeEventListener: vi.fn(), hidden: false,
+    }));
     for (const callback of mounted) callback();
     expect(events()).toHaveLength(0);
     const banner = useAnalytics();
@@ -152,6 +156,15 @@ it("preserves previous refusal but renews permission for the expanded site scope
   expect(granted.append).not.toHaveBeenCalled();
 });
 
+
+it("defers domain-dependent controls until the browser has the public hostname", async () => {
+  const server = await browserFixture(null, "www.cookie-build.com", {}, false);
+  expect(server.useAnalytics().enabled).toBe(false);
+  for (const component of ["AnalyticsConsent", "AppFooter"]) {
+    const markup = await readFile(new URL(`../components/${component}.vue`, import.meta.url), "utf8");
+    expect(markup).toMatch(/<ClientOnly>\s*<div v-if="analytics\.enabled"/);
+  }
+});
 
 it("never loads or sends the live stream from local or preview hosts", async () => {
   for (const hostname of ["localhost", "127.0.0.1", "preview.cookie-build.com", "cookie-build.com.evil.example"]) {
@@ -192,4 +205,66 @@ it("discards pending events on withdrawal and tolerates blocked tag insertion", 
   analytics.setConsent("denied");
   append.mockImplementation(() => { throw new Error("Blocked"); });
   expect(() => analytics.setConsent("granted")).not.toThrow();
+});
+
+it("reports clipboard attempts and results, excluding Bedrock port copies", async () => {
+  const script = (await readFile(new URL("../composables/useJoinActions.ts", import.meta.url), "utf8"))
+    .replace(/^import .*;\n/gm, "").replace("export function", "function");
+  const source = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const setup = new Function("useSiteAnalytics", "useCopyToast", "SERVER_ADDRESS", source + "\nreturn useJoinActions;");
+  const track = vi.fn();
+  const copyToClipboard = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+  const ip = "play.cookie-build.com";
+  const actions = setup(() => ({ track }), () => ({ copyToClipboard }), ip)("guide");
+  await expect(actions.copyText(ip, "Address")).resolves.toBe(false);
+  await expect(actions.copyText("19132", "Port")).resolves.toBe(true);
+  await expect(actions.copyText(ip, "Address")).resolves.toBe(true);
+  expect(copyToClipboard).toHaveBeenCalledTimes(3);
+  expect(track.mock.calls).toEqual(["attempt", "failure", "attempt", "success"].map((outcome) =>
+    ["server_address_copy", { placement: "guide", outcome }]));
+});
+
+it("counts a join button only once when at least half is visible and the centre is uncovered", async () => {
+  const source = await readFile(new URL("../components/SiteAnalytics.vue", import.meta.url), "utf8");
+  const script = source.split('<script setup lang="ts">')[1]!.split("</script>")[0]!.replace(/^import .*;\n/gm, "");
+  const javascript = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  class Button {
+    isConnected = true;
+    dataset = { joinCta: "game", edition: "bedrock" };
+    contains(node: unknown) { return node === this; }
+    hasAttribute() { return false; }
+  }
+  const button = new Button();
+  const consent = ref<string | null>(null);
+  const trackSite = vi.fn(() => true);
+  let entries: ((rows: unknown[]) => void) | undefined;
+  class Observer {
+    constructor(callback: (rows: unknown[]) => void) { entries = callback; }
+    observe() {}
+    disconnect() {}
+  }
+  const document = {
+    addEventListener: vi.fn(), removeEventListener: vi.fn(), hidden: false,
+    elementFromPoint: vi.fn().mockReturnValue(null), querySelectorAll: () => [button],
+  };
+  const setup = new Function("useShopAnalytics", "useRoute", "onMounted", "watch", "onBeforeUnmount", "analyticsPage",
+    "window", "document", "HTMLElement", "IntersectionObserver", "MutationObserver", javascript);
+  const scope = effectScope();
+  try {
+    scope.run(() => setup(() => ({ enabled: true, consent, trackSite }), () => ({ path: "/fr/build-battle" }),
+      (callback: () => void) => callback(), watch, vi.fn(), analyticsPage, { IntersectionObserver: Observer },
+      document, Button, Observer, class { observe() {} disconnect() {} }));
+    expect(entries).toBeUndefined();
+    consent.value = "granted";
+    await nextTick();
+    const row = { target: button, intersectionRect: { x: 1, y: 1, width: 10, height: 20 }, intersectionRatio: 0.5 };
+    entries!([row]);
+    document.elementFromPoint.mockReturnValue(button);
+    entries!([{ ...row, intersectionRatio: 0.49 }]);
+    expect(trackSite.mock.calls).toEqual([["page_view", "/fr/build-battle"]]);
+    entries!([row, row]);
+    expect(document.elementFromPoint).toHaveBeenCalledWith(6, 11);
+    expect(trackSite.mock.calls).toEqual([["page_view", "/fr/build-battle"],
+      ["join_cta_view", "/fr/build-battle", { placement: "game", edition: "bedrock" }]]);
+  } finally { scope.stop(); }
 });

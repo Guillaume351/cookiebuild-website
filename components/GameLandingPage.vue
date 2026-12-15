@@ -11,8 +11,8 @@
       <div v-else class="hero-lobby absolute inset-0 bg-cover bg-center opacity-30"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/90 to-orange-950/60"></div>
 
-      <div class="relative px-6 py-16 md:px-12 md:py-24">
-        <NuxtLink :to="localizePath('/games')" class="mb-8 inline-flex text-sm font-bold text-orange-300 hover:text-orange-200">
+      <div class="relative px-5 py-7 md:px-12 md:py-12">
+        <NuxtLink :to="localizePath('/games')" class="mb-4 inline-flex text-sm font-bold text-orange-300 hover:text-orange-200">
           {{ copy.gameUi.allGames }}
         </NuxtLink>
         <div class="max-w-4xl">
@@ -20,25 +20,12 @@
             <img :src="game.icon" alt="" width="44" height="44" class="h-11 w-11" />
             <Badge class="bg-green-600 hover:bg-green-600">{{ game.badgeLabel || copy.gameUi.available }}</Badge>
           </div>
-          <h1 class="text-4xl font-black tracking-tight text-white md:text-6xl">{{ game.h1 }}</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-200 md:text-xl">{{ game.heroIntro }}</p>
+          <h1 class="text-3xl font-black tracking-tight text-white md:text-5xl">{{ game.h1 }}</h1>
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-200 md:text-xl">{{ game.heroIntro }}</p>
 
-          <p class="mt-5 font-mono text-sm font-bold text-white md:text-base">
-            {{ copy.gameUi.bedrockIp }}: {{ serverIP }} · {{ copy.gameUi.bedrockPort }}: {{ bedrockPort }} · {{ copy.gameUi.javaIp }}: {{ serverIP }}
-          </p>
-
-          <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button size="lg" class="bg-green-600 px-7 text-base font-bold hover:bg-green-700" @click="openBedrockLink">
-              <Gamepad2 class="mr-2 h-5 w-5" />
-              {{ copy.gameUi.addBedrock }}
-            </Button>
-            <Button size="lg" variant="outline" class="border-white/20 bg-white/10 px-7 text-base font-bold text-white hover:bg-white/20" @click="copyServerAddress">
-              <Copy class="mr-2 h-5 w-5" />
-              {{ copiedLabel || copy.gameUi.copyIp }}
-            </Button>
-          </div>
-
-          <PlayerCounter class="mt-8 w-fit" />
+          <JoinActions placement="game" class="mt-5" />
+          <SessionLink :mode="playMode(game.slug) ?? 'buildbattles'" class="mt-4" />
+          <PlayerCounter class="mt-4 w-fit" />
         </div>
       </div>
     </section>
@@ -67,7 +54,7 @@
 
       <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-xl md:p-8">
         <div class="grid gap-4 sm:grid-cols-2">
-          <JoinAddress :address="serverIP" :label="copy.gameUi.connectionAddress" @copy="copyText(serverIP, copy.gameUi.serverAddress)" />
+          <JoinAddress placement="steps" :address="serverIP" :label="copy.gameUi.connectionAddress" @copy="copyText(serverIP, copy.gameUi.serverAddress)" />
           <JoinAddress :address="bedrockPort" :label="copy.gameUi.bedrockPort" @copy="copyText(bedrockPort, copy.gameUi.bedrockPort)" />
         </div>
         <ol class="mt-7 list-decimal space-y-3 pl-5 text-zinc-300">
@@ -108,7 +95,7 @@
           <p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-300">{{ game.highlightBody }}</p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <Button class="bg-orange-600 font-bold hover:bg-orange-700" @click="copyServerAddress">
+          <Button class="bg-orange-600 font-bold hover:bg-orange-700" data-join-cta="highlight" data-edition="java" @click="copyText(serverIP, copy.gameUi.serverAddress, 'highlight')">
             <Copy class="mr-2 h-4 w-4" />
             {{ serverIP }}
           </Button>
@@ -138,31 +125,15 @@ import Badge from "@/components/ui/badge/Badge.vue";
 import { Button } from "@/components/ui/button";
 import type { GameLanding } from "@/utils/game-landings";
 import { COOKIE_BUILD_BEDROCK_PORT, COOKIE_BUILD_SERVER_IP } from "@/utils/game-landings";
-import { Copy, Gamepad2 } from "@lucide/vue";
+import { Copy } from "@lucide/vue";
+import { playMode } from "@/shared/play-modes";
 
 defineProps<{ game: GameLanding }>();
 
 const serverIP = COOKIE_BUILD_SERVER_IP;
 const bedrockPort = COOKIE_BUILD_BEDROCK_PORT;
-const copiedLabel = ref("");
-const siteAnalytics = useSiteAnalytics();
 const { copy, localizePath } = useSiteLocale();
-
-const copyText = async (value: string, label: string) => {
-  await navigator.clipboard.writeText(value);
-  if (value === serverIP) siteAnalytics.track("server_address_copy");
-  copiedLabel.value = `${label} ${copy.value.common.copied}`;
-  window.setTimeout(() => {
-    copiedLabel.value = "";
-  }, 2000);
-};
-
-const copyServerAddress = () => copyText(serverIP, copy.value.gameUi.serverAddress);
-
-const openBedrockLink = () => {
-  siteAnalytics.track("bedrock_server_add");
-  window.location.href = `minecraft://?addExternalServer=CookieBuild|${serverIP}:${bedrockPort}`;
-};
+const { copyText } = useJoinActions("steps");
 </script>
 
 <style scoped>

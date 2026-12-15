@@ -4,6 +4,7 @@ import {
   BuildPayloadError,
   buildDetailPath,
   buildListQuery,
+  buildPreviewPath,
   decodeBuildPayload,
   encodeBuildPayload,
   isBuildShortCode,
@@ -276,6 +277,16 @@ describe("gallery routes, copy and fixtures", () => {
     expect(isBuildShortCode("x")).toBe(false);
   });
 
+  it("renders a same-host preview while retaining version and language", () => {
+    const path = "/api/builds/Mock0001/og.png?v=12&locale=fr";
+    expect(buildPreviewPath("https://www.cookie-build.com" + path)).toBe(path);
+    expect(buildPreviewPath(path)).toBe(path);
+    expect(buildPreviewPath("/maps/buildbattles-legacy-buildbattles.webp")).toBe("/maps/buildbattles-legacy-buildbattles.webp");
+    for (const value of [undefined, "", "//invalid.example" + path, "javascript:alert(1)", "/api/admin", "https://["]) {
+      expect(buildPreviewPath(value)).toBe("");
+    }
+  });
+
   it("has complete copy in every locale, with French using tu", () => {
     for (const locale of SITE_LOCALES) {
       const copy = BUILD_GALLERY_COPY[locale.code];
@@ -288,7 +299,7 @@ describe("gallery routes, copy and fixtures", () => {
     }
     const french = JSON.stringify(BUILD_GALLERY_COPY.fr) + Object.values(BUILD_GALLERY_COPY.fr.detail).map((value) => (typeof value === "function" ? value("A", "B") : "")).join(" ");
     expect(french).not.toMatch(/\bvous\b|\bvotre\b|\bvos\b/i);
-    expect(BUILD_GALLERY_COPY.fr.tabs).toEqual({ week: "Best of semaine", month: "Best of du mois", all: "Tout temps", recent: "Récentes" });
+    expect(BUILD_GALLERY_COPY.fr.tabs).toEqual({ week: "Cette semaine", month: "Ce mois-ci", all: "Depuis toujours", recent: "Récentes" });
     expect(BUILD_GALLERY_COPY.fr.detail.moreFrom("Steve")).toBe("Autres constructions de Steve");
   });
 

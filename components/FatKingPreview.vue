@@ -8,12 +8,15 @@
     <header class="relative isolate overflow-hidden rounded-[2rem] border border-amber-500/25 bg-zinc-950">
       <img :src="map.image" :alt="copy.mapsTitle" fetchpriority="high" width="1200" height="900" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-70" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/95 via-black/75 to-black/20" />
-      <div class="max-w-3xl px-6 py-14 sm:px-12 md:py-24">
-        <p class="mb-6 inline-block rounded-full border border-amber-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-amber-300">{{ copy.badge }}</p>
+      <div class="max-w-3xl px-6 py-7 sm:px-10 md:py-12">
+        <p class="mb-6 inline-block rounded-full border border-amber-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-amber-300">{{ copy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
         <h1 v-if="article" class="text-4xl font-black tracking-tight text-white sm:text-6xl">{{ copy.articleTitle }}</h1>
-        <h1 v-else class="text-7xl font-black tracking-tighter text-white sm:text-8xl">FAT <span class="text-amber-400">KING</span></h1>
-        <p class="mt-7 text-2xl font-bold leading-tight text-white sm:text-3xl">{{ article ? copy.articleIntro : copy.headline }}</p>
+        <h1 v-else class="text-5xl font-black tracking-tighter text-white sm:text-8xl">FAT <span class="text-amber-400">KING</span></h1>
+        <p class="mt-4 text-xl font-bold leading-tight text-white sm:text-3xl">{{ article ? copy.articleIntro : copy.headline }}</p>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">{{ copy.intro }}</p>
+        <p class="mt-4 font-bold text-emerald-200">{{ play.command.replace("{command}", "/fatking play") }}</p>
+        <JoinActions placement="beta" mode="fatking" class="mt-5" />
+
         <div class="mt-8 flex flex-wrap gap-3"><a href="#fat-king-map" class="inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 font-bold text-black hover:bg-amber-300">{{ copy.mapsTitle }} ↓</a><button type="button" class="min-h-12 rounded-xl border border-white/30 bg-black/30 px-5 font-bold text-white hover:bg-black/60" @click="share">{{ copy.share }}</button></div>
         <p role="status" class="mt-3 break-all text-sm text-amber-200">{{ shareStatus }}</p>
       </div>
@@ -53,4 +56,5 @@ async function share() {
 watch(language, () => { shareStatus.value = ''; });
 useLocalizedSeo(stripSiteLocale(route.path), () => `${props.article ? copy.value.articleTitle : 'Fat King'} — ${ui.value.beta} | Cookie Build`, () => copy.value.intro);
 useSeoMeta({ ogImage: 'https://www.cookie-build.com/maps/fat-king-crown.webp', twitterImage: 'https://www.cookie-build.com/maps/fat-king-crown.webp', ogImageAlt: () => copy.value.mapsTitle, twitterImageAlt: () => copy.value.mapsTitle });
+const play = usePlayCopy();
 </script>

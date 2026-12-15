@@ -21,6 +21,8 @@ import {
   type NotificationAudience,
   type NotificationPreferenceKind,
 } from "../utils/mobile-notification";
+import { recordRallyCounts } from "./mobile-engagement-counters";
+import { rallyDeliveryCounts, remainingRallyMs } from "../utils/rally-delivery";
 import { completeFirebaseIdentityDeletion } from "./mobile-account";
 
 const FCM_BATCH_SIZE = 500;
@@ -41,11 +43,13 @@ export interface ClaimedOutboxRow extends Record<string, unknown> {
   payload: unknown;
   attempts: number;
   lockToken: string;
+  rallyExpiresAt?: Date | string | null;
   availableAt: Date;
   createdAt: Date;
 }
 
 interface Recipient {
+  platform: string;
   deviceId: string;
   fcmToken: string;
   timezone: string | null;
@@ -179,7 +183,10 @@ export async function claimMobileNotificationOutboxRows(
               outbox.attempts,
               outbox.lock_token AS "lockToken",
               outbox.available_at AS "availableAt",
-              outbox.created_at AS "createdAt"
+              outbox.created_at AS "createdAt",
+              CASE WHEN outbox.kind = 'player_rally' THEN
+                (SELECT expires_at FROM player_rallies WHERE outbox_id = outbox.id)
+              END AS "rallyExpiresAt"
   `);
   return [...rows];
 }
@@ -250,6 +257,7 @@ async function recipientsFor(
   const rows = await db
     .select({
       deviceId: mobileDevices.id,
+      platform: mobileDevices.platform,
       fcmToken: mobileDevices.fcmToken,
       timezone: sql<
         string | null
@@ -309,13 +317,15 @@ function timeout<T>(promise: Promise<T>, timeoutMs: number) {
   });
 }
 
-function multicastMessage(
+export function multicastMessage(
   row: ClaimedOutboxRow,
   tokens: string[],
   payload: ReturnType<typeof parseNotificationPayload>,
 ): MulticastMessage {
   const urgent = payload.urgent && preferenceKind(row.kind) === "server_status";
   const rally = preferenceKind(row.kind) === "rally";
+  const ttl = remainingRallyMs(row.rallyExpiresAt);
+  if (rally && !ttl) throw new PermanentOutboxError("Player rally expired");
   const collapseId =
     rally && payload.data.gamemode
       ? `player-rally-${payload.data.gamemode}`
@@ -323,6 +333,7 @@ function multicastMessage(
   const data = {
     ...payload.data,
     outboxId: row.id,
+    notificationId: row.id,
     notificationKind: row.kind,
     ...(payload.deepLink ? { deepLink: payload.deepLink } : {}),
   };
@@ -337,14 +348,13 @@ function multicastMessage(
     android: {
       collapseKey: collapseId,
       priority: urgent || rally ? "high" : "normal",
-      ...(rally ? { ttl: 5 * 60_000 } : {}),
+      ...(rally ? { ttl } : {}),
       notification: {
         channelId: urgent
           ? "cookiebuild_status"
           : rally
             ? "cookiebuild_rallies"
             : "cookiebuild_updates",
-        clickAction: "FLUTTER_NOTIFICATION_CLICK",
         ...(payload.imageUrl ? { imageUrl: payload.imageUrl } : {}),
       },
     },
@@ -355,7 +365,7 @@ function multicastMessage(
         ...(rally
           ? {
               "apns-expiration": String(
-                Math.floor(Date.now() / 1_000) + 5 * 60,
+                Math.floor((Date.now() + ttl) / 1_000),
               ),
             }
           : {}),
@@ -380,15 +390,26 @@ export const RALLY_DEVICE_COOLDOWN_HOURS = 3;
  * Atomically reserves the rally slot of each device so concurrent workers or
  * several queued rallies cannot notify the same phone twice within the cooldown.
  */
-async function claimRallyRecipients<T extends { deviceId: string }>(candidates: T[]): Promise<T[]> {
+export async function claimRallyRecipients<T extends { deviceId: string }>(
+  candidates: T[],
+  outboxId: string,
+  targetedRetry: boolean,
+): Promise<T[]> {
   if (candidates.length === 0) return [];
   const claimed = await db
     .update(mobileDevices)
-    .set({ lastRallySentAt: sql`now()` })
+    .set({
+      lastRallySentAt: targetedRetry ? mobileDevices.lastRallySentAt : sql`now()`,
+      lastRallyOutboxId: outboxId,
+    })
     .where(and(
       inArray(mobileDevices.id, candidates.map((candidate) => candidate.deviceId)),
-      sql`(${mobileDevices.lastRallySentAt} IS NULL
-        OR ${mobileDevices.lastRallySentAt} < now() - make_interval(hours => ${RALLY_DEVICE_COOLDOWN_HOURS}))`,
+      // Only a retry explicitly narrowed to failed devices can reuse its own
+      // reservation. A stale claim of the original broadcast keeps the cap.
+      targetedRetry
+        ? eq(mobileDevices.lastRallyOutboxId, outboxId)
+        : sql`(${mobileDevices.lastRallySentAt} IS NULL
+          OR ${mobileDevices.lastRallySentAt} < now() - make_interval(hours => ${RALLY_DEVICE_COOLDOWN_HOURS}))`,
     ))
     .returning({ id: mobileDevices.id });
   const ids = new Set(claimed.map((row) => row.id));
@@ -411,6 +432,11 @@ async function deliverNotification(
   );
   const payload = parseNotificationPayload(row.payload, row.kind);
   const now = new Date();
+  const isRally = preference === "rally";
+  if (isRally && !remainingRallyMs(row.rallyExpiresAt)) {
+    await recordRallyCounts(rallyDeliveryCounts([], [], new Set(), [], true));
+    return { selected: 0, eligible: 0, sent: 0, disabled: [], retry: [], suppressed: 0, excludedOnline: 0 };
+  }
   const selected = await recipientsFor(audience, preference);
   // A rally is intended to bring absent players back. Do not interrupt users
   // whose linked Minecraft account is already online, and never expose queue
@@ -434,13 +460,19 @@ async function deliverNotification(
     return allowed;
   });
   const recipients =
-    preference === "rally" ? await claimRallyRecipients(quietEligible) : quietEligible;
+    isRally ? await claimRallyRecipients(quietEligible, row.id, row.attempts > 1 && Boolean(audience.deviceIds)) : quietEligible;
   suppressed += quietEligible.length - recipients.length;
   const disabled: string[] = [];
   const retry: string[] = [];
   let sent = 0;
+  let expired = false;
+  const accepted = new Set<string>();
 
   for (let offset = 0; offset < recipients.length; offset += FCM_BATCH_SIZE) {
+    if (isRally && !remainingRallyMs(row.rallyExpiresAt)) {
+      expired = true;
+      break;
+    }
     const batch = recipients.slice(offset, offset + FCM_BATCH_SIZE);
     try {
       const response = await timeout(
@@ -458,6 +490,7 @@ async function deliverNotification(
         if (!recipient) return;
         if (item.success) {
           sent += 1;
+          if (isRally) accepted.add(recipient.deviceId);
         } else if (classifyFcmError(item.error?.code) === "disable") {
           disabled.push(recipient.deviceId);
         } else {
@@ -465,7 +498,11 @@ async function deliverNotification(
         }
       });
     } catch (error) {
-      retry.push(...batch.map((recipient) => recipient.deviceId));
+      // A transport timeout has an unknown outcome. Replaying a whole
+      // timed-out rally batch could notify the same device twice.
+      if (!isRally || !(error instanceof Error && error.name === "FirebaseSendTimeout")) {
+        retry.push(...batch.map((recipient) => recipient.deviceId));
+      }
       retry.push(
         ...recipients
           .slice(offset + batch.length)
@@ -479,6 +516,9 @@ async function deliverNotification(
       });
       break;
     }
+  }
+  if (isRally) {
+    await recordRallyCounts(rallyDeliveryCounts(selected, recipients, accepted, retry, expired), now);
   }
   return {
     selected: selected.length,

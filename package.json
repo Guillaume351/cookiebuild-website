@@ -57,6 +57,9 @@
     },
     "brace-expansion@^2.0.0": "^2.1.4",
     "fast-xml-parser": "^5.10.1",
+    "google-gax@5.0.8": {
+      "rimraf": "6.1.5"
+    },
     "nanoid@^3.0.0": "^3.3.18",
     "postcss": "^8.5.23",
     "replace-in-file": {

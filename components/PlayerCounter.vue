@@ -7,7 +7,7 @@
         {{ status.players }} {{ status.players === 1 ? copy.status.onePlayer : copy.status.players }} {{ copy.status.online }}
       </span>
       <span v-else-if="status.online">
-        {{ copy.status.onlineZero }}<template v-if="nextEvent"> · {{ copy.status.nextSession }}{{ locale.code === 'fr' ? ' :' : ':' }} <time :datetime="eventDateTime(nextEvent.startsAt)">{{ nextEvent.title }} — {{ shortEventDate }}</time></template>
+        {{ copy.status.onlineZero }}
       </span>
       <span v-else-if="status.java.reachable && status.bedrock.reachable">{{ copy.status.offline }}</span>
       <span v-else-if="status.java.reachable || status.bedrock.reachable">{{ copy.status.partial }}</span>
@@ -23,7 +23,6 @@
 
 <script setup lang="ts">
 import { Users } from "@lucide/vue";
-import { eventDateTime, type NetworkEvent } from "@/utils/updates";
 
 interface EditionStatus {
   online: boolean;
@@ -38,23 +37,8 @@ interface ServerStatus {
   bedrock: EditionStatus;
 }
 
-const props = defineProps<{ nextEvent?: NetworkEvent | null }>();
 const { data: status, pending } = useFetch<ServerStatus>("/api/server-status");
-const { copy, locale } = useSiteLocale();
-const shortEventDate = computed(() => {
-  if (!props.nextEvent) return "";
-  const date = new Date(props.nextEvent.startsAt);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(locale.value.htmlLang, {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Paris",
-  }).format(date);
-});
-
+const { copy } = useSiteLocale();
 function editionLabel(edition: EditionStatus) {
   if (!edition.reachable) return copy.value.status.checkUnavailable;
   return edition.online ? copy.value.status.online : copy.value.status.offline;

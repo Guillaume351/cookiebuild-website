@@ -125,6 +125,7 @@ export const LOCALIZED_MARKETING_PATHS = [
 
 export const LOCALIZED_FUNCTIONAL_PATHS = [
   ...LOCALIZED_MARKETING_PATHS,
+  "/invite",
   "/account/delete",
 ] as const;
 

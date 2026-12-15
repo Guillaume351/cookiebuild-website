@@ -77,11 +77,13 @@ describe("client error reports", () => {
 describe("client error and notification-opened routes", () => {
   let clientErrors: (event: unknown) => Promise<unknown>;
   let notificationOpened: (event: unknown) => Promise<unknown>;
+  let notificationReceived: typeof notificationOpened;
 
   beforeAll(async () => {
     process.env.NUXT_DATABASE_URL ??= "postgres://unused:unused@127.0.0.1:1/unused";
     vi.stubGlobal("defineEventHandler", (handler: unknown) => handler);
     clientErrors = (await import("../server/api/mobile/v1/client-errors.post")).default as typeof clientErrors;
+    notificationReceived = (await import("../server/api/mobile/v1/notifications/received.post")).default as typeof notificationOpened;
     notificationOpened = (await import("../server/api/mobile/v1/notifications/opened.post")).default as typeof notificationOpened;
   });
 
@@ -115,6 +117,19 @@ describe("client error and notification-opened routes", () => {
     expect(logged).not.toContain("203.0.113.9");
     expect(renderMobileMetrics()).toContain('cookiebuild_mobile_client_errors_total{platform="ios",app_version="2.2.0+30"} 1');
     warn.mockRestore();
+  });
+
+  it("distinguishes foreground receipts and never stores the supplied notification id", async () => {
+    h3Mocks.readBody.mockResolvedValue({ kind: "player_rally", notificationId: "private-message-key" });
+    await notificationReceived({ context: { mobileAuth: { uid: "app-user" } } });
+    expect(counterMocks.incrementEngagementCounter).toHaveBeenCalledWith("notification_received", "player_rally");
+    expect(rateLimitMocks.enforceMobileRequestRateLimit).toHaveBeenCalledWith(
+      "notification-received:uid:app-user", 60, 600_000, expect.anything(),
+    );
+    expect(JSON.stringify(counterMocks.incrementEngagementCounter.mock.calls)).not.toContain("private-message-key");
+    h3Mocks.readBody.mockResolvedValue({ kind: "unknown", notificationId: "x".repeat(129) });
+    await expect(notificationReceived({ context: {} })).rejects.toMatchObject({ statusCode: 400 });
+    expect(counterMocks.incrementEngagementCounter).toHaveBeenCalledTimes(1);
   });
 
   it("counts notification opens by bounded kind", async () => {

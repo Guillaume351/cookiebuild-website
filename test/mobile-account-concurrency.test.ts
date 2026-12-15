@@ -43,12 +43,17 @@ integration("mobile account deletion concurrency", () => {
       DROP SCHEMA public CASCADE;
       CREATE SCHEMA public;
       CREATE TABLE playerdata (id uuid PRIMARY KEY, name varchar(255));
+      CREATE TABLE player_sessions (player_id uuid, start_time timestamptz, end_time timestamptz);
     `);
     const migration = await readFile(
       new URL("../drizzle/0001_mobile_foundation.sql", import.meta.url),
       "utf8",
     );
     await setupSql.unsafe(migration);
+    for (const name of ["0002_mobile_social", "0003_player_rally", "0006_mobile_engagement", "0009_player_rally_responses", "0011_mobile_device_timezone",
+      "0014_skyblock_retention", "0015_cosmetic_entitlements", "0016_stripe_commerce", "0020_app_rewards_engagement", "0023_rally_recipient_cap", "0029_rally_delivery"]) {
+      await setupSql.unsafe(await readFile(new URL(`../drizzle/${name}.sql`, import.meta.url), "utf8"));
+    }
     databaseModule = await import("../db/client");
     account = await import("../server/services/mobile-account");
     users = await import("../server/services/mobile-user");

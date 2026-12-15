@@ -11,19 +11,29 @@ Admin before touching account data.
 - `GET /status`: Java and Bedrock status, player counts, versions, and MOTDs. When a game-server
   runtime snapshot (admin bridge) is younger than 90 seconds it also returns
   `modes: [{ id, playing }]`, players currently in a game instance per normalized mode ID
-  (`microbattles`, `skywars`, …). The field is omitted, never guessed, when no fresh snapshot exists.
+  (`microbattles`, `skywars`, …). An OPEN queue is excluded from active matches.
+  The field is omitted when no fresh snapshot exists. The site uses a separate `GET /api/queue`
+  for a single OPEN arena with open admission, a waiting player, available capacity and a
+  snapshot younger than 15 seconds. No player names, server ids or arena ids are returned.
 - `GET /leaderboards`: the existing stats query with `gamemode`, `period`, `search`, `page`, and
   `pageSize` filters.
 - `GET /events` and `GET /news`: currently published content from PostgreSQL. `GET /events` accepts
   `?locale=fr` (or `Accept-Language`) and returns the localized `title`/`description` when the event
   carries one, otherwise the stored base copy.
+  Use `/invite?game=buildbattles&at=<encoded ISO-8601 UTC>` for a public meet-up.
+  The localized page uses scheduled, still-open `soiree-cookie-YYYY-MM-DD` rows from this API.
+  Without a matching date it offers the next confirmed session. It never schedules a new event.
+  An optional calendar download contains UTC start and end times and no alarms or attendees.
 - `POST /client-errors` with `{ message, stack?, appVersion, platform: "ios"|"android", route? }`
   returns `204`. Bearer auth is optional. Reports are truncated, scrubbed (e-mails, tokens, UUIDs,
   IPs, query strings) and written only to the structured log plus the
   `cookiebuild_mobile_client_errors_total{platform,app_version}` metric. Rate-limited per uid and IP.
-- `POST /notifications/opened` with `{ kind, notificationId? }` returns `204` and increments the
-  identity-free Europe/Paris daily counter `mobile_engagement_daily` (`metric =
-  notification_opened`, unknown kinds folded into `other`). Bearer auth is optional; rate-limited.
+- `POST /notifications/received` and `POST /notifications/opened` accept
+  `{ kind, notificationId? }` and return `204`. The app uses the former for a foreground
+  callback and the latter for an open. These increment separate identity-free Europe/Paris
+  daily counters in `mobile_engagement_daily` (`notification_received`, `notification_opened`).
+  Only a bounded kind is counted. Unknown kinds map to `other`. The optional id is discarded.
+  Bearer auth is optional. Each route is rate-limited.
 
 ## Authenticated routes
 
@@ -129,7 +139,11 @@ Safe island management is exposed separately from marketplace writes:
   500 coins + 128 cobblestone, 1,500 + 64 coal, 4,000 + 96 iron ingots, and 9,000 + 64 gold ingots.
   Cost, next tier, available unreserved warehouse resources, quest progression, island version,
   resource and coin debits, and the unique `coin_transactions` entry are revalidated and committed
-  atomically. Generator upgrades no longer directly purchase or overwrite `build_radius`; the
+  atomically. On reaching tier 2 or above, this transaction completes `generator_apprentice`
+  for all current members before recalculating the island score. Joining an upgraded island
+  by invitation reconciles this milestone too. Completed or claimed progress is retained.
+  Each player can claim that reward once in a separate transaction crediting the island bank.
+  Generator upgrades do not directly purchase or overwrite `build_radius`. The
   legacy response field remains for older clients and reports the current radius.
 - `POST /skyblock/workers/collect` accepts only `{}`. Any coop role may collect because gameplay
   grants all members shared-storage access. Island, open inventory transfers, storage rows, and
@@ -223,6 +237,9 @@ through Dokploy; it must never be committed or sent to clients.
    `drizzle/0011_mobile_device_timezone.sql`, `drizzle/0012_changelog_supersession.sql`, then
    `drizzle/0013_mobile_platform_consolidation.sql`, with PostgreSQL `ON_ERROR_STOP`. Migration 0013
    installs the shared rate-limit store before any consolidated mobile write is released.
+   For a current schema through migration 0028, apply `drizzle/0029_rally_delivery.sql`
+   in a single transaction before deploying this worker. It extends the daily counters
+   introduced in 0020 and adds a nullable owner for the per-device cap introduced in 0023.
 5. Configure `NUXT_FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS`, and
    `MOBILE_LINK_PEPPER` for the website.
 6. Configure the same `MOBILE_LINK_PEPPER` for CookieDough and deploy the matching plugin build.
@@ -438,9 +455,16 @@ because each registry row has a `target_player_id`; the public DTO exposes only 
 `gamemode`, `targetPlayerName`, `expiresAt`, and `response`. Response rows remain pending until
 CookieDough sets `delivered_at` after showing the predefined result in game.
 
-The worker sends rallies through a five-minute, high-priority transport window and logs
-selected, eligible, quiet-hour-suppressed, already-online-excluded, and end-to-end queue latency
-counts for operational diagnosis.
+The worker caps Android TTL and APNs expiration at the remaining registry lifetime.
+A missing or expired registry entry never generates a send. The three-hour device cap still
+applies across calls. Only device-specific retries for the same outbox row reuse a reservation.
+A transport timeout cannot establish success, so the timed-out batch is not replayed.
+Daily counters by platform count attempts at selection (`rally_selected`), post-filter
+eligibility (`rally_eligible`), suppression (`rally_suppressed`), transport acceptance
+(`rally_sent`) and retry candidates (`rally_retry`). `rally_empty` counts attempts ending
+without a transport success or a pending retry. `rally_expired` flags expired attempts.
+These can overlap. An outbox status of `delivered` covers completed processing including
+empty audiences. It does not confirm display, opening, a response, or gameplay.
 
 Firebase Admin credentials are resolved in this order:
 

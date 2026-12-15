@@ -1,4 +1,4 @@
-import { analyticsProductionHost, defaultAnalyticsConsent, dispatchSiteAnalytics, trafficSourceGroup, type SiteAnalyticsEvent } from "../utils/site-analytics";
+import { analyticsProductionHost, defaultAnalyticsConsent, dispatchSiteAnalytics, trafficSourceGroup, type SiteAnalyticsEvent, type SiteAnalyticsOptions } from "../utils/site-analytics";
 import { dispatchShopAnalytics, validAnalyticsId, type AnalyticsConsent, type GoogleTag, type ShopAnalyticsEvent, type ShopAnalyticsOptions } from "../utils/shop-analytics";
 
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: GoogleTag; [key: `ga-disable-${string}`]: boolean };
@@ -9,7 +9,8 @@ let scriptLoaded = false;
 export function useShopAnalytics() {
   const config = useRuntimeConfig();
   const measurementId = config.public.gaMeasurementId;
-  const enabled = validAnalyticsId(measurementId) && (!import.meta.client || analyticsProductionHost(location.hostname));
+  // Only the browser knows the visitor-facing host when the app is behind a proxy.
+  const enabled = import.meta.client && validAnalyticsId(measurementId) && analyticsProductionHost(location.hostname);
   const previousConsent = useCookie<AnalyticsConsent>("cb_analytics_consent", { readonly: true });
   const consentCookie = useCookie<AnalyticsConsent>("cb_analytics_consent_v2", {
     default: () => defaultAnalyticsConsent(previousConsent.value, import.meta.client ? navigator : {}),
@@ -86,10 +87,11 @@ export function useShopAnalytics() {
     catch { return false; } // Analytics must never interrupt an account or checkout action.
   }
 
-  function trackSite(event: SiteAnalyticsEvent, path: string) {
+  function trackSite(event: SiteAnalyticsEvent, path: string, options?: SiteAnalyticsOptions) {
     if (!import.meta.client || !enabled || consent.value !== "granted") return false;
     try {
       return dispatchSiteAnalytics({ id: measurementId, consent: consent.value, event, path,
+        options: { ...options, device: window.matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop" },
         source: trafficSourceGroup(document.referrer), initialize });
     } catch { return false; }
   }

@@ -4,7 +4,7 @@
     <ClientOnly>
       <LazyBuildViewer :short-code="code" :theme="theme" :player-name="playerName" :og-image-url="ogImageUrl" embed />
       <template #fallback>
-        <img v-if="ogImageUrl" :src="ogImageUrl" :alt="title" class="h-full w-full object-cover" />
+        <BuildThumbnail :src="ogImageUrl" :alt="title" eager />
       </template>
     </ClientOnly>
   </main>

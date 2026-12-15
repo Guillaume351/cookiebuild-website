@@ -3,7 +3,7 @@ import { BUILDBATTLE_THEME_NAMES } from "./buildbattle-themes";
 /** Public API shapes of the Build Battle gallery (contract bb-gallery-20261003, section 3). */
 export type BuildOutcome = "judged" | "solo" | "forfeit";
 export type BuildSort = "top" | "recent";
-export type BuildPeriod = "week" | "month" | "all";
+export type BuildPeriod = "week" | "previous" | "month" | "all";
 export type BuildReportReason = "offensive" | "inappropriate" | "other";
 
 export interface BuildSummary {
@@ -19,6 +19,7 @@ export interface BuildSummary {
   blockCount: number;
   size: [number, number, number];
   likeCount: number;
+  liked?: boolean;
   createdAt: string;
   /** Absolute, localized build page URL. */
   url: string;

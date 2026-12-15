@@ -1,4 +1,16 @@
+import { COOKIE_BUILD_SITE_URL } from "./game-landings";
 import { localizedSitePath, type SiteLocaleCode } from "./site-locales";
+
+/** Keep the canonical share URL in the API and metadata, but render on this host. */
+export function buildPreviewPath(url?: string) {
+  if (!url) return "";
+  try {
+    const { origin, pathname, search } = new URL(url, COOKIE_BUILD_SITE_URL);
+    if (origin === COOKIE_BUILD_SITE_URL && (/^\/api\/builds\/[a-zA-Z0-9]{4,10}\/og\.png$/.test(pathname)
+      || /^\/maps\/[\w-]+\.webp$/.test(pathname))) return pathname + search;
+  } catch { /* Missing and malformed previews use the same accessible fallback. */ }
+  return "";
+}
 
 /** Public build card returned by GET /api/builds (contract §3). */
 export interface BuildSummary {
@@ -13,6 +25,8 @@ export interface BuildSummary {
   blockCount: number;
   size: [number, number, number];
   likeCount: number;
+  /** Present on personalized reads. Public cacheable pages never include the visitor’s state. */
+  liked?: boolean;
   createdAt: string;
   url: string;
   ogImageUrl: string;
@@ -23,6 +37,7 @@ export interface BuildDetail extends BuildSummary {
 }
 
 export interface BuildPage {
+  weeklyRewardsEnabled?: boolean;
   items: BuildSummary[];
   nextCursor: string | null;
 }

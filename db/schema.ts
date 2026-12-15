@@ -283,6 +283,7 @@ export const mobileDevices = pgTable(
       .defaultNow()
       .notNull(),
     revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "date" }),
+    lastRallyOutboxId: uuid("last_rally_outbox_id"),
     lastRallySentAt: timestamp("last_rally_sent_at", {
       withTimezone: true,
       mode: "date",

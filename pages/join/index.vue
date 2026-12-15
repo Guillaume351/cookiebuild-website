@@ -24,9 +24,13 @@
       <h2 id="join-address-title" class="text-2xl font-black tracking-tight text-white">{{ guide.hub.addressHeading }}</h2>
       <p class="mt-3 leading-relaxed text-zinc-400">{{ guide.hub.addressBody }}</p>
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <JoinAddress :address="serverIP" :label="copy.common.serverAddress" @copy="copyToClipboard(serverIP, copy.common.serverAddress)" />
+        <JoinAddress placement="guide" :address="serverIP" :label="copy.common.serverAddress" @copy="copyToClipboard(serverIP, copy.common.serverAddress)" />
         <JoinAddress :address="bedrockPort" :label="copy.common.bedrockPort" @copy="copyToClipboard(bedrockPort, copy.common.bedrockPort)" />
       </div>
+        <a :href="BEDROCK_ADD_SERVER_URL" data-join-cta="guide" data-edition="bedrock"
+           class="mt-4 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-400 px-5 py-2 font-black text-zinc-950 hover:bg-emerald-300" @click="addBedrock">
+          {{ play.add }}
+        </a>
     </section>
 
     <section aria-labelledby="join-platforms-title">
@@ -53,6 +57,8 @@
       </ul>
     </section>
 
+    <div class="text-center"><SessionLink /></div>
+
     <section aria-labelledby="join-help-title" class="rounded-3xl border border-orange-500/20 bg-gradient-to-br from-orange-950/40 via-zinc-950 to-zinc-950 p-8 md:p-12">
       <div class="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
         <div>
@@ -74,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import { BEDROCK_ADD_SERVER_URL } from "@/utils/site-links";
 import { ArrowRight, ChevronRight, Gamepad2, MessageCircle, Monitor, Smartphone } from "@lucide/vue";
 import JoinAddress from "@/components/JoinAddress.vue";
 import { COOKIE_BUILD_BEDROCK_PORT, COOKIE_BUILD_SERVER_IP } from "@/utils/game-landings";
@@ -87,7 +94,8 @@ const serverIP = COOKIE_BUILD_SERVER_IP;
 const bedrockPort = COOKIE_BUILD_BEDROCK_PORT;
 
 const { locale, copy, localizePath } = useSiteLocale();
-const { copyToClipboard } = useCopyToast();
+const { copyText: copyToClipboard, addBedrock } = useJoinActions("guide");
+const play = usePlayCopy();
 const guide = computed(() => JOIN_GUIDE_COPY[locale.value.code]);
 
 const PLATFORM_ICONS: Record<JoinPlatformId, typeof Gamepad2> = {

@@ -17,7 +17,7 @@
           <ClientOnly>
             <LazyBuildViewer :short-code="build.shortCode" :theme="build.theme" :player-name="build.playerName" :og-image-url="build.ogImageUrl" />
             <template #fallback>
-              <img :src="build.ogImageUrl" :alt="copy.cardAlt(build.theme, build.playerName)" width="1200" height="630" class="h-full w-full object-cover" />
+              <BuildThumbnail :src="build.ogImageUrl" :alt="copy.cardAlt(build.theme, build.playerName)" eager />
             </template>
           </ClientOnly>
         </div>
@@ -35,18 +35,7 @@
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <button
-              type="button"
-              class="inline-flex min-h-12 items-center gap-2 rounded-xl px-5 font-black transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400 motion-reduce:transition-none"
-              :class="liked ? 'bg-rose-600 text-white hover:bg-rose-500' : 'border border-zinc-700 bg-zinc-900 text-white hover:bg-zinc-800'"
-              :aria-pressed="liked"
-              :aria-label="`${liked ? copy.detail.unlike : copy.detail.like} (${formatLikes(likeCount)})`"
-              :disabled="likePending"
-              @click="toggleLike"
-            >
-              <Heart class="h-5 w-5" :class="liked ? 'fill-white' : 'text-rose-400'" aria-hidden="true" />
-              <span aria-hidden="true">{{ formatNumber(likeCount) }}</span>
-            </button>
+            <BuildLike :build="build" />
             <button
               v-if="canNativeShare"
               type="button"
@@ -57,24 +46,30 @@
               {{ copy.detail.share }}
             </button>
           </div>
-          <p v-if="likeFailed" role="alert" class="text-sm text-red-300">{{ copy.detail.likeError }}</p>
+          <section aria-labelledby="build-play-title" class="rounded-2xl border border-orange-400/40 bg-orange-950/30 p-4">
+            <h2 id="build-play-title" class="text-xl font-black text-white">{{ copy.detail.ctaTitle }}</h2>
+            <NuxtLink :to="localizePath('/build-battle')" class="mt-2 inline-flex min-h-10 items-center font-bold text-orange-200 hover:text-white" @click="track('gallery_play')">
+              Build Battle · {{ play.solo }} →
+            </NuxtLink>
+            <JoinActions placement="gallery" mode="buildbattles" class="mt-3 [&>div]:flex-col" />
+          </section>
 
           <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
             <h2 class="text-sm font-black uppercase tracking-widest text-zinc-400">{{ copy.detail.share }}</h2>
             <div class="mt-3 grid gap-2">
-              <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 text-left font-bold text-white hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400" @click="copyToClipboard(shareUrl, copy.detail.link)">
+              <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 text-left font-bold text-white hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400" @click="copyBuildLink">
                 <Link2 class="h-4 w-4" aria-hidden="true" />
                 {{ copy.detail.copyLink }}
               </button>
-              <a :href="xShareUrl" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
+              <a :href="xShareUrl" @click="track('gallery_share', { outcome: 'attempt' })" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
                 <span aria-hidden="true" class="w-4 text-center font-black">𝕏</span>
                 {{ copy.detail.shareOnX }}
               </a>
-              <a :href="whatsAppShareUrl" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
+              <a :href="whatsAppShareUrl" @click="track('gallery_share', { outcome: 'attempt' })" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
                 <MessageCircle class="h-4 w-4" aria-hidden="true" />
                 {{ copy.detail.shareOnWhatsApp }}
               </a>
-              <a :href="build.ogImageUrl" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
+              <a v-if="previewPath" :href="previewPath" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 font-bold text-white hover:bg-zinc-800">
                 <ImageIcon class="h-4 w-4" aria-hidden="true" />
                 {{ copy.detail.openImage }}
               </a>
@@ -99,30 +94,16 @@
         </ul>
       </section>
 
-      <section class="rounded-3xl border border-orange-500/20 bg-gradient-to-br from-orange-950/40 via-zinc-950 to-zinc-950 p-8 md:p-12" aria-labelledby="build-cta-title">
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex items-start gap-4">
-            <img src="/buildbattle-icon.svg" alt="" width="48" height="48" class="h-12 w-12 shrink-0" />
-            <div>
-              <h2 id="build-cta-title" class="text-2xl font-black tracking-tight text-white md:text-3xl">{{ copy.detail.ctaTitle }}</h2>
-              <p class="mt-3 max-w-2xl text-zinc-300">{{ copy.detail.ctaBody }}</p>
-            </div>
-          </div>
-          <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-            <NuxtLink :to="localizePath('/build-battle')" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-orange-600 px-5 font-bold text-white hover:bg-orange-500">{{ copy.detail.ctaButton }}</NuxtLink>
-            <NuxtLink :to="localizePath('/join')" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-zinc-700 px-5 font-bold text-white hover:bg-zinc-800">{{ copy.detail.ctaJoin }}</NuxtLink>
-          </div>
-        </div>
-      </section>
+      <div class="text-center"><SessionLink /></div>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Flag, Heart, Image as ImageIcon, Link2, MessageCircle, Share2 } from "@lucide/vue";
+import { Flag, Image as ImageIcon, Link2, MessageCircle, Share2 } from "@lucide/vue";
 import BuildCard from "@/components/BuildCard.vue";
 import BuildReportDialog from "@/components/BuildReportDialog.vue";
-import { isBuildShortCode, type BuildSummary } from "@/utils/build-gallery";
+import { buildPreviewPath, isBuildShortCode, type BuildSummary } from "@/utils/build-gallery";
 import { COOKIE_BUILD_SITE_URL } from "@/utils/game-landings";
 import { localizedAbsoluteUrl } from "@/utils/site-locales";
 
@@ -133,9 +114,12 @@ const code = String(route.params.code ?? "");
 if (!isBuildShortCode(code)) throw createError({ statusCode: 404, statusMessage: "Build not found" });
 
 const { locale, localizePath } = useSiteLocale();
-const { copy, formatLikes, formatNumber, formatDate } = useBuildGalleryCopy();
+const { copy, formatNumber, formatDate } = useBuildGalleryCopy();
 const api = useBuildApi();
+if (import.meta.server) useResponseHeader("Cache-Control").value = "private, no-store";
 const { copyToClipboard } = useCopyToast();
+const play = usePlayCopy();
+const { track } = useSiteAnalytics();
 
 const { data: build, error: loadError, refresh } = await useAsyncData(
   () => `build:${code}:${locale.value.code}`,
@@ -148,43 +132,13 @@ if (loadError.value && import.meta.server) {
   if (event) setResponseStatus(event, 503);
 }
 
-const liked = ref(build.value?.liked ?? false);
-const likeCount = ref(build.value?.likeCount ?? 0);
-const likePending = ref(false);
-const likeFailed = ref(false);
-watch(build, (value) => {
-  liked.value = value?.liked ?? false;
-  likeCount.value = value?.likeCount ?? 0;
-});
-
-async function toggleLike() {
-  if (!build.value || likePending.value) return;
-  const previous = { liked: liked.value, likeCount: likeCount.value };
-  const next = !liked.value;
-  // Optimistic update, reconciled with the server's answer.
-  liked.value = next;
-  likeCount.value = Math.max(0, likeCount.value + (next ? 1 : -1));
-  likePending.value = true;
-  likeFailed.value = false;
-  try {
-    const result = await api.setLiked(build.value.shortCode, next, previous.likeCount);
-    liked.value = result.liked;
-    likeCount.value = result.likeCount;
-  } catch {
-    liked.value = previous.liked;
-    likeCount.value = previous.likeCount;
-    likeFailed.value = true;
-  } finally {
-    likePending.value = false;
-  }
-}
-
 const badge = computed(() => {
   const value = build.value;
   if (!value) return null;
   if (value.outcome === "solo") return copy.value.solo;
   return value.placement && value.builders > 1 ? copy.value.placement(value.placement) : null;
 });
+const previewPath = computed(() => buildPreviewPath(build.value?.ogImageUrl));
 const builtOn = computed(() => (build.value ? formatDate(build.value.createdAt) : ""));
 const shareUrl = computed(() => localizedAbsoluteUrl(`/builds/${code}`, locale.value.code));
 const shareText = computed(() => (build.value ? copy.value.detail.shareText(build.value.theme, build.value.playerName) : ""));
@@ -197,13 +151,19 @@ const absoluteOgImage = computed(() => {
   return url.startsWith("/") ? `${COOKIE_BUILD_SITE_URL}${url}` : url;
 });
 
+async function copyBuildLink() {
+  const ok = await copyToClipboard(shareUrl.value, copy.value.detail.link);
+  track("gallery_share", { outcome: ok ? "success" : "failure" });
+}
+
 const canNativeShare = ref(false);
 async function nativeShare() {
   if (!build.value) return;
   try {
     await navigator.share({ title: copy.value.detail.shareTitle(build.value.theme, build.value.playerName), text: shareText.value, url: shareUrl.value });
-  } catch {
-    // Dismissed by the user or not allowed: nothing to do.
+    track("gallery_share", { outcome: "success" });
+  } catch (error) {
+    if (!(error instanceof Error && error.name === "AbortError")) await copyBuildLink();
   }
 }
 

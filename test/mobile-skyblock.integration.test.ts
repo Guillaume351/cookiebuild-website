@@ -1229,7 +1229,7 @@ integration("mobile Skyblock marketplace transactions", () => {
       island: {
         version: 1,
         level: 2,
-        experience: 1_250,
+        experience: 1_500,
         generatorTier: 2,
         buildRadius: 96,
       },
@@ -1280,7 +1280,7 @@ integration("mobile Skyblock marketplace transactions", () => {
     expect(state).toEqual({
       tier: 2,
       level: 2,
-      experience: 1_250,
+      experience: 1_500,
       radius: 96,
       coins: 500,
       ledgerRows: 1,
@@ -1291,6 +1291,28 @@ integration("mobile Skyblock marketplace transactions", () => {
       storageVersion: 1,
       generatorUpgrades: 1,
     });
+    const completed = await setupSql`
+      SELECT player_id AS id, progress, claimed_at AS claimed
+        FROM skyblock_quest_progress
+       WHERE quest_id = 'generator_apprentice' AND completed_at IS NOT NULL
+       ORDER BY player_id
+    `;
+    expect([...completed]).toEqual([
+      { id: SELLER, progress: 2, claimed: null },
+      { id: MANAGER, progress: 2, claimed: null },
+    ]);
+    const quest = "generator_apprentice";
+    const [seller, manager, retry] = await Promise.all([
+      skyblock.claimSkyblockQuest(SELLER_UID, quest, "84000000-0000-4000-8000-000000000001"),
+      skyblock.claimSkyblockQuest(MANAGER_UID, quest, "84000000-0000-4000-8000-000000000002"),
+      skyblock.claimSkyblockQuest(MANAGER_UID, quest, "84000000-0000-4000-8000-000000000002"),
+    ]);
+    expect(seller.created).toBe(true);
+    expect([manager.created, retry.created].sort()).toEqual([false, true]);
+    await expect(skyblock.claimSkyblockQuest(MANAGER_UID, quest, "84000000-0000-4000-8000-000000000003"))
+      .rejects.toMatchObject({ statusCode: 409 });
+    const [bank] = await setupSql`SELECT balance::int AS coins FROM skyblock_island_accounts WHERE island_id = ${SELLER_ISLAND}`;
+    expect(bank?.coins).toBe(560);
   });
 
   it("rejects generator upgrades from members without debiting or changing the island", async () => {
@@ -1673,6 +1695,7 @@ integration("mobile Skyblock marketplace transactions", () => {
 
   it("accepts an addressed coop invite once for the authenticated invitee", async () => {
     const inviteId = "86000000-0000-4000-8000-000000000001";
+    await setupSql`UPDATE skyblock_islands SET generator_tier = 3 WHERE id = ${SELLER_ISLAND}`;
     await setupSql`
       INSERT INTO skyblock_island_invites
         (id, island_id, inviter_player_id, invitee_player_id, status, expires_at)
@@ -1729,6 +1752,11 @@ integration("mobile Skyblock marketplace transactions", () => {
       coopCompleted: true,
       requests: 1,
     });
+    const [quest] = await setupSql`
+      SELECT progress, completed_at IS NOT NULL AS completed, claimed_at AS claimed
+        FROM skyblock_quest_progress WHERE player_id = ${INVITEE} AND quest_id = 'generator_apprentice'
+    `;
+    expect(quest).toEqual({ progress: 2, completed: true, claimed: null });
   });
 
   it("rejects invite acceptance when the invitee already has a non-active island membership", async () => {

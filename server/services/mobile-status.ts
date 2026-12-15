@@ -66,7 +66,10 @@ export function aggregateModeCounts(snapshots: ReadonlyArray<{ games: unknown }>
     if (!Array.isArray(snapshot.games)) continue;
     for (const game of snapshot.games) {
       if (!game || typeof game !== "object") continue;
-      const { name, players } = game as { name?: unknown; players?: unknown };
+      const { name, players: roster, playing_players, state } = game as Record<string, unknown>;
+      // A legacy OPEN roster is a queue. Only fall back to roster for old
+      // snapshots lacking explicit playing counts and a waiting state.
+      const players = playing_players ?? (state === "OPEN" ? 0 : roster);
       if (typeof name !== "string") continue;
       const id = name.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (!/^[a-z0-9]{1,32}$/.test(id)) continue;
@@ -87,6 +90,7 @@ export async function liveModeCounts(): Promise<ModePlayingCount[] | undefined> 
       SELECT payload -> 'games' AS games
         FROM admin_runtime_snapshots
        WHERE updated_at >= now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
+         AND observed_at >= now() - make_interval(secs => ${MODE_SNAPSHOT_MAX_AGE_SECONDS})
     `);
     if (!rows.length) return undefined;
     return aggregateModeCounts([...rows]);

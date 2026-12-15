@@ -1,7 +1,7 @@
-import type { SiteAnalyticsEvent } from "../utils/site-analytics";
+import type { SiteAnalyticsEvent, SiteAnalyticsOptions } from "../utils/site-analytics";
 
 export function useSiteAnalytics() {
   const analytics = useShopAnalytics();
   const route = useRoute();
-  return { track: (event: SiteAnalyticsEvent) => analytics.trackSite(event, route.path) };
+  return { track: (event: SiteAnalyticsEvent, options?: SiteAnalyticsOptions) => analytics.trackSite(event, route.path, options) };
 }

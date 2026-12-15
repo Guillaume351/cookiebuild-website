@@ -5,6 +5,7 @@
       <code class="overflow-x-auto text-sm font-bold text-white">{{ address }}</code>
       <button
         type="button"
+        :data-join-cta="placement" data-edition="java"
         class="shrink-0 rounded-lg bg-zinc-800 p-2 text-zinc-300 hover:bg-zinc-700 hover:text-white"
         :aria-label="`${copy.common.copy} ${label}`"
         @click="$emit('copy')"
@@ -18,7 +19,9 @@
 <script setup lang="ts">
 import { Copy } from "@lucide/vue";
 
-defineProps<{ address: string; label: string }>();
+import type { Placement } from "@/utils/site-analytics";
+
+defineProps<{ address: string; label: string; placement?: Placement }>();
 defineEmits<{ copy: [] }>();
 const { copy } = useSiteLocale();
 </script>

@@ -58,7 +58,7 @@ integration("mobile platform PostgreSQL primitives", () => {
   });
 
   it("enforces one atomic limit across concurrent consumers", async () => {
-    const now = new Date("2026-08-23T12:00:00Z");
+    const now = new Date();
     const results = await Promise.all(
       Array.from({ length: 10 }, () =>
         rateLimitStore.postgresMobileRateLimitStore.consume({

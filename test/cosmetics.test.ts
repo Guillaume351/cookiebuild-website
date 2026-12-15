@@ -688,7 +688,7 @@ describe("Christmas theme migration 0028", () => {
     expect(previous).toMatchObject({ idx: 27, tag: "0027_halloween_theme" });
     expect(current).toMatchObject({ idx: 28, version: "7", tag: "0028_christmas_theme", breakpoints: true });
     expect(current!.when).toBe(previous!.when + 1);
-    expect(journal.entries.at(-1)?.tag).toBe("0028_christmas_theme");
+    expect(journal.entries[start + 2]).toMatchObject({ idx: 29, tag: "0029_rally_delivery" });
   });
 
   it("declares the widened constraints in the drizzle schema", () => {

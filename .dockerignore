@@ -7,6 +7,7 @@
 .git
 .nuxt
 .output
+.cache
 node_modules
 monitor/node_modules
 monitor/state

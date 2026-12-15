@@ -94,7 +94,7 @@ integration("Build Battle gallery PostgreSQL integration", () => {
       seen.push(...page.items.map((item) => item.shortCode));
       cursor = page.nextCursor;
     } while (cursor);
-    expect(seen).toEqual(["Code0003", "Code0002", "Code0001", "Code0005", "Code0004"]);
+    expect(seen).toEqual(["Code0003", "Code0001", "Code0002", "Code0005", "Code0004"]);
     const recent = await gallery.listGalleryBuilds(query.parseGalleryListQuery({ sort: "recent", limit: "48", player: "builder", locale: "fr" }));
     expect(recent.items.map((item) => item.shortCode)).toEqual(["Code0005", "Code0002", "Code0001"]);
     expect(recent.items[0]).toMatchObject({ theme: "Été", playerName: "Builder", size: [27, 23, 27] });
@@ -104,6 +104,13 @@ integration("Build Battle gallery PostgreSQL integration", () => {
     await Promise.all(Array.from({ length: 8 }, () => gallery.setGalleryLike("Code0004", "web:same", true)));
     await Promise.all(["web:a", "web:b", "app:c"].map((key) => gallery.setGalleryLike("Code0004", key, true)));
     await expect(gallery.getGalleryBuild("Code0004", "web:same", null)).resolves.toMatchObject({ likeCount: 6, liked: true });
+    const list = query.parseGalleryListQuery({ sort: "top", period: "previous" });
+    const date = new Date("2026-10-05T08:30:00Z");
+    const privateList = await gallery.listGalleryBuilds(list, date, "web:same");
+    expect(privateList.items.filter((item) => item.liked).map((item) => item.shortCode)).toEqual(["Code0004"]);
+    const publicList = await gallery.listGalleryBuilds(list, date);
+    expect(publicList.items).toHaveLength(5);
+    expect(publicList.items.every((item) => !("liked" in item))).toBe(true);
     await gallery.setGalleryLike("Code0004", "web:same", false);
     await expect(gallery.setGalleryLike("Code0004", "web:same", false)).resolves.toEqual({ liked: false, likeCount: 5 });
     const blocks = await gallery.getGalleryBuildBlocks("Code0004");
@@ -120,6 +127,41 @@ integration("Build Battle gallery PostgreSQL integration", () => {
     await expect(bestOf.grantWeeklyBestOf(window)).resolves.toEqual([]);
     const grants = await setupSql`SELECT player_uuid, period_key FROM player_reward_grants WHERE source = 'bb_bestof' ORDER BY period_key`;
     expect(grants.map((grant) => grant.player_uuid)).toEqual([OTHER, OWNER, OWNER]);
+  });
+
+  it("uses the same order for four tied builds and the payouts, excluding private and hidden entries", async () => {
+    const data = fixtureBuildPayloadGzip();
+    const rows = [
+      [6, OWNER, "published"], [7, OTHER, "published"], [8, OWNER, "published"], [9, OTHER, "published"],
+      [10, OTHER, "private"], [11, OTHER, "hidden"],
+    ] as const;
+    for (const [id, player, status] of [...rows].reverse()) {
+      await setupSql`
+        INSERT INTO buildbattle_builds
+          (id, short_code, player_id, theme_key, theme_name, outcome, builders, block_count, size_x, size_y, size_z,
+           data, like_count, created_at, status)
+        VALUES (${buildId(id)}, ${"Tied00" + String(id).padStart(2, "0")}, ${player}, 'summer', 'Summer', 'solo',
+                1, 21, 4, 4, 4, ${data}, ${status === "published" ? 3 : 50}, '2026-10-14 08:00:00+00', ${status})
+      `;
+    }
+    const now = new Date("2026-10-19T08:30:00Z");
+    const page = (cursor?: string | null) => gallery.listGalleryBuilds(
+      query.parseGalleryListQuery({ sort: "top", period: "previous", limit: "2", ...(cursor ? { cursor } : {}) }), now);
+    const first = await page();
+    const second = await page(first.nextCursor);
+    expect([...first.items, ...second.items].map(({ id }) => id)).toEqual([6, 7, 8, 9].map(buildId));
+    expect(second.nextCursor).toBeNull();
+    const payout = await bestOf.grantWeeklyBestOf(bestOf.previousParisWeek(now));
+    expect(payout.sort((a, b) => a.periodKey.localeCompare(b.periodKey)).map(({ playerId }) => playerId))
+      .toEqual([OWNER, OTHER, OWNER]);
+    const empty = await gallery.listGalleryBuilds(query.parseGalleryListQuery({ period: "week" }), now);
+    expect(empty.items).toEqual([]);
+    await expect(bestOf.grantWeeklyBestOf(bestOf.previousParisWeek(new Date("2026-10-26T10:00:00Z")))).resolves.toEqual([]);
+    for (const code of ["Tied0010", "Tied0011"]) {
+      await expect(gallery.getGalleryBuild(code, null, null)).rejects.toMatchObject({ statusCode: 404 });
+      await expect(gallery.setGalleryLike(code, "web:test", true)).rejects.toMatchObject({ statusCode: 404 });
+    }
+    await setupSql`DELETE FROM buildbattle_builds WHERE short_code LIKE 'Tied00%'`;
   });
 
   it("hides at three reports, 404s publicly and restores with the owner's opt-out", async () => {

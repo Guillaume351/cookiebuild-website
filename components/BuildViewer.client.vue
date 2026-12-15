@@ -13,11 +13,10 @@
 
     <!-- Loading / fallback layers -->
     <div v-if="state !== 'ready'" class="absolute inset-0">
-      <img
-        v-if="ogImageUrl"
+      <BuildThumbnail
+        eager
         :src="ogImageUrl"
         :alt="state === 'nowebgl' ? copy.cardAlt(theme, playerName) : ''"
-        class="h-full w-full object-cover"
         :class="state === 'nowebgl' ? '' : 'scale-105 opacity-40 blur-sm'"
       />
       <div class="absolute inset-0 flex items-center justify-center p-6" :class="state === 'nowebgl' ? 'items-end' : ''">

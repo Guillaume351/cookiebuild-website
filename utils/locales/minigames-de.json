@@ -1,8 +1,8 @@
 {
   "nomad": {
-    "badge": "Öffentliche Beta · Jetzt spielen", "headline": "Bleib in Bewegung. Nutze deinen Moment.",
+    "badge": "Öffentliche Beta", "headline": "Bleib in Bewegung. Nutze deinen Moment.",
     "intro": "Bewegliche Schutzzonen, vier Viertel und ein letzter Kampf: Nomad Wars ist das neue Überlebensminispiel von Cookie Build, jetzt als Beta spielbar.",
-    "status": "Öffentliche Beta für 2–8 Spieler. Wähle das Spiel im Menü oder nutze /nomadwars play. Die automatische Schnellsuche schließt diese Beta aus. Partien geben keine Serverwährung. Regeln, Zeiten und Balance können sich ändern.",
+    "status": "Öffentliche Beta für 2–8 Spieler. Nutze das Spielmenü oder /nomadwars play. Die Schnellsuche enthält diese Beta nicht. Bleib bis zum Ende der Runde, um Münzen und XP zu erhalten. Regeln und Balance können sich ändern.",
     "rulesTitle": "Eine Partie. Zwei Runden. Ein Überlebender.",
     "steps": [
       {"title": "Vorbereiten und einem Schutzgebiet folgen", "text": "Du hast 30 Sekunden im Startlager, bevor sich vier sichere Kreise bewegen. Jeder hat einen Radius von 50 Blöcken und schützt alle Spieler. Folge Kompass und Richtungsanzeige; außerhalb hilft dir eine Partikelspur zurück."},
@@ -17,9 +17,9 @@
     "share":"Spiellink kopieren","copied":"Spiellink kopiert.","article":"Spielregeln lesen","atlas":"Kartenkatalog öffnen","discord":"Auf Discord diskutieren"
   },
   "fatKing": {
-    "badge":"Öffentliche Beta · Jetzt spielen","headline":"Mehr Gold. Mehr Punkte. Mehr Risiko.",
+    "badge":"Öffentliche Beta","headline":"Mehr Gold. Mehr Punkte. Mehr Risiko.",
     "intro":"Baue Gold ab, gib es deinem König und schütze seine Krone. Andere Teams wollen denselben Reichtum – und jeder Kompass zeigt auf den König mit dem meisten Gold.",
-    "status":"Öffentliche Beta für 4–8 Spieler in zwei Teams mit je 2–4 Spielern. Tritt über das Spielmenü oder /fatking play bei. Die automatische Schnellsuche schließt diese Beta aus; Partien geben keine Serverwährung. Einstellungen können sich nach euren Tests ändern.",
+    "status":"Öffentliche Beta für 4–8 Spieler in zwei Teams mit je 2–4 Spielern. Nutze das Spielmenü oder /fatking play. Die Schnellsuche enthält diese Beta nicht. Bleib bis zum Ende der Runde, um Münzen und XP zu erhalten. Regeln und Balance können sich ändern.",
     "rulesTitle":"Eine Krone. Ein ganzes Team.",
     "steps":[
       {"title":"Sammelt gemeinsam","text":"Die Beta hat zwei Teams mit je 2–4 Spielern und startet ab 4 Spielern. Jedes Team erhält einen zufällig bestimmten König. Mit /fatking crown findest du dein Team und deinen König."},

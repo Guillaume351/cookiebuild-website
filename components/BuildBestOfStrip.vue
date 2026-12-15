@@ -28,7 +28,10 @@ const { locale, localizePath } = useSiteLocale();
 const { copy } = useBuildGalleryCopy();
 const api = useBuildApi();
 const headingId = `build-best-of-${props.variant}`;
-const heading = computed(() => (props.variant === "home" ? copy.value.home.title : copy.value.landing.title));
+const previous = ref(false);
+const play = usePlayCopy();
+const heading = computed(() => previous.value ? play.value.previous
+  : props.variant === "home" ? copy.value.home.title : copy.value.landing.title);
 const body = computed(() => (props.variant === "home" ? copy.value.home.intro : copy.value.landing.body));
 const cta = computed(() => (props.variant === "home" ? copy.value.home.all : copy.value.landing.cta));
 
@@ -39,6 +42,11 @@ onMounted(async () => {
   try {
     const week = await api.list({ sort: "top", period: "week", limit: 4, locale: locale.value.code });
     items.value = week.items.slice(0, 4);
+    if (!items.value.length) {
+      const earlier = await api.list({ sort: "top", period: "previous", limit: 4, locale: locale.value.code });
+      previous.value = earlier.items.length > 0;
+      items.value = earlier.items.slice(0, 4);
+    }
   } catch {
     items.value = [];
   }

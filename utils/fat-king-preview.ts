@@ -7,9 +7,9 @@ import hi from "./locales/minigames-hi.json";
 import ptBR from "./locales/minigames-pt-BR.json";
 const existingCopy = {
   fr: {
-    badge: "Bêta publique · Jouable maintenant", headline: "Plus d’or. Plus de points. Plus de risques.",
+    badge: "Bêta publique", headline: "Plus d’or. Plus de points. Plus de risques.",
     intro: "Mine de l’or, confie-le à ton roi et protège sa couronne. Face à toi : des équipes qui veulent la même richesse… et une boussole qui désigne le roi le plus chargé.",
-    status: "Bêta publique pour 4 à 8 joueurs, répartis en deux équipes de 2 à 4. Rejoins le menu des jeux ou utilise /fatking play. Le Quick Play automatique ne propose pas cette bêta et les parties ne donnent pas de monnaie du serveur. Les réglages pourront évoluer après tes essais.",
+    status: "Bêta publique pour 4 à 8 joueurs, répartis en deux équipes de 2 à 4. Passe par le menu des jeux ou utilise /fatking play. La partie rapide ne propose pas cette bêta. Reste jusqu’à la fin de la manche pour gagner des pièces et de l’XP. Les règles et l’équilibrage peuvent évoluer.",
     rulesTitle: "Une couronne. Toute une équipe.",
     steps: [
       { title: "Récolte en équipe", text: "La bêta se joue à deux équipes de 2 à 4 joueurs et démarre à partir de 4 joueurs. Chaque équipe reçoit un roi choisi au hasard. Utilise /fatking crown pour retrouver ton équipe et ton roi." },
@@ -46,9 +46,9 @@ const existingCopy = {
     share: "Copier le lien pour un ami", copied: "Lien copié.", article: "Lire l’annonce", back: "Retour aux actualités", articleTitle: "Fat King : la couronne qui pèse lourd", articleIntro: "En bêta sur Cookie Build : un jeu d’équipe où accumuler de l’or rend à la fois plus puissant et plus vulnérable.",
   },
   en: {
-    badge: "Public beta · Play now", headline: "More gold. More points. More risk.",
+    badge: "Public beta", headline: "More gold. More points. More risk.",
     intro: "Mine gold, hand it to your king and defend the crown. Rival teams want the same riches… and everyone’s compass points to the king carrying the most gold.",
-    status: "Public beta for 4–8 players in two teams of 2–4. Join through the game menu or use /fatking play. Automatic Quick Play does not include this beta, and matches award no server currency. Settings may change after your playtests.",
+    status: "Public beta for 4–8 players in two teams of 2–4. Join through the game menu or use /fatking play. Quick Play skips this beta. Stay until the end of the match to earn coins and XP. Rules and balance may change.",
     rulesTitle: "One crown. A whole team.",
     steps: [
       { title: "Gather together", text: "The beta has two teams of 2–4 players and needs at least 4 players to start. One king is chosen randomly from each team. Use /fatking crown to check your team and king." },

@@ -8,18 +8,6 @@
       </p>
     </section>
 
-    <NuxtLink v-if="currentPage === 1" :to="localizePath('/updates/fat-king-preview')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-7 transition hover:border-amber-400 sm:p-10">
-      <p class="font-bold uppercase tracking-wider text-amber-400">{{ fatCopy.badge }}</p>
-      <h2 class="mt-3 text-4xl font-black text-white">{{ fatCopy.articleTitle }}</h2>
-      <p class="mt-4 max-w-2xl text-lg text-zinc-300">{{ fatCopy.intro }}</p>
-      <span class="mt-5 inline-flex min-h-11 items-center font-bold text-amber-300">{{ miniUi.discover }} →</span>
-    </NuxtLink>
-    <NuxtLink v-if="currentPage === 1" :to="localizePath('/updates/nomad-wars-preview')" class="block rounded-3xl border border-orange-500/30 bg-zinc-900 p-7 transition hover:border-orange-400">
-      <p class="text-sm font-bold uppercase tracking-wider text-orange-400">{{ fatCopy.badge }}</p>
-      <h2 class="mt-3 text-3xl font-black text-white">{{ `Nomad Wars — ${miniUi.beta}` }}</h2>
-      <p class="mt-4 text-zinc-300">{{ nomadCopy.intro }}</p>
-      <span class="mt-4 inline-flex min-h-11 items-center font-bold text-orange-300">{{ miniUi.rules }} →</span>
-    </NuxtLink>
     <section
       v-if="nextEvent && currentPage === 1"
       aria-labelledby="next-event-title"
@@ -34,9 +22,9 @@
           <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-emerald-100/90">
             <time :datetime="eventDateTime(nextEvent.startsAt)" class="inline-flex items-center gap-2">
               <CalendarDays class="h-4 w-4" aria-hidden="true" />
-              {{ eventDate(nextEvent.startsAt, locale.htmlLang) }}
+              {{ date(nextEvent.startsAt) }}
             </time>
-            <span v-if="nextEvent.gameType" class="inline-flex items-center gap-2">
+            <span v-if="nextEvent.gameType && nextEvent.gameType !== 'all'" class="inline-flex items-center gap-2">
               <Gamepad2 class="h-4 w-4" aria-hidden="true" />
               {{ nextEvent.gameType }}
             </span>
@@ -44,7 +32,12 @@
           <p class="mt-4 line-clamp-3 leading-relaxed text-zinc-300">{{ nextEvent.description }}</p>
         </div>
         <div class="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
-          <Button as-child class="bg-emerald-600 font-bold hover:bg-emerald-700">
+          <NuxtLink v-if="nextEvent.slug.startsWith('soiree-cookie-')"
+                    :to="localizePath(invitePath('buildbattles', new Date(nextEvent.startsAt).toISOString()))"
+                    class="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-300 px-4 font-black text-zinc-950 hover:bg-emerald-200">
+            {{ play.invite }}
+          </NuxtLink>
+          <Button as-child class="bg-zinc-800 font-bold hover:bg-zinc-700">
             <a :href="DISCORD_INVITE_URL" target="_blank" rel="noopener">
               {{ updates.discord }}
               <ExternalLink class="ml-2 h-4 w-4" aria-hidden="true" />
@@ -126,6 +119,20 @@
       </nav>
     </section>
 
+    <div v-if="currentPage === 1" class="grid gap-6 md:grid-cols-2">
+      <NuxtLink :to="localizePath('/updates/fat-king-preview')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-6 transition hover:border-amber-400">
+        <p class="font-bold uppercase tracking-wider text-amber-400">{{ fatCopy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
+        <h2 class="mt-3 text-2xl font-black text-white">{{ fatCopy.articleTitle }}</h2>
+        <p class="mt-4 max-w-2xl text-lg text-zinc-300">{{ fatCopy.intro }}</p>
+        <span class="mt-5 inline-flex min-h-11 items-center font-bold text-amber-300">{{ miniUi.discover }} →</span>
+      </NuxtLink>
+      <NuxtLink :to="localizePath('/updates/nomad-wars-preview')" class="block rounded-3xl border border-orange-500/30 bg-zinc-900 p-6 transition hover:border-orange-400">
+        <p class="text-sm font-bold uppercase tracking-wider text-orange-400">{{ nomadCopy.badge }} · {{ play.minimum.replace("{n}", "2") }}</p>
+        <h2 class="mt-3 text-2xl font-black text-white">{{ `Nomad Wars — ${miniUi.beta}` }}</h2>
+        <p class="mt-4 text-zinc-300">{{ nomadCopy.intro }}</p>
+        <span class="mt-4 inline-flex min-h-11 items-center font-bold text-orange-300">{{ miniUi.rules }} →</span>
+      </NuxtLink>
+    </div>
     <section class="rounded-3xl border border-zinc-800 bg-zinc-900 p-7 sm:p-9">
       <h2 class="text-2xl font-black text-white">{{ updates.appTitle }}</h2>
       <p class="mb-6 mt-3 max-w-2xl text-zinc-400">
@@ -139,6 +146,7 @@
 <script setup lang="ts">
 import { nomadPreviewCopy } from "@/utils/nomad-preview";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
+import { invitePath } from "@/utils/invitation";
 import { gameUiCopy } from "@/utils/game-ui-copy";
 import { updatesCopy } from "@/utils/updates-copy";
 import { fetchAllNews } from "@/utils/all-news";
@@ -154,7 +162,6 @@ import Badge from "@/components/ui/badge/Badge.vue";
 import { Button } from "@/components/ui/button";
 import {
   UPDATES_PAGE_SIZE,
-  eventDate,
   eventDateTime,
   featuredEvent,
   isEventLive,
@@ -180,6 +187,7 @@ const route = useRoute();
 const { locale, localizePath } = useSiteLocale();
 const nomadCopy = computed(() => nomadPreviewCopy[locale.value.code]);
 const fatCopy = computed(() => fatKingPreviewCopy[locale.value.code]);
+const play = usePlayCopy();
 const miniUi = computed(() => gameUiCopy[locale.value.code]);
 const updates = computed(() => updatesCopy[locale.value.code]);
 
@@ -217,6 +225,7 @@ const pageCount = computed(() => pagination.value.pageCount);
 if (!error.value && requestedPage.value > pageCount.value) {
   throw createError({ statusCode: 404, statusMessage: "Updates page not found" });
 }
+const { date } = useEventClock();
 const nextEvent = computed(() => featuredEvent(eventsData.value?.data ?? []));
 const nextEventIsLive = computed(() => nextEvent.value ? isEventLive(nextEvent.value) : false);
 

@@ -7,9 +7,9 @@ import hi from "./locales/minigames-hi.json";
 import ptBR from "./locales/minigames-pt-BR.json";
 const existingCopy = {
   en: {
-    badge: "Public beta · Play now", headline: "Keep moving. Choose your moment.",
+    badge: "Public beta", headline: "Keep moving. Choose your moment.",
     intro: "A moving safe zone, four districts to explore and one final showdown. Nomad Wars is a survival mini-game now playable in beta on Cookie Build.",
-    status: "Public beta for 2–8 players. Join deliberately through the game menu or /nomadwars play; automatic Quick Play does not include this beta. Matches award no server currency. Rules, timings and balance may change.",
+    status: "Public beta for 2–8 players. Join through the game menu or use /nomadwars play. Quick Play skips this beta. Stay until the end of the match to earn coins and XP. Rules and balance may change.",
     rulesTitle: "One match. Two passes. One survivor.",
     steps: [
       {"title": "Prepare, then follow a refuge", "text": "You have 30 seconds to prepare at your starting camp before four safe circles begin moving. Each has a 50-block radius and protects every player. Follow the compass and on-screen direction; a particle trail helps you return if you leave."},
@@ -24,9 +24,9 @@ const existingCopy = {
     share: "Copy game link", copied: "Game link copied.", article: "Read the game guide", atlas: "Open the map catalogue", discord: "Discuss on Discord",
   },
   fr: {
-    badge: "Bêta publique · Jouable maintenant", headline: "Reste en mouvement. Choisis ton moment.",
+    badge: "Bêta publique", headline: "Reste en mouvement. Choisis ton moment.",
     intro: "Une zone sûre en mouvement, quatre quartiers à explorer et un affrontement final. Nomad Wars est un mini-jeu de survie maintenant jouable en bêta sur Cookie Build.",
-    status: "Bêta publique pour 2 à 8 joueurs. Rejoins le mode dans le menu des jeux ou avec /nomadwars play ; le Quick Play automatique ne propose pas cette bêta. Les parties ne donnent pas de monnaie du serveur. Les règles, les durées et l’équilibrage peuvent évoluer.",
+    status: "Bêta publique pour 2 à 8 joueurs. Passe par le menu des jeux ou utilise /nomadwars play. La partie rapide ne propose pas cette bêta. Reste jusqu’à la fin de la manche pour gagner des pièces et de l’XP. Les règles et l’équilibrage peuvent évoluer.",
     rulesTitle: "Une manche. Deux passages. Un survivant.",
     steps: [
       {"title": "Prépare-toi, puis suis un refuge", "text": "Tu disposes de 30 secondes au camp de départ avant le déplacement des quatre cercles sûrs. Chacun a un rayon de 50 blocs et protège tous les joueurs. Suis la boussole et la direction à l’écran ; une piste de particules t’aide à revenir si tu sors."},

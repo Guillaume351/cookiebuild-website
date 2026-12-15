@@ -10,8 +10,8 @@ describe("rally recipient cap", () => {
   });
 
   it("reserves each device atomically before sending a rally", () => {
-    expect(outbox).toContain('preference === "rally" ? await claimRallyRecipients(quietEligible)');
+    expect(outbox).toContain('isRally ? await claimRallyRecipients(quietEligible, row.id, row.attempts > 1 && Boolean(audience.deviceIds))');
     expect(outbox).toContain("RALLY_DEVICE_COOLDOWN_HOURS = 3");
-    expect(outbox).toMatch(/\.update\(mobileDevices\)[\s\S]*lastRallySentAt: sql`now\(\)`[\s\S]*\.returning/);
+    expect(outbox).toMatch(/\.update\(mobileDevices\)[\s\S]*lastRallySentAt: targetedRetry \? mobileDevices\.lastRallySentAt : sql`now\(\)`[\s\S]*\.returning/);
   });
 });

@@ -707,6 +707,37 @@ function workerView(
   };
 }
 
+/**
+ * The caller holds the island lock, also used by invite acceptance and quest claims.
+ * The generator tier is shared. Only permanent quest progress is shared, with one
+ * separate claim per player/quest and no repeatable objective or automatic payout.
+ */
+async function completeGeneratorMilestone(
+  tx: MobileDbTransaction,
+  islandId: string,
+  tier: number,
+  joiningPlayerId?: string,
+) {
+  const quest = skyblockQuest("generator_apprentice");
+  if (!quest || tier < quest.target) return [];
+  const completed = await tx.execute<{ playerId: string } & Record<string, unknown>>(sql`
+    INSERT INTO skyblock_quest_progress
+      (player_id, quest_id, progress, completed_at, updated_at)
+    SELECT member.player_id, ${quest.id}, ${quest.target}, now(), now()
+      FROM skyblock_island_members member
+     WHERE member.island_id = ${islandId}
+       ${joiningPlayerId ? sql`AND member.player_id = ${joiningPlayerId}` : sql``}
+     ORDER BY member.player_id
+    ON CONFLICT (player_id, quest_id) DO UPDATE
+       SET progress = EXCLUDED.progress,
+           completed_at = now(), updated_at = now()
+     WHERE skyblock_quest_progress.completed_at IS NULL
+       AND skyblock_quest_progress.claimed_at IS NULL
+    RETURNING player_id AS "playerId"
+  `);
+  return completed.map((row) => row.playerId);
+}
+
 async function recordManagementQuestEvent(
   tx: MobileDbTransaction,
   playerId: string,
@@ -1556,13 +1587,8 @@ export async function upgradeSkyblockGenerator(
         "Island changed; refresh before upgrading",
       );
     }
-    const generatorQuestCompletions = await recordManagementQuestEvent(
-      tx,
-      actor.playerId,
-      "upgrade_generator",
-      "tier",
-      nextTier,
-    );
+    const completedMembers = await completeGeneratorMilestone(tx, island.islandId, nextTier);
+    const generatorQuestCompletions = completedMembers.includes(actor.playerId) ? ["generator_apprentice"] : [];
     const progress = await recalculateIslandProgress(tx, island.islandId);
     const levelQuestCompletions = await recordManagementQuestEvent(
       tx,
@@ -2207,10 +2233,12 @@ export async function acceptSkyblockInvite(
         name: string;
         state: string;
         memberLimit: number;
+        generatorTier: number;
         version: number;
       } & Record<string, unknown>
     >(sql`
-      SELECT id AS "islandId", name, state, member_limit AS "memberLimit", version
+      SELECT id AS "islandId", name, state, member_limit AS "memberLimit",
+             generator_tier AS "generatorTier", version
         FROM skyblock_islands
        WHERE id = ${snapshot.islandId}
        LIMIT 1
@@ -2296,6 +2324,8 @@ export async function acceptSkyblockInvite(
       "count",
       memberCount + 1,
     );
+    await completeGeneratorMilestone(tx, island.islandId, number(island.generatorTier), actor.playerId);
+    await recalculateIslandProgress(tx, island.islandId);
     const data = {
       inviteId,
       island: {

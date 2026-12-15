@@ -156,6 +156,11 @@ integration("mobile social service", () => {
       "0014_skyblock_retention.sql",
       "0009_player_rally_responses.sql",
       "0010_friend_suggestions.sql",
+      "0011_mobile_device_timezone.sql",
+      "0020_app_rewards_engagement.sql",
+      "0023_rally_recipient_cap.sql",
+      "0029_rally_delivery.sql",
+      "0029_rally_delivery.sql", // Reapplying the additive migration keeps existing rows.
     ]) {
       const migration = await readFile(
         new URL(`../drizzle/${migrationName}`, import.meta.url),
@@ -588,11 +593,11 @@ integration("mobile social service", () => {
     }
     await setupSql`
       UPDATE mobile_notification_preferences preferences
-         SET rally_enabled = true
+         SET rally_enabled = mobile_user.firebase_uid <> 'rally-disabled-user', quiet_hours_enabled = false
         FROM mobile_users mobile_user
        WHERE preferences.mobile_user_id = mobile_user.id
          AND mobile_user.firebase_uid IN (
-           'rally-enabled-user', 'rally-device-optout-user',
+           'rally-enabled-user', 'rally-disabled-user', 'rally-device-optout-user',
            'rally-revoked-device-user', 'rally-online-user'
          )
     `;
@@ -638,6 +643,12 @@ integration("mobile social service", () => {
       RETURNING id
     `;
 
+    await setupSql`
+      INSERT INTO player_rallies (id, outbox_id, server_id, target_player_id, game_id, source, gamemode, available_at, expires_at)
+      VALUES (${rallyId}, ${rows[0]!.id}, 'lobby-test', ${PLAYERS.rallyTarget.id}, gen_random_uuid(),
+              'automatic', 'pitchout', now() - interval '3 minutes', now() + interval '2 minutes')
+    `;
+
     await expect(
       notificationOutbox.processMobileNotificationOutbox({
         batchSize: 10,
@@ -658,7 +669,7 @@ integration("mobile social service", () => {
         android: expect.objectContaining({
           collapseKey: "player-rally-pitchout",
           priority: "high",
-          ttl: 300_000,
+          ttl: expect.any(Number),
           notification: expect.objectContaining({
             channelId: "cookiebuild_rallies",
           }),
@@ -675,6 +686,7 @@ integration("mobile social service", () => {
         },
         data: expect.objectContaining({
           type: "player_rally",
+          notificationId: rows[0]!.id,
           rallyId,
           gamemode: "pitchout",
         }),
@@ -683,6 +695,13 @@ integration("mobile social service", () => {
     expect(
       firebaseMessaging.sendEachForMulticast.mock.calls[0]?.[0].tokens,
     ).not.toContain("rally-online-token");
+    const sentMessage = firebaseMessaging.sendEachForMulticast.mock.calls[0]![0] as unknown as {
+      tokens: string[]; android: { ttl: number; notification: { clickAction?: string } };
+    };
+    expect(sentMessage.tokens).toHaveLength(2);
+    expect(sentMessage.android.ttl).toBeGreaterThan(0);
+    expect(sentMessage.android.ttl).toBeLessThan(130_000);
+    expect(sentMessage.android.notification.clickAction).toBeUndefined();
     const pending = await setupSql<{ status: string; retryDevices: number }[]>`
       SELECT status,
              jsonb_array_length(audience -> 'deviceIds') AS "retryDevices"
@@ -711,11 +730,53 @@ integration("mobile social service", () => {
       SELECT status FROM mobile_notification_outbox WHERE id = ${rows[0]!.id}
     `;
     expect(delivered[0]?.status).toBe("delivered");
+    const counts = await setupSql`
+      SELECT metric, kind, count::integer AS total FROM mobile_engagement_daily WHERE metric LIKE 'rally_%'
+    `;
+    expect(counts).toEqual(expect.arrayContaining([
+      { metric: "rally_sent", kind: "android", total: 1 },
+      { metric: "rally_sent", kind: "ios", total: 1 },
+      { metric: "rally_retry", kind: "android", total: 1 },
+    ]));
+    const [existingDevice] = await setupSql`
+      SELECT id FROM mobile_devices WHERE installation_id = 'rally-enabled-install'
+    `;
+    const devices = [{ deviceId: existingDevice!.id }];
+    const otherOutbox = "10000000-0000-4000-8000-000000000022";
+    await expect(notificationOutbox.claimRallyRecipients(devices, otherOutbox, false)).resolves.toEqual([]);
+    await expect(notificationOutbox.claimRallyRecipients(devices, otherOutbox, true)).resolves.toEqual([]);
+    await expect(notificationOutbox.claimRallyRecipients(devices, rows[0]!.id, false)).resolves.toEqual([]);
 
     await expect(setupSql`
       INSERT INTO mobile_notification_outbox (kind, audience, payload)
       VALUES ('player_rally', '{"all": true}'::jsonb, ${setupSql.json(rallyPayload)})
     `).rejects.toMatchObject({ code: "23505" });
+  });
+
+  it("drops expired rallies without reserving any devices or extending the TTL", async () => {
+    firebaseMessaging.sendEachForMulticast.mockClear();
+    const rallyId = "a53233cd-20d2-4d15-b093-2caaf4cd7776";
+    const payload = {
+      schemaVersion: 1, rallyId, source: "automatic", gamemode: "pitchout", edition: "crossplay",
+      queuedCount: 1, neededCount: 3, actorDisplayName: null,
+    };
+    const [row] = await setupSql`
+      INSERT INTO mobile_notification_outbox (kind, audience, payload)
+      VALUES ('player_rally', '{"all": true}'::jsonb, ${setupSql.json(payload)}) RETURNING id
+    `;
+    await setupSql`
+      INSERT INTO player_rallies (id, outbox_id, server_id, target_player_id, game_id, source, gamemode, available_at, expires_at)
+      VALUES (${rallyId}, ${row!.id}, 'lobby-test', ${PLAYERS.rallyTarget.id}, gen_random_uuid(),
+              'automatic', 'pitchout', now() - interval '6 minutes', now() - interval '1 minute')
+    `;
+    await notificationOutbox.processMobileNotificationOutbox({
+      batchSize: 10, concurrency: 1, maxAttempts: 3, staleLockSeconds: 60, sendTimeoutMs: 5_000,
+    });
+    expect(firebaseMessaging.sendEachForMulticast).not.toHaveBeenCalled();
+    const [reserved] = await setupSql`SELECT count(*)::int AS n FROM mobile_devices WHERE last_rally_outbox_id = ${row!.id}`;
+    expect(reserved?.n).toBe(0);
+    const [expired] = await setupSql`SELECT count::int AS n FROM mobile_engagement_daily WHERE metric = 'rally_expired'`;
+    expect(expired?.n).toBe(1);
   });
 
   it("exposes the dedicated rally opt-in through notification preferences", async () => {

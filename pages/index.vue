@@ -101,11 +101,34 @@
         </svg>
       </div>
 
-      <div class="relative z-20 px-6 py-20 md:py-28">
+      <div class="relative z-20 mx-auto max-w-5xl px-4 py-8 sm:px-7 md:py-14">
+        <p class="mb-3 text-sm font-black uppercase tracking-[0.23em] text-orange-300 drop-shadow">
+          Cookie Build <span aria-hidden="true">🍪</span>
+        </p>
+        <h1 id="home-title" class="mx-auto max-w-4xl text-3xl font-extrabold tracking-tight drop-shadow-lg md:text-5xl">
+          {{ copy.home.h1 }}
+        </h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base font-semibold leading-relaxed text-white drop-shadow-md md:text-lg">
+          {{ play.intro }}
+        </p>
+        <JoinActions placement="home" class="mt-5 [&>div]:justify-center" />
+        <PlayChoices class="mt-4" />
+        <SessionLink class="mt-5" />
+        <PlayerCounter class="mx-auto mt-4 w-fit" />
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 text-sm font-bold text-white">
+          <button type="button" class="inline-flex min-h-11 items-center gap-2 hover:text-orange-200"
+                  @click="showJoinGuide = true; siteAnalytics.track('join_guide_open', { placement: 'dialog' })">
+            <Gamepad2 class="h-5 w-5" aria-hidden="true" />{{ copy.home.joinTitle }}
+          </button>
+          <a :href="DISCORD_INVITE_URL" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 hover:text-orange-200"
+             @click="siteAnalytics.track('discord_open')">
+            <Mic class="h-5 w-5" aria-hidden="true" />{{ copy.home.joinDiscord }}
+          </a>
+        </div>
         <NuxtLink
           v-if="seasonal"
           :to="seasonal.href"
-          class="group mx-auto mb-8 flex max-w-2xl items-start gap-4 rounded-2xl border p-4 text-left backdrop-blur focus-visible:outline-none focus-visible:ring-2 md:p-5"
+          class="group mx-auto mt-6 flex max-w-2xl items-start gap-4 rounded-2xl border p-4 text-left backdrop-blur focus-visible:outline-none focus-visible:ring-2 md:p-5"
           :class="seasonal.style.banner"
         >
           <span aria-hidden="true" class="shrink-0 text-3xl leading-none md:text-4xl">{{ seasonal.style.icon }}</span>
@@ -116,94 +139,11 @@
             <span class="mt-2 inline-flex items-center text-sm font-black" :class="seasonal.style.cta">{{ seasonal.bannerCta }} →</span>
           </span>
         </NuxtLink>
-        <p class="mb-4 text-lg font-black uppercase tracking-[0.25em] text-orange-400 drop-shadow">
-          Cookie Build <span aria-hidden="true">🍪</span>
-        </p>
-        <h1
-          id="home-title"
-          class="mx-auto mb-6 max-w-4xl text-4xl font-extrabold tracking-tight drop-shadow-lg md:text-6xl"
-        >
-          {{ copy.home.h1 }}
-        </h1>
-        <p
-          class="mx-auto mb-8 max-w-2xl text-lg font-medium text-gray-200 drop-shadow-md md:text-xl"
-        >
-          {{ copy.home.hero }}
-        </p>
-
-        <div class="mx-auto mb-8 grid max-w-xl gap-3 text-left sm:grid-cols-[1fr_auto]">
-          <div class="rounded-xl border border-white/15 bg-black/55 p-3 backdrop-blur">
-            <p class="text-[11px] font-black uppercase tracking-widest text-zinc-300">{{ copy.gameUi.connectionAddress }}</p>
-            <div class="mt-1 flex items-center justify-between gap-3">
-              <code class="select-all whitespace-nowrap font-mono text-[15px] font-bold text-white sm:text-base md:text-lg">{{ SERVER_ADDRESS }}</code>
-              <button
-                type="button"
-                class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg bg-white/15 px-3 text-sm font-bold text-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                :aria-label="`${copy.common.copy} ${copy.common.serverAddress}`"
-                @click="copyText(SERVER_ADDRESS, copy.common.serverAddress)"
-              >
-                <Copy class="h-4 w-4 sm:mr-2" aria-hidden="true" />
-                <span class="hidden sm:inline">{{ copy.home.copyIp }}</span>
-              </button>
-            </div>
-          </div>
-          <div class="rounded-xl border border-white/15 bg-black/55 p-3 backdrop-blur">
-            <p class="text-[11px] font-black uppercase tracking-widest text-zinc-300">{{ copy.common.bedrockPort }}</p>
-            <div class="mt-1 flex items-center justify-between gap-3">
-              <code class="select-all font-mono text-base font-bold text-white md:text-lg">{{ BEDROCK_PORT }}</code>
-              <button
-                type="button"
-                class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                :aria-label="`${copy.common.copy} ${copy.common.bedrockPort}`"
-                @click="copyText(BEDROCK_PORT, copy.common.bedrockPort)"
-              >
-                <Copy class="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <PlayerCounter class="mb-8 justify-center" :next-event="nextEvent" />
-
-        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
-          <a
-            :href="BEDROCK_ADD_SERVER_URL"
-            class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-green-600 px-8 text-lg font-bold text-white hover:bg-green-700 sm:w-auto md:hidden"
-            @click="siteAnalytics.track('bedrock_server_add')"
-          >
-            <Gamepad2 class="mr-2 h-6 w-6" aria-hidden="true" />
-            {{ copy.home.addBedrockDirect }}
-          </a>
-          <Button
-            size="lg"
-            class="w-full bg-orange-600 px-8 text-lg font-bold hover:bg-orange-700 sm:w-auto motion-safe:animate-pulse hover:animate-none focus-visible:animate-none"
-            @click="showJoinGuide = true; siteAnalytics.track('join_guide_open')"
-          >
-            <Gamepad2 class="mr-2 h-6 w-6" aria-hidden="true" />
-            {{ copy.home.playNow }}
-          </Button>
-          <a
-            :href="DISCORD_INVITE_URL"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-white/20 bg-white/10 px-8 py-3 text-lg font-semibold text-white backdrop-blur-sm hover:bg-white/20 sm:w-auto"
-            @click="siteAnalytics.track('discord_open')"
-          >
-            <Mic class="mr-2 h-6 w-6" aria-hidden="true" />
-            {{ copy.home.joinDiscord }}
-          </a>
-        </div>
-        <p class="mt-6 text-sm">
-          <NuxtLink :to="localizePath('/join')" class="font-bold text-orange-200 underline underline-offset-4 hover:text-white">
-            {{ copy.home.joinGuidesLink }} →
-          </NuxtLink>
-        </p>
       </div>
     </section>
 
-    <Teleport to="body">
+    <Teleport v-if="showJoinGuide" to="body">
       <div
-        v-if="showJoinGuide"
         class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
         role="dialog"
         aria-modal="true"
@@ -246,7 +186,7 @@
             <ol class="list-decimal space-y-2 pl-5">
               <li v-for="step in copy.home.javaSteps" :key="step">{{ step }}</li>
             </ol>
-            <JoinAddress :address="SERVER_ADDRESS" :label="copy.common.serverAddress" @copy="copyText(SERVER_ADDRESS, copy.common.serverAddress)" />
+            <JoinAddress placement="dialog" :address="SERVER_ADDRESS" :label="copy.common.serverAddress" @copy="copyText(SERVER_ADDRESS, copy.common.serverAddress)" />
             <NuxtLink :to="localizePath('/join/java')" class="inline-flex min-h-11 items-center font-bold text-orange-300 hover:text-orange-200">{{ copy.home.joinGuidesLink }} →</NuxtLink>
           </div>
 
@@ -255,13 +195,14 @@
               <li v-for="step in copy.home.bedrockSteps" :key="step">{{ step }}</li>
             </ol>
             <div class="grid gap-3 sm:grid-cols-2">
-              <JoinAddress :address="SERVER_ADDRESS" :label="copy.common.serverAddress" @copy="copyText(SERVER_ADDRESS, copy.common.serverAddress)" />
+              <JoinAddress placement="dialog" :address="SERVER_ADDRESS" :label="copy.common.serverAddress" @copy="copyText(SERVER_ADDRESS, copy.common.serverAddress)" />
               <JoinAddress :address="BEDROCK_PORT" :label="copy.common.bedrockPort" @copy="copyText(BEDROCK_PORT, copy.common.bedrockPort)" />
             </div>
             <a
               :href="BEDROCK_ADD_SERVER_URL"
               class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-green-600 px-4 py-2 font-bold text-white hover:bg-green-700"
-              @click="siteAnalytics.track('bedrock_server_add')"
+              data-join-cta="dialog" data-edition="bedrock"
+              @click="addBedrock"
             >
               <Gamepad2 class="mr-2 h-5 w-5" aria-hidden="true" />
               {{ copy.home.addBedrock }}
@@ -309,7 +250,7 @@
           <CardHeader>
             <CardTitle class="flex items-center gap-3 text-2xl">
               <img :src="game.icon" alt="" width="32" height="32" class="h-8 w-8 transition-transform group-hover:scale-110 motion-reduce:transition-none" />
-              <h3>{{ game.name }}</h3>
+              <span>{{ game.name }}</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -424,10 +365,10 @@
         >
           <CardHeader>
             <CardTitle class="flex items-center gap-3 text-xl">
-              <div class="rounded-lg bg-secondary p-2">
+              <span class="rounded-lg bg-secondary p-2">
                 <img :src="feature.icon" alt="" width="24" height="24" class="h-6 w-6" />
-              </div>
-              <h3>{{ feature.title }}</h3>
+              </span>
+              <span>{{ feature.title }}</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -511,14 +452,13 @@ import BuildBestOfStrip from "@/components/BuildBestOfStrip.vue";
 import Badge from "@/components/ui/badge/Badge.vue";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Copy, Gamepad2, Mic, X } from "@lucide/vue";
+import { Gamepad2, Mic, X } from "@lucide/vue";
 import { onMounted, ref, watch } from "vue";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
 import { nomadPreviewCopy } from "@/utils/nomad-preview";
 import { mapCatalog } from "@/utils/map-catalog";
-import { featuredEvent } from "@/utils/updates";
 import { COOKIE_BUILD_SITE_URL } from "@/utils/game-landings";
-import { localizedAbsoluteUrl } from "@/utils/site-locales";
+import { localizedAbsoluteUrl, SITE_LOCALES, localizedSitePath } from "@/utils/site-locales";
 import { seasonalUpdatePath } from "@/utils/seasonal-theme";
 import { seasonalCopy } from "@/utils/seasonal-copy";
 import {
@@ -537,7 +477,20 @@ const showJoinGuide = ref(false);
 const selectedEdition = ref("java");
 const shopAnalytics = useShopAnalytics();
 const siteAnalytics = useSiteAnalytics();
-const { copyToClipboard } = useCopyToast();
+const { copyText, addBedrock } = useJoinActions("dialog");
+const route = useRoute();
+const play = usePlayCopy();
+
+// Older social posts and app versions linked to the former #join anchor.
+function followLegacyLink() {
+  if (route.hash !== "#join") return;
+  const preferred = navigator.languages.map((tag) => tag.split("-")[0].toLowerCase())
+    .map((language) => SITE_LOCALES.find((candidate) => candidate.code.split("-")[0] === language))
+    .find(Boolean);
+  return navigateTo(localizedSitePath("/join", route.path === "/" && preferred ? preferred : locale.value), { replace: true });
+}
+onMounted(followLegacyLink);
+watch(() => route.hash, followLegacyLink);
 const { locale, copy, localizePath } = useSiteLocale();
 // Seasonal skin (e.g. Halloween): decided once at SSR, nothing changes outside the window.
 const { theme: seasonalTheme } = useSeasonalTheme();
@@ -591,9 +544,9 @@ const CHRISTMAS_LIGHTS = Array.from({ length: 20 }, (_, index) => {
   };
 });
 const CHRISTMAS_FLAKES = [
-  { id: "left", class: "left-[6%] top-[16%] w-7 md:w-10", style: { animationDelay: "-2s" } },
-  { id: "right", class: "right-[7%] top-[12%] w-9 md:w-14", style: { animationDelay: "-7s" } },
-  { id: "far", class: "hidden md:block right-[22%] top-[30%] w-6", style: { animationDelay: "-11s" } },
+  { id: "left", class: "left-1 top-8 w-4 opacity-40 md:left-[3%] md:top-[16%] md:w-8 md:opacity-70", style: { animationDelay: "-2s" } },
+  { id: "right", class: "right-1 top-8 w-4 opacity-40 md:right-[3%] md:top-[12%] md:w-10 md:opacity-70", style: { animationDelay: "-7s" } },
+  { id: "far", class: "hidden xl:block right-[7%] top-[30%] w-6 opacity-70", style: { animationDelay: "-11s" } },
 ];
 const editions = computed(() => [
   { id: "java", label: "Java" },
@@ -613,7 +566,8 @@ const { canonicalUrl } = useLocalizedSeo(
 );
 
 onMounted(() => {
-  const remembered = window.localStorage.getItem("cookiebuild-minecraft-edition");
+  let remembered;
+  try { remembered = window.localStorage.getItem("cookiebuild-minecraft-edition"); } catch { /* Optional preference. */ }
   if (remembered === "java" || remembered === "bedrock" || remembered === "console") {
     selectedEdition.value = remembered;
     return;
@@ -625,7 +579,7 @@ onMounted(() => {
 
 watch(selectedEdition, (edition) => {
   if (import.meta.client) {
-    window.localStorage.setItem("cookiebuild-minecraft-edition", edition);
+    try { window.localStorage.setItem("cookiebuild-minecraft-edition", edition); } catch { /* Private mode. */ }
   }
 });
 
@@ -636,12 +590,6 @@ const latestUpdates = computed(() => updatesData.value?.data ?? []);
 const { data: bootstrapData } = await useFetch("/api/mobile/v1/bootstrap");
 const bedWarsAvailable = computed(() => bootstrapData.value?.data?.gamemodes
   ?.some((game) => game.id === "bedwars" && game.available) ?? false);
-// Next community session (e.g. the recurring Soirée Cookie), localized for the page.
-const { data: eventsData } = await useFetch("/api/mobile/v1/events", {
-  query: computed(() => ({ limit: 10, locale: locale.value.code })),
-});
-const nextEvent = computed(() => featuredEvent(eventsData.value?.data ?? []));
-
 const peakPlayers = computed(() => new Intl.NumberFormat(locale.value.htmlLang).format(2000));
 
 const featureIcons = ["/unique-games-icon.svg", "/community-icon.svg", "/java-support-icon.svg"];
@@ -664,34 +612,11 @@ const gallery = computed(() => gallerySlugs
 
 const minigames = computed(() => [
   {
-    name: "Fat King",
-    description: fatKingPreviewCopy[locale.value.code].intro,
+    name: "Build Battle",
+    description: play.value.build,
     available: true,
-    statusLabel: copy.value.common.available,
-    icon: "/unique-games-icon.svg",
-    new: true,
-    cornerLabel: copy.value.common.beta,
-    href: localizePath("/fat-king"),
-  },
-  {
-    name: "Nomad Wars",
-    description: nomadPreviewCopy[locale.value.code].intro,
-    available: true,
-    statusLabel: copy.value.common.available,
-    icon: "/skywars-icon.svg",
-    new: true,
-    cornerLabel: copy.value.common.beta,
-    href: localizePath("/nomad-wars"),
-  },
-  {
-    name: "BedWars",
-    description: copy.value.home.games.bedwars.description,
-    available: bedWarsAvailable.value,
-    statusLabel: bedWarsAvailable.value ? copy.value.home.games.bedwars.status : copy.value.common.comingSoon,
-    icon: "/bedwars-icon.svg",
-    new: true,
-    cornerLabel: copy.value.common.beta,
-    href: localizePath("/bedwars"),
+    icon: "/buildbattle-icon.svg",
+    href: localizePath("/build-battle"),
   },
   {
     name: "Skyblock",
@@ -704,11 +629,11 @@ const minigames = computed(() => [
     href: localizePath("/skyblock"),
   },
   {
-    name: "MicroBattles",
-    description: copy.value.home.games.microbattles.description,
+    name: "SkyWars",
+    description: copy.value.home.games.skywars.description,
     available: true,
-    icon: "/microbattles-icon.svg",
-    href: localizePath("/microbattles"),
+    icon: "/skywars-icon.svg",
+    href: localizePath("/skywars"),
   },
   {
     name: "Pitchout",
@@ -718,18 +643,11 @@ const minigames = computed(() => [
     href: localizePath("/pitchout"),
   },
   {
-    name: "Build Battles",
-    description: copy.value.home.games["build-battle"].description,
+    name: "MicroBattles",
+    description: copy.value.home.games.microbattles.description,
     available: true,
-    icon: "/buildbattle-icon.svg",
-    href: localizePath("/build-battle"),
-  },
-  {
-    name: "SkyWars",
-    description: copy.value.home.games.skywars.description,
-    available: true,
-    icon: "/skywars-icon.svg",
-    href: localizePath("/skywars"),
+    icon: "/microbattles-icon.svg",
+    href: localizePath("/microbattles"),
   },
   {
     name: "TurfWars",
@@ -738,14 +656,39 @@ const minigames = computed(() => [
     icon: "/turfwars-icon.svg",
     href: localizePath("/turfwars"),
   },
+  {
+    name: "BedWars",
+    description: copy.value.home.games.bedwars.description,
+    available: bedWarsAvailable.value,
+    statusLabel: bedWarsAvailable.value ? copy.value.home.games.bedwars.status : copy.value.common.comingSoon,
+    icon: "/bedwars-icon.svg",
+    new: true,
+    cornerLabel: copy.value.common.beta,
+    href: localizePath("/bedwars"),
+  },
+  {
+    name: "Nomad Wars",
+    description: nomadPreviewCopy[locale.value.code].intro,
+    available: true,
+    statusLabel: play.value.minimum.replace("{n}", "2"),
+    icon: "/nomadwars-icon.svg",
+    new: true,
+    cornerLabel: copy.value.common.beta,
+    href: localizePath("/nomad-wars"),
+  },
+  {
+    name: "Fat King",
+    description: fatKingPreviewCopy[locale.value.code].intro,
+    available: true,
+    statusLabel: play.value.minimum.replace("{n}", "4"),
+    icon: "/unique-games-icon.svg",
+    new: true,
+    cornerLabel: copy.value.common.beta,
+    href: localizePath("/fat-king"),
+  },
 ]);
 
 const faqs = computed(() => copy.value.home.faqs);
-
-const copyText = async (value, label) => {
-  await copyToClipboard(value, label);
-  if (value === SERVER_ADDRESS) siteAnalytics.track("server_address_copy");
-};
 
 const organizationId = `${COOKIE_BUILD_SITE_URL}/#organization`;
 
@@ -868,6 +811,9 @@ useHead(() => ({
 .christmas-snowman { filter: drop-shadow(0 0 10px rgba(251, 191, 36, .25)); }
 @keyframes christmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 @keyframes christmas-flake-spin { to { transform: rotate(360deg); } }
+@media (max-width: 767px) {
+  .christmas-snow { opacity: .35; }
+}
 @media (prefers-reduced-motion: reduce) {
   .halloween-bat, .halloween-pumpkin-face { animation: none; }
   .christmas-snow, .christmas-bulb, .christmas-flake { animation: none; }
