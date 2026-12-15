@@ -75,6 +75,14 @@ const PLAYERS = {
     id: "10000000-0000-4000-8000-000000000016",
     name: "SuggestionOld",
   },
+  adminRallyTarget: {
+    id: "10000000-0000-4000-8000-000000000017",
+    name: "QueueMember",
+  },
+  adminRallyResponder: {
+    id: "10000000-0000-4000-8000-000000000018",
+    name: "Responder",
+  },
 } as const;
 
 type SocialModule = typeof import("../server/services/mobile-social");
@@ -779,6 +787,66 @@ integration("mobile social service", () => {
     expect(expired?.n).toBe(1);
   });
 
+  it("delivers an admin rally without attributing it to the waiting player", async () => {
+    const target = PLAYERS.adminRallyTarget;
+    const responder = "admin-call-responder";
+    await provision("admin-call-queue-member", target.id);
+    await provision(responder, PLAYERS.adminRallyResponder.id);
+    await setupSql`
+      UPDATE mobile_notification_preferences
+         SET rally_enabled = true, quiet_hours_enabled = false
+       WHERE mobile_user_id IN (SELECT id FROM mobile_users WHERE firebase_uid = ${responder})
+    `;
+    await setupSql`
+      INSERT INTO mobile_devices
+        (mobile_user_id, installation_id, platform, fcm_token, notifications_authorized)
+      SELECT id, 'admin-call-install', 'android', 'admin-call-token', true
+        FROM mobile_users WHERE firebase_uid = ${responder}
+    `;
+    const id = "ab3233cd-20d2-4d15-b093-2caaf4cd7774";
+    const payload = {
+      schemaVersion: 1, rallyId: id, source: "admin", gamemode: "bedwars",
+      edition: "crossplay", queuedCount: 1, neededCount: 1, actorDisplayName: null,
+    };
+    const [outbox] = await setupSql<{ id: string }[]>`
+      INSERT INTO mobile_notification_outbox (kind, audience, payload)
+      VALUES ('player_rally', '{"all":true}'::jsonb, ${setupSql.json(payload)})
+      RETURNING id
+    `;
+    const register = (game: string, context: boolean) => setupSql`
+      INSERT INTO player_rallies
+        (id, outbox_id, server_id, target_player_id, game_id, source, gamemode, available_at, expires_at)
+      VALUES (${id}, ${outbox!.id}, 'lobby-test', ${target.id},
+              CASE WHEN ${context} THEN gen_random_uuid() END, 'admin', ${game},
+              now() - interval '1 minute', now() + interval '4 minutes')
+    `;
+    await expect(register("network", true)).rejects.toMatchObject({ code: "23514" });
+    await expect(register("bedwars", false)).rejects.toMatchObject({ code: "23514" });
+    await register("bedwars", true);
+    // Reapplying the release DDL keeps existing calls and grants no new consent.
+    await setupSql.unsafe(await readFile(new URL("../drizzle/0029_rally_delivery.sql", import.meta.url), "utf8"));
+    firebaseMessaging.sendEachForMulticast.mockClear();
+    await notificationOutbox.processMobileNotificationOutbox({
+      batchSize: 10, concurrency: 1, maxAttempts: 3, staleLockSeconds: 60, sendTimeoutMs: 5_000,
+    });
+    expect(firebaseMessaging.sendEachForMulticast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tokens: expect.arrayContaining(["admin-call-token"]),
+        data: expect.objectContaining({ source: "admin", rallyId: id }),
+      }),
+    );
+    const messages = JSON.stringify(firebaseMessaging.sendEachForMulticast.mock.calls);
+    expect(messages).not.toContain(target.name);
+    expect(messages).not.toContain("rally-disabled-token");
+    const visible = { source: "admin", gamemode: "bedwars", targetPlayerName: null };
+    await expect(rallies.getPlayerRally(responder, id)).resolves.toMatchObject(visible);
+    await expect(rallies.respondToPlayerRally(responder, id, "joining"))
+      .resolves.toMatchObject({ created: true, data: { ...visible, response: "joining" } });
+    await expect(rallies.respondToPlayerRally("admin-call-queue-member", id, "joining"))
+      .rejects.toMatchObject({ statusCode: 409 });
+    await setupSql`DELETE FROM mobile_notification_outbox WHERE id = ${outbox!.id}`;
+  });
+
   it("exposes the dedicated rally opt-in through notification preferences", async () => {
     const uid = "rally-preference-api-user";
     await provision(uid);
@@ -909,7 +977,9 @@ integration("mobile social service", () => {
         automaticRallyId,
         "unavailable",
       ),
-    ).resolves.toMatchObject({ created: true, data: { source: "automatic" } });
+    ).resolves.toMatchObject({
+      created: true, data: { source: "automatic", targetPlayerName: null },
+    });
 
     await setupSql`UPDATE player_rallies SET expires_at = now() - interval '1 second'
                     WHERE id = ${loginRallyId}`;

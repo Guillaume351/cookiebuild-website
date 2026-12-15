@@ -186,6 +186,35 @@ describe("mobile notification validation", () => {
     ).toThrow(PermanentOutboxError);
   });
 
+  it("accepts a game admin call without naming anyone and only for an underfilled queue", () => {
+    const request = {
+      schemaVersion: 1,
+      rallyId: "0772c75e-d8a7-4e9d-98a1-f1744dde448e",
+      source: "admin",
+      gamemode: "bedwars",
+      edition: "crossplay",
+      queuedCount: 1,
+      neededCount: 1,
+      actorDisplayName: null,
+    };
+    const parsed = parseNotificationPayloadForKind(request, "player_rally");
+    expect(parsed).toMatchObject({
+      title: "Players needed for BedWars",
+      deepLink: `cookiebuild://rallies/${request.rallyId}`,
+      urgent: false,
+      data: { source: "admin", gamemode: "bedwars", type: "player_rally" },
+    });
+    expect(parsed.data).not.toHaveProperty("actorDisplayName");
+    for (const invalid of [
+      { actorDisplayName: "CookieFan" }, { gamemode: "network" },
+      { neededCount: 0 }, { queuedCount: 0 }, { source: "staff" },
+      { gamemode: "unsupported" }, { body: "Free text" },
+    ]) {
+      expect(() => parseNotificationPayloadForKind({ ...request, ...invalid }, "player_rally"))
+        .toThrow(PermanentOutboxError);
+    }
+  });
+
   it("rejects free text and inconsistent player rally fields", () => {
     const valid = {
       schemaVersion: 1,

@@ -239,7 +239,8 @@ through Dokploy; it must never be committed or sent to clients.
    installs the shared rate-limit store before any consolidated mobile write is released.
    For a current schema through migration 0028, apply `drizzle/0029_rally_delivery.sql`
    in a single transaction before deploying this worker. It extends the daily counters
-   introduced in 0020 and adds a nullable owner for the per-device cap introduced in 0023.
+   introduced in 0020, adds a nullable owner for the per-device cap introduced in 0023
+   and accepts the game server's existing admin source in the registry introduced in 0009.
 5. Configure `NUXT_FIREBASE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS`, and
    `MOBILE_LINK_PEPPER` for the website.
 6. Configure the same `MOBILE_LINK_PEPPER` for CookieDough and deploy the matching plugin build.
@@ -431,16 +432,19 @@ CookieDough inserts a rally into the shared outbox with `kind = 'player_rally'`,
 }
 ```
 
-`source` is `login`, `player`, or `automatic`. Login rallies use `gamemode = 'network'`, zero queue
-counts, and a bounded `actorDisplayName`; the website generates
+`source` is `login`, `player`, `admin`, or `automatic`. Login rallies use `gamemode = 'network'`, zero queue
+counts, and a bounded `actorDisplayName`. The website generates
 `<actorDisplayName> is online and looking for players`. Queue rallies use one of `microbattles`,
-`pitchout`, `skywars`, `buildbattles`, or `turfwars` and never use `network`.
+`pitchout`, `skywars`, `buildbattles`, `bedwars`, or `turfwars` and never use `network`.
+An `admin` call comes from the existing AdminBridge for an underfilled queue with at least
+one waiting player and one missing player. The same preferences, quiet hours and limits apply.
 `neededCount` is the number of additional players needed to reach the minimum start threshold.
 It may be `0` only for an automatic start-imminent rally, in which case `queuedCount` must be
 positive and the generated copy invites players to join before the match starts. Player-requested
 rallies always require at least one missing player.
 `actorDisplayName` is the bounded public Bukkit name for login and player requests and must be
-`null` when `source = 'automatic'`. No title, body, URL, message, or other free-text field is
+`null` for `admin` and `automatic`. For both, the notification omits the name and the API
+returns `targetPlayerName: null` on reads and responses. No title, body, URL, message or other free-text field is
 accepted. The website synthesizes the visible notification and
 `cookiebuild://rallies/<rallyId>` deep link. `rallyId` has a partial unique index for durable producer
 deduplication; CookieDough additionally owns transactional global and per-game cooldowns. The
@@ -450,8 +454,8 @@ target player, originating server, optional game, availability time, and five-mi
 
 The response API requires a current primary player link, rejects self-responses, hides rallies when
 either player has blocked the other, returns `410` after `expiresAt`, and records at most one fixed
-response per rally and responder. Login, player-requested, and automatic rallies are actionable
-because each registry row has a `target_player_id`; the public DTO exposes only `id`, `source`,
+response per rally and responder. Login, player-requested, admin and automatic rallies are actionable
+because each registry row has a `target_player_id`. The public DTO exposes only `id`, `source`,
 `gamemode`, `targetPlayerName`, `expiresAt`, and `response`. Response rows remain pending until
 CookieDough sets `delivered_at` after showing the predefined result in game.
 

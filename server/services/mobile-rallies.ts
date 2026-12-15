@@ -5,7 +5,7 @@ import type { PlayerRallyResponse } from "../utils/mobile-rallies";
 import { requirePrimaryLinkedPlayer } from "./mobile-social";
 import type { MobileDbTransaction } from "./mobile-user";
 
-type PlayerRallySource = "login" | "player" | "automatic";
+type PlayerRallySource = "login" | "player" | "admin" | "automatic";
 
 interface RallyRow extends Record<string, unknown> {
   id: string;
@@ -25,7 +25,7 @@ export interface PlayerRallyView {
   id: string;
   source: PlayerRallySource;
   gamemode: string;
-  targetPlayerName: string;
+  targetPlayerName: string | null;
   expiresAt: string;
   response: PlayerRallyResponse | null;
 }
@@ -51,7 +51,10 @@ function view(row: RallyRow, response: PlayerRallyResponse | null): PlayerRallyV
     id: row.id,
     source: row.source,
     gamemode: row.gamemode,
-    targetPlayerName: row.targetPlayerName ?? "Unknown player",
+    // For an unattributed call the target receives responses, but did not make the call.
+    targetPlayerName: row.source === "player" || row.source === "login"
+      ? row.targetPlayerName
+      : null,
     expiresAt: iso(row.expiresAt),
     response,
   };

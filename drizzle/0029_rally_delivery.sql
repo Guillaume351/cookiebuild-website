@@ -9,3 +9,16 @@ ALTER TABLE mobile_engagement_daily
                'notification_received', 'rally_selected', 'rally_eligible', 'rally_sent',
                'rally_suppressed', 'rally_retry', 'rally_empty', 'rally_expired')
   );
+--> statement-breakpoint
+-- CookieDough can relay an unattributed request for an existing game queue.
+-- It carries a real game_id and must never be treated as a login rally.
+ALTER TABLE player_rallies
+  DROP CONSTRAINT IF EXISTS player_rallies_source_ck,
+  DROP CONSTRAINT IF EXISTS player_rallies_context_ck,
+  ADD CONSTRAINT player_rallies_source_ck CHECK (
+    source IN ('login', 'player', 'automatic', 'admin')
+  ),
+  ADD CONSTRAINT player_rallies_context_ck CHECK (
+    (source = 'login' AND gamemode = 'network' AND game_id IS NULL)
+    OR (source IN ('player', 'automatic', 'admin') AND gamemode <> 'network' AND game_id IS NOT NULL)
+  );

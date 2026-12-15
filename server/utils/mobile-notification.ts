@@ -242,15 +242,16 @@ export function parsePlayerRallyPayload(value: unknown): NotificationPayload {
   if (
     input.source !== "login" &&
     input.source !== "player" &&
+    input.source !== "admin" &&
     input.source !== "automatic"
   ) {
     throw new PermanentOutboxError(
-      "payload.source must be login, player, or automatic",
+      "payload.source must be login, player, admin, or automatic",
     );
   }
   if (
     typeof input.gamemode !== "string" ||
-    !(input.gamemode in PLAYER_RALLY_GAMEMODES)
+    !Object.hasOwn(PLAYER_RALLY_GAMEMODES, input.gamemode)
   ) {
     throw new PermanentOutboxError("payload.gamemode is unsupported");
   }
@@ -303,8 +304,11 @@ export function parsePlayerRallyPayload(value: unknown): NotificationPayload {
     }
   } else if (input.actorDisplayName !== null) {
     throw new PermanentOutboxError(
-      "payload.actorDisplayName must be null for automatic rallies",
+      "payload.actorDisplayName must be null for admin and automatic rallies",
     );
+  }
+  if (input.source === "admin" && (queuedCount < 1 || neededCount < 1)) {
+    throw new PermanentOutboxError("Admin rallies require an underfilled game queue");
   }
   if (input.source !== "login" && neededCount === 0 && queuedCount === 0) {
     throw new PermanentOutboxError(

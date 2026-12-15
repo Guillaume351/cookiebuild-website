@@ -26,7 +26,7 @@ interface RouteResult {
     id: string;
     source: string;
     gamemode: string;
-    targetPlayerName: string;
+    targetPlayerName: string | null;
     expiresAt: string;
     response: string | null;
   };

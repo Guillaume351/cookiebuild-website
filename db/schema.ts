@@ -440,12 +440,12 @@ export const playerRallies = pgTable(
     ),
     check(
       "player_rallies_source_ck",
-      sql`${table.source} IN ('login', 'player', 'automatic')`,
+      sql`${table.source} IN ('login', 'player', 'automatic', 'admin')`,
     ),
     check(
       "player_rallies_context_ck",
       sql`(${table.source} = 'login' AND ${table.gamemode} = 'network' AND ${table.gameId} IS NULL)
-        OR (${table.source} IN ('player', 'automatic') AND ${table.gamemode} <> 'network' AND ${table.gameId} IS NOT NULL)`,
+        OR (${table.source} IN ('player', 'automatic', 'admin') AND ${table.gamemode} <> 'network' AND ${table.gameId} IS NOT NULL)`,
     ),
     check(
       "player_rallies_expiry_ck",
