@@ -1,5 +1,6 @@
 import { isValidLinkPepper } from "../../../utils/mobile-validation";
 import { mobileCapabilities } from "../../../services/mobile-capabilities";
+import { isPausedMode, type PlayMode } from "../../../../shared/play-modes";
 import localeContract from "../../../../contracts/locales-v1.json";
 
 export default defineCachedEventHandler(
@@ -35,7 +36,7 @@ export default defineCachedEventHandler(
           skyblockManagementWrites: capabilities.skyblockManagementWrites,
           skyblockMarketWrites: capabilities.skyblockMarketWrites,
         },
-        gamemodes: [
+        gamemodes: ([
           { id: "microbattles", name: "MicroBattles", icon: "/microbattles-icon.svg", available: true },
           { id: "pitchout", name: "Pitchout", icon: "/pitchout-icon.svg", available: true },
           { id: "skywars", name: "SkyWars", icon: "/skywars-icon.svg", available: true },
@@ -57,7 +58,7 @@ export default defineCachedEventHandler(
             available: capabilities.skyblockCompanion,
             releaseStage: "beta",
           },
-        ],
+        ] satisfies { id: PlayMode; [key: string]: unknown }[]).filter((game) => !isPausedMode(game.id)),
         accountDeletionUrl: "https://www.cookie-build.com/account/delete",
         privacyUrl: "https://www.cookie-build.com/privacy",
         termsUrl: "https://www.cookie-build.com/terms",

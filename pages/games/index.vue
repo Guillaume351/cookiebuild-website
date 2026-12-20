@@ -34,14 +34,14 @@
         </NuxtLink>
       </div>
     </section>
-    <div class="grid gap-6 md:grid-cols-2">
-      <NuxtLink :to="localizePath('/fat-king')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-6 transition hover:border-amber-400">
+    <div v-if="showFatKing || showNomad" class="grid gap-6 md:grid-cols-2">
+      <NuxtLink v-if="showFatKing" :to="localizePath('/fat-king')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-6 transition hover:border-amber-400">
         <p class="font-bold uppercase tracking-wider text-amber-400">{{ fatCopy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
         <h2 class="mt-3 text-2xl font-black text-white">Fat King</h2>
         <p class="mt-4 max-w-2xl text-lg text-zinc-300">{{ fatCopy.intro }}</p>
         <span class="mt-5 inline-flex min-h-11 items-center font-bold text-amber-300">{{ miniUi.discover }} →</span>
       </NuxtLink>
-      <NuxtLink :to="localizePath('/nomad-wars')" class="block overflow-hidden rounded-3xl border border-orange-500/30 bg-zinc-900 p-6 transition hover:border-orange-400">
+      <NuxtLink v-if="showNomad" :to="localizePath('/nomad-wars')" class="block overflow-hidden rounded-3xl border border-orange-500/30 bg-zinc-900 p-6 transition hover:border-orange-400">
         <p class="font-bold uppercase tracking-wider text-orange-400">{{ nomadCopy.badge }} · {{ play.minimum.replace("{n}", "2") }}</p>
         <h2 class="mt-3 text-2xl font-black text-white">Nomad Wars</h2>
         <p class="mt-4 max-w-2xl text-lg text-zinc-300">{{ nomadCopy.intro }}</p>
@@ -55,6 +55,7 @@
 import { nomadPreviewCopy } from "@/utils/nomad-preview";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
 import { gameUiCopy } from "@/utils/game-ui-copy";
+import { isPausedMode } from "@/shared/play-modes";
 import Badge from "@/components/ui/badge/Badge.vue";
 import { COOKIE_BUILD_SITE_URL } from "@/utils/game-landings";
 import { localizedGameLandings } from "@/utils/game-landings-localized";
@@ -65,6 +66,8 @@ const { locale, copy, localizePath } = useSiteLocale();
 const nomadCopy = computed(() => nomadPreviewCopy[locale.value.code]);
 const fatCopy = computed(() => fatKingPreviewCopy[locale.value.code]);
 const play = usePlayCopy();
+const showFatKing = !isPausedMode("fatking");
+const showNomad = !isPausedMode("nomadwars");
 const miniUi = computed(() => gameUiCopy[locale.value.code]);
 const priority = (slug: string) => slug === "build-battle" ? 0 : slug === "skyblock" ? 1 : 2;
 const localizedGames = computed(() => [...localizedGameLandings(locale.value.code)].sort((a, b) => priority(a.slug) - priority(b.slug)));
@@ -86,8 +89,8 @@ useHead(() => ({
         inLanguage: locale.value.htmlLang,
         itemListElement: [
           ...localizedGames.value.map((game) => ({ name: game.name, url: `${COOKIE_BUILD_SITE_URL}${game.path}` })),
-          { name: "Fat King", url: `${COOKIE_BUILD_SITE_URL}${localizePath("/fat-king")}` },
-          { name: "Nomad Wars", url: `${COOKIE_BUILD_SITE_URL}${localizePath("/nomad-wars")}` },
+          ...(showFatKing ? [{ name: "Fat King", url: `${COOKIE_BUILD_SITE_URL}${localizePath("/fat-king")}` }] : []),
+          ...(showNomad ? [{ name: "Nomad Wars", url: `${COOKIE_BUILD_SITE_URL}${localizePath("/nomad-wars")}` }] : []),
         ].map((game, index) => ({
           "@type": "ListItem",
           position: index + 1,
