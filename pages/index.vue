@@ -459,6 +459,7 @@ import { Gamepad2, Mic, X } from "@lucide/vue";
 import { onMounted, ref, watch } from "vue";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
 import { nomadPreviewCopy } from "@/utils/nomad-preview";
+import { isPausedGame } from "@/shared/play-modes";
 import { mapCatalog } from "@/utils/map-catalog";
 import { COOKIE_BUILD_SITE_URL } from "@/utils/game-landings";
 import { localizedAbsoluteUrl, SITE_LOCALES, localizedSitePath } from "@/utils/site-locales";
@@ -601,10 +602,11 @@ const features = computed(() => copy.value.home.features.map((feature, index) =>
   icon: featureIcons[index],
 })));
 
-const gallerySlugs = ["fat-king-crown", "nomad-oasis", "bedwars-cookie-colosseum-v1", "skywars-legacy-1", "microbattles-game-1", "pitchout-frozen"];
+const gallerySlugs = ["fat-king-crown", "nomad-oasis", "bedwars-cookie-colosseum-v1", "skywars-legacy-1", "microbattles-game-1", "pitchout-frozen", "turfwars-legacy-turfwars", "skywars-legacy-4"];
 const gallery = computed(() => gallerySlugs
   .map((slug) => mapCatalog.find((map) => map.slug === slug))
-  .filter(Boolean)
+  .filter((map) => map && !isPausedGame(map.game))
+  .slice(0, 6)
   .map((map) => ({
     slug: map.slug,
     name: map.name,
@@ -689,7 +691,7 @@ const minigames = computed(() => [
     cornerLabel: copy.value.common.beta,
     href: localizePath("/fat-king"),
   },
-]);
+].filter((game) => !isPausedGame(game.name)));
 
 const faqs = computed(() => copy.value.home.faqs);
 

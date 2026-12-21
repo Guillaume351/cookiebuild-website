@@ -33,7 +33,7 @@
       <div class="my-5 grid gap-4 sm:grid-cols-2">
         <label class="min-w-0 text-sm font-bold text-zinc-200">{{ play.select }}
           <select v-model="mode" @change="updateLink" class="mt-2 block min-h-12 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 text-base text-white">
-            <option v-for="(item, key) in playModes" :key="key" :value="key">{{ item.name }}</option>
+            <option v-for="key in activePlayModes" :key="key" :value="key">{{ playModes[key].name }}</option>
           </select>
         </label>
         <label v-if="chosen" class="min-w-0 text-sm font-bold text-zinc-200">{{ play.dates }}
@@ -64,7 +64,7 @@ import { CalendarPlus, Copy, Share2 } from "@lucide/vue";
 import { BUILD_GALLERY_COPY } from "@/utils/build-gallery-copy";
 import { inviteLink, selectedSession, sessionCalendar } from "@/utils/invitation";
 import { BEDROCK_PORT, SERVER_ADDRESS } from "@/utils/site-links";
-import { playMode, playModes, type PlayMode } from "@/shared/play-modes";
+import { activePlayModes, isPausedMode, playMode, playModes, type PlayMode } from "@/shared/play-modes";
 import { localizedGameLandings } from "@/utils/game-landings-localized";
 
 definePageMeta({ alias: ["/fr/invite", "/de/invite", "/it/invite", "/bg/invite", "/es/invite", "/hi/invite", "/pt-br/invite"] });
@@ -80,14 +80,19 @@ const shareLabel = computed(() => BUILD_GALLERY_COPY[locale.value.code].detail.s
 const nativeShare = ref(false);
 onMounted(() => { nativeShare.value = typeof navigator.share === "function"; });
 
-const mode = ref<PlayMode>(playMode(route.query.game) ?? "buildbattles");
+/** An old link to a paused mode still opens a valid invitation. */
+function requestedMode(): PlayMode {
+  const value = playMode(route.query.game);
+  return value && !isPausedMode(value) ? value : "buildbattles";
+}
+const mode = ref<PlayMode>(requestedMode());
 const requested = computed(() => selectedSession(sessions.value, route.query.at));
 const expired = computed(() => route.query.at !== undefined && !requested.value && !pending.value && !error.value);
 const selected = ref<string>();
 const chosen = computed(() => (selected.value ? selectedSession(sessions.value, selected.value) : requested.value) ?? sessions.value[0] ?? null);
 const at = computed({ get: () => chosen.value?.startsAt, set: (value) => { selected.value = value; } });
 watch(() => route.fullPath, () => {
-  mode.value = playMode(route.query.game) ?? "buildbattles";
+  mode.value = requestedMode();
   selected.value = undefined;
 });
 async function updateLink() {

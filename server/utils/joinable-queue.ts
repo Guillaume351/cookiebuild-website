@@ -1,4 +1,4 @@
-import { playMode, QUEUE_MAX_AGE_MS, type WaitingRoom } from "../../shared/play-modes";
+import { isPausedMode, playMode, QUEUE_MAX_AGE_MS, type WaitingRoom } from "../../shared/play-modes";
 
 const positive = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0 && n <= 200;
 
@@ -12,7 +12,7 @@ export function closestQueue(rows: ReadonlyArray<{ observedAt: Date | string; ga
       if (!game || typeof game !== "object" || game.state !== "OPEN" || game.admissions_open !== true) continue;
       const mode = playMode(game.name);
       const { queued_players: waiting, minimum_players: minimum, capacity, players } = game;
-      if (!mode || mode === "skyblock" || !positive(waiting) || !positive(minimum) || !positive(capacity)
+      if (!mode || isPausedMode(mode) || mode === "skyblock" || !positive(waiting) || !positive(minimum) || !positive(capacity)
         || !positive(players) || players < waiting || players >= capacity || minimum > capacity
         || waiting >= minimum || minimum - waiting > capacity - players) continue;
       if (!best || minimum - waiting < best.minimum - best.waiting

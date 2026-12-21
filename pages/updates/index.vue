@@ -119,14 +119,14 @@
       </nav>
     </section>
 
-    <div v-if="currentPage === 1" class="grid gap-6 md:grid-cols-2">
-      <NuxtLink :to="localizePath('/updates/fat-king-preview')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-6 transition hover:border-amber-400">
+    <div v-if="currentPage === 1 && (showFatKing || showNomad)" class="grid gap-6 md:grid-cols-2">
+      <NuxtLink v-if="showFatKing" :to="localizePath('/updates/fat-king-preview')" class="block overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-900 p-6 transition hover:border-amber-400">
         <p class="font-bold uppercase tracking-wider text-amber-400">{{ fatCopy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
         <h2 class="mt-3 text-2xl font-black text-white">{{ fatCopy.articleTitle }}</h2>
         <p class="mt-4 max-w-2xl text-lg text-zinc-300">{{ fatCopy.intro }}</p>
         <span class="mt-5 inline-flex min-h-11 items-center font-bold text-amber-300">{{ miniUi.discover }} →</span>
       </NuxtLink>
-      <NuxtLink :to="localizePath('/updates/nomad-wars-preview')" class="block rounded-3xl border border-orange-500/30 bg-zinc-900 p-6 transition hover:border-orange-400">
+      <NuxtLink v-if="showNomad" :to="localizePath('/updates/nomad-wars-preview')" class="block rounded-3xl border border-orange-500/30 bg-zinc-900 p-6 transition hover:border-orange-400">
         <p class="text-sm font-bold uppercase tracking-wider text-orange-400">{{ nomadCopy.badge }} · {{ play.minimum.replace("{n}", "2") }}</p>
         <h2 class="mt-3 text-2xl font-black text-white">{{ `Nomad Wars — ${miniUi.beta}` }}</h2>
         <p class="mt-4 text-zinc-300">{{ nomadCopy.intro }}</p>
@@ -145,6 +145,7 @@
 
 <script setup lang="ts">
 import { nomadPreviewCopy } from "@/utils/nomad-preview";
+import { isPausedMode } from "@/shared/play-modes";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
 import { invitePath } from "@/utils/invitation";
 import { gameUiCopy } from "@/utils/game-ui-copy";
@@ -185,6 +186,8 @@ type UpdateFilter = "all" | UpdateContentType;
 
 const route = useRoute();
 const { locale, localizePath } = useSiteLocale();
+const showFatKing = !isPausedMode("fatking");
+const showNomad = !isPausedMode("nomadwars");
 const nomadCopy = computed(() => nomadPreviewCopy[locale.value.code]);
 const fatCopy = computed(() => fatKingPreviewCopy[locale.value.code]);
 const play = usePlayCopy();

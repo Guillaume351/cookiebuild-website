@@ -127,6 +127,7 @@ import {
 } from "@lucide/vue";
 import type { Component } from "vue";
 import { HISTORY_COPY, HISTORY_MILESTONES, HISTORY_PEAK_PLAYERS, type HistoryMilestoneId } from "@/utils/history-copy";
+import { isPausedGame } from "@/shared/play-modes";
 import { localizedAbsoluteUrl } from "@/utils/site-locales";
 
 definePageMeta({ alias: ["/fr/notre-histoire", "/de/history", "/it/history", "/bg/history", "/es/history", "/hi/history", "/pt-br/history"] });
@@ -184,7 +185,7 @@ const playLinks = computed(() => {
     { id: "fatKing", to: localizePath("/fat-king"), icon: Crown, ...links.fatKing },
     { id: "nomadWars", to: localizePath("/nomad-wars"), icon: Compass, ...links.nomadWars },
     { id: "join", to: localizePath("/join"), icon: LogIn, ...links.join },
-  ];
+  ].filter((link) => !isPausedGame(link.id));
 });
 
 const metaDescription = computed(() => historyCopy.value.metaDescription(peakPlayers.value));

@@ -9,20 +9,20 @@
       <img :src="map.image" :alt="copy.mapsTitle" fetchpriority="high" width="1200" height="900" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-70" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/95 via-black/75 to-black/20" />
       <div class="max-w-3xl px-6 py-7 sm:px-10 md:py-12">
-        <p class="mb-6 inline-block rounded-full border border-amber-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-amber-300">{{ copy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
+        <p class="mb-6 inline-block rounded-full border border-amber-400/40 bg-black/40 px-4 py-2 text-sm font-bold text-amber-300">{{ paused ? pausedCopy.badge : copy.badge }} · {{ play.minimum.replace("{n}", "4") }}</p>
         <h1 v-if="article" class="text-4xl font-black tracking-tight text-white sm:text-6xl">{{ copy.articleTitle }}</h1>
         <h1 v-else class="text-5xl font-black tracking-tighter text-white sm:text-8xl">FAT <span class="text-amber-400">KING</span></h1>
         <p class="mt-4 text-xl font-bold leading-tight text-white sm:text-3xl">{{ article ? copy.articleIntro : copy.headline }}</p>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200">{{ copy.intro }}</p>
-        <p class="mt-4 font-bold text-emerald-200">{{ play.command.replace("{command}", "/fatking play") }}</p>
-        <JoinActions placement="beta" mode="fatking" class="mt-5" />
+        <p v-if="!paused" class="mt-4 font-bold text-emerald-200">{{ play.command.replace("{command}", "/fatking play") }}</p>
+        <JoinActions v-if="!paused" placement="beta" mode="fatking" class="mt-5" />
 
         <div class="mt-8 flex flex-wrap gap-3"><a href="#fat-king-map" class="inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 font-bold text-black hover:bg-amber-300">{{ copy.mapsTitle }} ↓</a><button type="button" class="min-h-12 rounded-xl border border-white/30 bg-black/30 px-5 font-bold text-white hover:bg-black/60" @click="share">{{ copy.share }}</button></div>
         <p role="status" class="mt-3 break-all text-sm text-amber-200">{{ shareStatus }}</p>
       </div>
     </header>
-    <p class="rounded-2xl border border-amber-500/25 bg-amber-950/20 p-5 leading-relaxed text-amber-200">{{ copy.status }}</p>
-    <BetaPlayInstructions command="/fatking play" />
+    <p class="rounded-2xl border border-amber-500/25 bg-amber-950/20 p-5 leading-relaxed text-amber-200">{{ paused ? pausedCopy.status : copy.status }}<NuxtLink v-if="paused" :to="localizePath('/games')" class="mt-2 flex min-h-11 items-center font-bold text-amber-300">{{ pausedCopy.other }} →</NuxtLink></p>
+    <BetaPlayInstructions v-if="!paused" command="/fatking play" />
     <section aria-labelledby="fat-rules"><h2 id="fat-rules" class="mb-8 text-3xl font-black text-white sm:text-4xl">{{ copy.rulesTitle }}</h2><div class="grid gap-5 md:grid-cols-3"><div v-for="(step, index) in copy.steps" :key="step.title" class="rounded-3xl border border-zinc-800 bg-zinc-900 p-7"><p class="text-4xl font-black text-amber-400/70">0{{ index + 1 }}</p><h3 class="mt-5 text-xl font-bold text-white">{{ step.title }}</h3><p class="mt-4 leading-relaxed text-zinc-300">{{ step.text }}</p></div></div></section>
     <section class="grid gap-8 lg:grid-cols-2">
       <div class="rounded-3xl border border-amber-500/25 bg-gradient-to-br from-zinc-900 to-amber-950/30 p-7 sm:p-9"><h2 class="text-2xl font-black text-white">{{ copy.riskTitle }}</h2><p class="mt-5 leading-relaxed text-zinc-300">{{ copy.risk }}</p><div class="mt-7 grid grid-cols-3 gap-3" :aria-label="ui.gold"><div v-for="sample in [{gold:1,points:1},{gold:16,points:4},{gold:64,points:8}]" :key="sample.gold" class="rounded-xl border border-amber-500/20 bg-black/25 p-4 text-center"><p class="text-3xl font-black text-amber-300">{{ sample.gold }}</p><p class="text-xs text-zinc-300">{{ ui.ingots }}</p><p class="mt-3 font-bold text-white">{{ sample.points }} pt/s</p></div></div></div>
@@ -39,10 +39,14 @@
 import { stripSiteLocale } from "@/utils/site-locales";
 import { findMapPreview } from "@/utils/map-catalog";
 import { gameUiCopy } from "@/utils/game-ui-copy";
+import { isPausedMode } from "@/shared/play-modes";
+import { pausedModeCopy } from "@/utils/paused-mode-copy";
 import { fatKingPreviewCopy } from "@/utils/fat-king-preview";
 const props = defineProps<{ article?: boolean }>();
 const { locale, localizePath } = useSiteLocale();
 const ui = computed(() => gameUiCopy[locale.value.code]);
+const paused = isPausedMode("fatking");
+const pausedCopy = computed(() => pausedModeCopy[locale.value.code]);
 const route = useRoute();
 const language = computed(() => locale.value.code);
 const copy = computed(() => fatKingPreviewCopy[language.value]);
@@ -54,7 +58,7 @@ async function share() {
   catch { shareStatus.value = url; }
 }
 watch(language, () => { shareStatus.value = ''; });
-useLocalizedSeo(stripSiteLocale(route.path), () => `${props.article ? copy.value.articleTitle : 'Fat King'} — ${ui.value.beta} | Cookie Build`, () => copy.value.intro);
+useLocalizedSeo(stripSiteLocale(route.path), () => `${props.article ? copy.value.articleTitle : 'Fat King'} — ${paused ? pausedCopy.value.badge : ui.value.beta} | Cookie Build`, () => copy.value.intro);
 useSeoMeta({ ogImage: 'https://www.cookie-build.com/maps/fat-king-crown.webp', twitterImage: 'https://www.cookie-build.com/maps/fat-king-crown.webp', ogImageAlt: () => copy.value.mapsTitle, twitterImageAlt: () => copy.value.mapsTitle });
 const play = usePlayCopy();
 </script>
