@@ -1,0 +1,8 @@
+{
+  "slug": "minecraft-java-26-4-1-bedrock-26-71",
+  "contentType": "changelog",
+  "title": "Minecraft Java 26.4.1 et Bedrock 26.71",
+  "summary": "Tu peux rejoindre Cookie Build avec Java 26.4.1 ou Bedrock 26.71 à l’adresse habituelle.",
+  "body": "- Le serveur reste sur Paper 26.3, build 278. Tu peux te connecter avec Java 26.4.1, mais les nouveaux blocs et objets de la 26.4 ne sont pas encore disponibles.\n- Sur Bedrock, Geyser et Floodgate ont été mis à jour.\n- Dans les modes qui utilisent les anciennes règles de combat, les perles de l’Ender retrouvent leur portée normale. L’enchantement Solidité ne s’applique plus deux fois sur les armures, qui peuvent donc s’user plus vite.",
+  "publishedAt": "2026-12-27T09:00:00Z"
+}
